@@ -536,7 +536,7 @@
         const page = clamp(Number(this.store.pages[item.id]) || 1, 1, item.pages);
         const progress = Math.round(page / item.pages * 100);
         return `<button class="notebook-spine ${item.id === this.notebook.id ? 'active' : ''}" type="button" data-notebook-id="${item.id}">
-          <span class="notebook-spine-number">${item.id}</span>
+          <span class="notebook-spine-number">${this.escapeHtml(item.moduleId || item.id)}</span>
           <span class="notebook-spine-copy"><strong>${this.escapeHtml(item.title)}</strong><small>${page}/${item.pages} ${this.escapeHtml(this.t('pages'))}</small><i><b style="width:${progress}%"></b></i></span>
         </button>`;
       }).join('');
@@ -756,7 +756,7 @@
       this.activeAnnotation = annotation;
       this.notePinned = pinned;
       this.notePanel.hidden = false;
-      this.noteLocation.textContent = `${this.t('module')} ${this.notebook.id} · ${this.t('page')} ${this.pageNumber}`;
+      this.noteLocation.textContent = `${this.t('module')} ${this.notebook.moduleId || this.notebook.id} · ${this.t('page')} ${this.pageNumber}`;
       this.noteText.value = annotation.note || '';
       this.noteStatus.textContent = this.t('saved');
     }
