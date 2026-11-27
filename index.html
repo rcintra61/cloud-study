@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#142033" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/app-icons/icon-192.png" />
+  <meta name="description" content="Plataforma local de estudos para certificações AWS e Microsoft Azure" />
+  <title>Cloud Certification Study Platform</title>
+  <link rel="stylesheet" href="styles.css?v=20261126-mobile" />
+</head>
+<body>
+  <a class="skip-link" href="#appView" data-i18n="skipContent">Pular para o conteúdo</a>
+  <section id="courseCatalog" class="course-catalog" hidden></section>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img id="brandLogo" src="assets/course-logos/aws.png" alt="AWS" /></div>
+        <div>
+          <strong id="brandCode">SAA-C03</strong>
+          <span id="brandProvider">Architect Lab</span>
+        </div>
+      </div>
+      <button class="catalog-return" id="courseHome" title="Voltar ao catálogo de cursos" data-i18n-title="backToCourses">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="backToCourses">Voltar ao catálogo de cursos</span>
+      </button>
+
+      <div class="sidebar-actions">
+        <button class="nav-button active" data-view="dashboard">⌂ <span data-i18n="dashboard">Dashboard</span></button>
+        <button class="nav-button" data-view="review">↻ <span data-i18n="reviews">Revisões</span><b id="reviewBadge" class="badge">0</b></button>
+        <button class="nav-button" data-view="exams">◎ <span data-i18n="mocks">Simulados</span></button>
+        <button class="nav-button" data-view="flashStudy">▱ <span data-i18n="flashcards">Flashcards</span></button>
+        <button class="nav-button" data-view="errors">⚠ <span data-i18n="errorNotebook">Caderno de erros</span></button>
+        <button class="nav-button" id="notebookNav" data-view="notebooks" hidden>▤ <span data-i18n="notebooks">Cadernos</span></button>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="moduleSearch" data-i18n="searchLabel">Buscar módulo ou serviço</label>
+        <input id="moduleSearch" type="search" placeholder="Buscar módulo ou serviço..." data-i18n-placeholder="search" autocomplete="off" />
+      </div>
+
+      <div class="course-nav" id="courseNav"></div>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="icon-button" title="Alternar tema" data-i18n-title="toggleTheme">◐</button>
+        <button id="exportProgress" class="text-button" data-i18n="exportProgress">Exportar</button>
+        <button id="importProgress" class="text-button" data-i18n="importProgress">Importar</button>
+        <input id="importProgressFile" class="sr-only" type="file" accept="application/json,.json" />
+        <button id="resetProgress" class="text-button" data-i18n="resetProgress">Limpar progresso</button>
+      </div>
+    </aside>
+
+    <main class="main-content" aria-label="Conteúdo principal" data-i18n-label="mainContent">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir navegação" data-i18n-label="openNavigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Curso completo / Dashboard</div>
+        <div class="topbar-tools">
+          <label class="language-picker" for="languageSelect">
+            <span aria-hidden="true">🌐</span>
+            <select id="languageSelect" aria-label="Idioma / Language / Idioma">
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <div class="topbar-progress">
+            <span id="overallProgressText">0%</span>
+            <div class="mini-progress" id="overallProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="overallProgressBar"></i></div>
+          </div>
+        </div>
+      </header>
+
+      <section id="appView" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+
+  <script src="courses/catalog.js?v=20260901-az-i18n-1"></script>
+  <script src="i18n/ui.js?v=20261106-integration-1"></script>
+  <script src="i18n/course-pt.js?v=20261105-selection-4"></script>
+  <script src="courses/az104/course-pt.js?v=20260917-checks-2"></script>
+  <script src="courses/az104/mastery-content-pt.js?v=20260917-checks-2"></script>
+  <script src="courses/az104/practical-config-pt.js?v=20260831-az-practical-1"></script>
+  <script src="courses/az104/official-objectives.js?v=20260831-az-objectives-1"></script>
+  <script src="courses/az104/objective-questions-core.js?v=20260901-az-objectives-1"></script>
+  <script src="courses/az104/objective-questions-identity-storage-pt.js?v=20260901-az-objectives-1"></script>
+  <script src="courses/az104/objective-questions-compute-network-monitor-pt.js?v=20260901-az-objectives-1"></script>
+  <script src="courses/az104/case-study-questions-pt.js?v=20260901-az-cases-1"></script>
+  <script src="courses/az104/exhibit-questions-pt.js?v=20260901-az-exhibits-1"></script>
+  <script src="courses/az104/exam-style-questions-core.js?v=20260901-az-exam-style-1"></script>
+  <script src="courses/az104/exam-style-questions-identity-storage-pt.js?v=20260901-az-exam-style-1"></script>
+  <script src="courses/az104/exam-style-questions-compute-network-monitor-pt.js?v=20260901-az-exam-style-1"></script>
+  <script src="courses/az104/visual-interactive-questions-pt.js?v=20260901-az-interactive-1"></script>
+  <script src="courses/az104/bank-questions-pt.js?v=20260831-az-bank-1"></script>
+  <script src="courses/az104/didactic-revision.js?v=20260917-checks-2"></script>
+  <script src="courses/az104/course-narrative.js?v=20260908-narrative-1"></script>
+  <script src="i18n/editorial-fixes.js?v=20261106-integration-1"></script>
+  <script src="content/aws-didactic.js?v=20260917-checks-2"></script>
+  <script src="content/multiple-response.js?v=20261105-rationales"></script>
+  <script src="notebook-reader.js?v=20261117-fixed-pages"></script>
+  <script src="content/brainscape-reviewed.js?v=20261105-flashcards"></script>
+  <script src="content/saa-service-cards.js?v=20261106-services-1"></script>
+  <script src="content/service-feature-cards.js?v=20261107-optional-2"></script>
+  <script src="content/service-variant-cards.js?v=20261107-recall-1"></script>
+  <script src="content/service-recall-summaries.js?v=20261115-all"></script>
+  <script src="content/brainscape-questions.js?v=20261105-flashcards"></script>
+  <script src="content/saa-question-bank-3.js?v=20261110-bank-1"></script>
+  <script src="study-acronyms.js?v=20261107-1"></script>
+  <script src="flashcard-study.js?v=20261107-acronyms-1"></script>
+  <script src="question-quality.js?v=20261112-quality-1"></script>
+  <script src="content/reviewed-question-rationales.js?v=20261112-quality-1"></script>
+  <script src="question-explanations.js?v=20261112-quality-1"></script>
+  <script src="content/question-editorial-holds.js?v=20261112-quality-1"></script>
+  <script src="courses/aws-developer-associate/course-pt.js?v=20261117-dva-2"></script>
+  <script src="courses/aws-developer-associate/ui.js?v=20261117-dva-2"></script>
+  <script src="app.js?v=20261117-dva-3"></script>
+</body>
+</html>
