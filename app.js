@@ -103,7 +103,7 @@
     if (window[activeConfig.translationsGlobal]?.[language]) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script=document.createElement('script');
-      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-decision-guides':'20261105-selection-4'}`;
+      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-drag-order':'20261105-selection-4'}`;
       script.onload=()=>{window.applyEditorialFixes?.();window.applyMultipleResponseQuestions?.();window.applyAz104DidacticRevision?.();window.applyAz104CourseNarrative?.();window.applyAwsDidacticLayer?.();resolve();};
       script.onerror=()=>reject(new Error(`Unable to load language ${language}`));
       document.head.append(script);
@@ -310,7 +310,12 @@
     courseNav.querySelectorAll('[data-module]').forEach(btn => btn.addEventListener('click', () => openModule(btn.dataset.module)));
   }
 
+  function disposeDecisionDrags() {
+    appView.querySelectorAll('#decisionExercises,#decisionAtlas').forEach(container=>window.DecisionAtlas?.unmount?.(container));
+  }
+
   function setActiveMainNav(view) {
+    disposeDecisionDrags();
     appView.onkeydown=null;
     appView.classList.toggle('question-workspace',['questionBank','mock','examReview'].includes(currentView));
     if (view !== 'notebooks' && activeNotebookReader) {
@@ -762,6 +767,7 @@
   }
 
   function renderModule() {
+    disposeDecisionDrags();
     const m = moduleById(currentModuleId); if (!m) return renderDashboard();
     const ms = moduleState(m.id); const p = moduleProgress(m); const phase = phaseById(m.phase);
     breadcrumb.textContent = `${t('phase')} ${phase.id} / ${phase.title} / ${m.id} — ${m.title}`;
@@ -787,6 +793,7 @@
   }
 
   function renderModuleTab(m, ms) {
+    disposeDecisionDrags();
     const body = el('moduleBody');
     if (currentTab === 'map' && !m.mindMap?.branches?.length) currentTab = 'study';
     if (currentTab === 'study') {

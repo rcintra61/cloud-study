@@ -1,5 +1,90 @@
 (() => {
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dragBindings=new WeakMap();
+
+  // Pointer Events unify mouse, pen and long-press touch without blocking
+  // normal touch scrolling over the text of a card.
+  function bindOrderDrag(list,onDrop,announce=()=>{},holdMs=400) {
+    const doc=list.ownerDocument,win=doc.defaultView;
+    let gesture=null,timer=null,frame=null;
+    const rows=()=>[...list.querySelectorAll('[data-atlas-row]')];
+    const ids=()=>rows().map(row=>row.dataset.atlasRow);
+    const renumber=()=>rows().forEach((row,i)=>{row.querySelector('.atlas-order-number').textContent=i+1;row.setAttribute('aria-posinset',i+1);row.setAttribute('aria-setsize',rows().length);});
+    const clear=()=>{if(timer!==null)win.clearTimeout(timer);if(frame!==null)win.cancelAnimationFrame(frame);timer=frame=null;};
+    const reorderAt=y=>{
+      const g=gesture;if(!g?.active)return;
+      const target=rows().filter(row=>row!==g.row).find(row=>{const r=row.getBoundingClientRect();return y<r.top+r.height/2;});
+      if(target)list.insertBefore(g.row,target);else list.appendChild(g.row);
+      g.preview.style.top=(y-g.offsetY)+'px';renumber();
+    };
+    const tick=()=>{
+      if(!gesture?.active)return;
+      const y=gesture.y,edge=64,height=win.innerHeight;
+      const speed=y<edge?-Math.ceil(14*Math.min(1,(edge-y)/edge)):y>height-edge?Math.ceil(14*Math.min(1,(y-height+edge)/edge)):0;
+      if(speed)win.scrollBy(0,speed);
+      reorderAt(y);frame=win.requestAnimationFrame(tick);
+    };
+    const activate=()=>{
+      const g=gesture;if(!g||g.active)return;
+      clear();g.active=true;
+      g.previousScrollBehavior=doc.documentElement.style.scrollBehavior;doc.documentElement.style.scrollBehavior='auto';
+      const rect=g.row.getBoundingClientRect();
+      g.offsetY=g.startY-rect.top;g.preview=g.row.cloneNode(true);
+      g.preview.removeAttribute('data-atlas-row');g.preview.removeAttribute('tabindex');g.preview.setAttribute('aria-hidden','true');g.preview.inert=true;
+      g.preview.classList.add('atlas-drag-preview');
+      Object.assign(g.preview.style,{left:rect.left+'px',top:(g.y-g.offsetY)+'px',width:rect.width+'px'});
+      doc.body.appendChild(g.preview);g.row.classList.add('atlas-drag-placeholder');list.classList.add('is-reordering');doc.body.classList.add('atlas-is-dragging');
+      announce('start',g.row.dataset.atlasRow);frame=win.requestAnimationFrame(tick);
+    };
+    const finish=commit=>{
+      const g=gesture;if(!g)return;gesture=null;clear();
+      if(g.active){
+        if(!commit)for(const id of g.original){const row=rows().find(item=>item.dataset.atlasRow===id);if(row)list.appendChild(row);}
+        g.preview.remove();g.row.classList.remove('atlas-drag-placeholder');list.classList.remove('is-reordering');doc.body.classList.remove('atlas-is-dragging');renumber();
+        doc.documentElement.style.scrollBehavior=g.previousScrollBehavior;
+      }
+      if(list.hasPointerCapture?.(g.pointerId))list.releasePointerCapture(g.pointerId);
+      if(g.active&&commit&&JSON.stringify(ids())!==JSON.stringify(g.original))onDrop(ids(),g.row.dataset.atlasRow);
+      else if(g.active)announce(commit?'unchanged':'cancel',g.row.dataset.atlasRow);
+    };
+    const down=event=>{
+      if(gesture||event.isPrimary===false||event.button!==0)return;
+      const row=event.target.closest('[data-atlas-row]'),handle=event.target.closest('[data-atlas-drag]');
+      if(!row||!list.contains(row)||(!handle&&event.target.closest('button,a,input,select,textarea,summary')))return;
+      const touch=event.pointerType!=='mouse';
+      if(touch&&!handle)return;
+      event.preventDefault();
+      gesture={row,pointerId:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,original:ids(),active:false};
+      list.setPointerCapture(event.pointerId);
+      if(touch)timer=win.setTimeout(activate,holdMs);
+    };
+    const move=event=>{
+      const g=gesture;if(!g||event.pointerId!==g.pointerId)return;
+      g.x=event.clientX;g.y=event.clientY;
+      if(!g.active){
+        const distance=Math.hypot(g.x-g.startX,g.y-g.startY);
+        if(event.pointerType==='mouse'&&distance>=6)activate();
+        else if(event.pointerType!=='mouse'&&distance>10){finish(false);return;}
+      }
+      if(g.active){event.preventDefault();reorderAt(g.y);}
+    };
+    const up=event=>{if(event.pointerId===gesture?.pointerId)finish(true);};
+    const cancel=event=>{if(event.pointerId===gesture?.pointerId)finish(false);};
+    const key=event=>{
+      if(event.key==='Escape'&&gesture){event.preventDefault();finish(false);return;}
+      const handle=event.target.closest?.('[data-atlas-drag]');if(!handle||!list.contains(handle))return;
+      const row=handle.closest('[data-atlas-row]'),order=ids(),from=order.indexOf(row.dataset.atlasRow);
+      const to=event.key==='ArrowUp'?from-1:event.key==='ArrowDown'?from+1:event.key==='Home'?0:event.key==='End'?order.length-1:from;
+      if(to===from||to<0||to>=order.length)return;
+      event.preventDefault();order.splice(to,0,order.splice(from,1)[0]);onDrop(order,row.dataset.atlasRow);
+    };
+    const menu=event=>{if(event.target.closest('[data-atlas-drag]'))event.preventDefault();};
+    const blur=()=>finish(false);
+    const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancel,lostpointercapture:cancel,contextmenu:menu};
+    for(const [name,handler] of Object.entries(events))list.addEventListener(name,handler,{passive:false});
+    doc.addEventListener('keydown',key);win.addEventListener('blur',blur);
+    return ()=>{finish(false);for(const [name,handler] of Object.entries(events))list.removeEventListener(name,handler);doc.removeEventListener('keydown',key);win.removeEventListener('blur',blur);};
+  }
 
   // A bounded, declarative exercise model. No AWS calls or evaluation of rule strings.
   function evaluate(atlas, caseId, selection) {
@@ -83,7 +168,8 @@
     const result=evaluateOrder(task,order);
     const step=id=>task.steps.find(item=>item.id===id);
     const feedback=`<div class="atlas-feedback" role="status"><h4>${escape(result.valid?l.orderCorrect:l.orderIncorrect)}</h4>${result.violations.map(([before,after])=>`<p><strong>${escape(step(before).text)}</strong> ${escape(l.before)} <strong>${escape(step(after).text)}</strong></p>`).join('')}<p>${escape(task.explanation)}</p></div>`;
-    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p>${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" tabindex="-1"><span class="atlas-order-number">${i+1}</span><p>${escape(step(id).text)}</p><div class="atlas-order-actions"><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="up" aria-label="${escape(l.up+': '+step(id).text)}" ${i===0?'disabled':''}>${escape(l.up)}</button><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="down" aria-label="${escape(l.down+': '+step(id).text)}" ${i===order.length-1?'disabled':''}>${escape(l.down)}</button></div></li>`).join('')}</ol><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
+    const hintId=atlas.id+'-'+scenario.id+'-drag-hint';
+    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p id="${escape(hintId)}">${escape(l.dragInstructions)}</p><p class="muted">${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" tabindex="-1"><button type="button" class="atlas-drag-handle" data-atlas-drag aria-label="${escape(l.drag+': '+step(id).text)}" aria-describedby="${escape(hintId)}"><span aria-hidden="true">⠿</span><span class="atlas-order-number" aria-hidden="true">${i+1}</span></button><p>${escape(step(id).text)}</p><div class="atlas-order-actions"><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="up" aria-label="${escape(l.up+': '+step(id).text)}" ${i===0?'disabled':''}>${escape(l.up)}</button><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="down" aria-label="${escape(l.down+': '+step(id).text)}" ${i===order.length-1?'disabled':''}>${escape(l.down)}</button></div></li>`).join('')}</ol><p class="sr-only" role="status" aria-live="polite" data-atlas-drag-status></p><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
   }
 
   function render(atlas, record) {
@@ -114,6 +200,7 @@
   }
 
   function mount(container, atlas, record, save) {
+    unmount(container);
     if(!atlas.cases.some(item=>item.id===record.caseId))record.caseId=atlas.cases[0].id;
     if(!record.cases||typeof record.cases!=='object'||Array.isArray(record.cases))record.cases={};
     const scenario=atlas.cases.find(item=>item.id===record.caseId);
@@ -171,9 +258,20 @@
       current.orderReviewed=false;save();mount(container,atlas,record,save);
       container.querySelector(`[data-atlas-row="${id}"]`).focus();
     });
+    const list=container.querySelector('.atlas-order');
+    if(list){
+      const announce=kind=>{const target=container.querySelector('[data-atlas-drag-status]');if(target)target.textContent=atlas.labels[kind==='start'?'dragStarted':kind==='cancel'?'dragCancelled':'dragUnchanged'];};
+      dragBindings.set(container,bindOrderDrag(list,(order,id)=>{
+        if(!validOrder(scenario.ordering,order))return;
+        current.order=order;current.orderReviewed=false;save();mount(container,atlas,record,save);
+        container.querySelector(`[data-atlas-row="${id}"] [data-atlas-drag]`).focus();
+        container.querySelector('[data-atlas-drag-status]').textContent=atlas.labels.dragMoved.replace('{position}',order.indexOf(id)+1).replace('{total}',order.length);
+      },announce));
+    }
     const orderCheck=container.querySelector('[data-atlas-order-check]');
     if(orderCheck)orderCheck.onclick=()=>{current.orderReviewed=true;attempt();save();mount(container,atlas,record,save);};
   }
+  function unmount(container) {dragBindings.get(container)?.();dragBindings.delete(container);}
   function renderGuide(guide,record) {
     const context=guide.contexts.find(item=>item.id===record.context)||guide.contexts[0],l=guide.labels;
     return `<section class="decision-guide" aria-label="${escape(l.title)}"><h2>${escape(l.title)}</h2><p>${escape(guide.intro)}</p>
@@ -193,5 +291,5 @@
       container.querySelector(`[data-guide-context="${record.context}"]`).focus();
     });
   }
-  window.DecisionAtlas={evaluate,evaluateOrder,render,mount,shuffledIds,choiceOptions,renderGuide,mountGuide};
+  window.DecisionAtlas={evaluate,evaluateOrder,render,mount,unmount,shuffledIds,choiceOptions,renderGuide,mountGuide,bindOrderDrag};
 })();
