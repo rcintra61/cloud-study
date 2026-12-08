@@ -16487,11 +16487,10 @@ window.DVA_TRANSLATIONS.en={
         "title": "Lambda connectivity: from problem to composition",
         "introduction": [
           "A solution starts by reading the problem. The module lessons explain why networking and authorization are separate controls; apply that reasoning here, try a composition, then compare it with a worked explanation.",
-          "Write a hypothesis before opening components. Switch scenarios to see how a new destination changes the decision. Attempts are saved in this course without marking skills mastered or affecting mock-exam scores."
+          "Choose how to practice: compose a solution, select the reason, or arrange a verification plan. Switch scenarios to compare contexts. Choices and attempts are saved without changing exam scores or declaring skill mastery."
         ],
         "labels": {
           "scenario": "Which situation shall we solve?",
-          "hypothesis": "What would you do, and why?",
           "explore": "Explore components and test my composition",
           "selectPieces": "Select components and configuration meeting the requirements. Combine components and compare different paths.",
           "pieces": "Components and configuration",
@@ -16508,7 +16507,28 @@ window.DVA_TRANSLATIONS.en={
             "incomplete": "The composition is still incomplete",
             "incompatible": "A choice violates the constraint",
             "insufficient": "More information is needed to choose a path"
-          }
+          },
+          "modes": {
+            "compose": "Compose a solution",
+            "reason": "Choose the reason",
+            "order": "Order the steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This is a reasoning plan, not a mandatory AWS resource-creation sequence. Independent checks can switch positions.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects the plan dependencies",
+          "orderIncorrect": "Some steps need to change position",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation."
         },
         "sources": [
           {
@@ -16739,7 +16759,75 @@ window.DVA_TRANSLATIONS.en={
             "sources": [
               "s3",
               "s3-interface"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-0",
+                  "text": "Access needs both an S3 network path and authorization to read objects.",
+                  "explanation": "The endpoint and its configuration provide connectivity; GetObject and applicable policies authorize reads. These controls complement each other.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Allowing GetObject alone creates connectivity to S3.",
+                  "explanation": "GetObject authorizes an operation, not endpoint or route-table configuration. An authorized call can still lack a network path.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "S3 only supports Interface Endpoints, never Gateway Endpoints.",
+                  "explanation": "Gateway supports same-Region S3 access from this VPC. Interface can also work, with additional configuration and charges.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identify bucket, GetObject operation, and no-NAT constraint."
+                },
+                {
+                  "id": "path",
+                  "text": "Check the selected S3 path and network configuration."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Check role and policies authorizing the read."
+                },
+                {
+                  "id": "verify",
+                  "text": "Perform a controlled read and verify the result."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
+            }
           },
           {
             "id": "secret-private",
@@ -16821,7 +16909,75 @@ window.DVA_TRANSLATIONS.en={
             "sources": [
               "secrets",
               "auth"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-1",
+                  "text": "Creating a KMS Interface Endpoint automatically grants kms:Decrypt.",
+                  "explanation": "An endpoint provides connectivity, not permission. This code calls GetSecretValue rather than KMS directly.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "An S3 Gateway Endpoint reaches every AWS API without NAT.",
+                  "explanation": "The S3 gateway serves S3. Private Secrets Manager access requires the appropriate integration for that service.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "We need a private Secrets Manager path and secret/key authorization.",
+                  "explanation": "Interface Endpoint, DNS, and Security Group provide API connectivity; GetSecretValue and applicable KMS authorization provide access control.",
+                  "correct": true
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identify GetSecretValue, the secret, and its encryption key."
+                },
+                {
+                  "id": "path",
+                  "text": "Check Secrets Manager endpoint, DNS, and Security Group."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Check GetSecretValue and required decrypt authorization."
+                },
+                {
+                  "id": "verify",
+                  "text": "Retrieve a test secret without logging its value."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
+            }
           },
           {
             "id": "rds-private",
@@ -16870,7 +17026,75 @@ window.DVA_TRANSLATIONS.en={
             "sources": [
               "rds",
               "lambda"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-2",
+                  "text": "Every private RDS connection requires NAT and an Internet Gateway.",
+                  "explanation": "Same-VPC local connectivity does not require internet egress. NAT replaces neither database-port rules nor SQL login.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Use the private address, Security Groups, and an authorized SQL login.",
+                  "explanation": "RDS is in the same VPC. Networking reaches the database; the database checks username, password, and SQL privileges.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Role GetSecretValue permission also grants database table queries.",
+                  "explanation": "Retrieving a password does not grant SQL privileges. The database retains separate authentication and authorization here.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identify database, port, and username/password authentication."
+                },
+                {
+                  "id": "path",
+                  "text": "Check private address and database-path Security Groups."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Check credentials and SQL privileges for the operation."
+                },
+                {
+                  "id": "verify",
+                  "text": "Run a controlled query with test data."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
+            }
           },
           {
             "id": "public-ipv4",
@@ -16917,7 +17141,75 @@ window.DVA_TRANSLATIONS.en={
             "whatIf": "If a compatible private endpoint became available, compare it. IPv6 support would require a different analysis; IPv4 is intentional here.",
             "sources": [
               "internet"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-0",
+                  "text": "IPv4 egress needs configured public NAT, IGW, and routes.",
+                  "explanation": "The API is public, IPv4-only, and has no private integration. Other service endpoints do not provide generic egress.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "A public subnet automatically assigns Lambda a public IP.",
+                  "explanation": "Lambda VPC configuration does not assign the execution environment a public IP. Changing subnets alone is insufficient.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "A Secrets Manager Interface Endpoint can call this external API.",
+                  "explanation": "The endpoint reaches its specific service, not arbitrary internet providers.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Confirm public, IPv4-only API with no private integration."
+                },
+                {
+                  "id": "path",
+                  "text": "Check public NAT, IGW, and route tables."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Check DNS, egress rules, and provider access requirements."
+                },
+                {
+                  "id": "verify",
+                  "text": "Make a controlled HTTPS call and observe the response."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
+            }
           },
           {
             "id": "combined",
@@ -17062,7 +17354,75 @@ window.DVA_TRANSLATIONS.en={
               "auth",
               "rds",
               "internet"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-1",
+                  "text": "NAT replaces all endpoints and grants service permissions.",
+                  "explanation": "NAT grants no authorization and alone does not meet the stated private AWS-path requirement.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "The Secrets Manager endpoint also creates the RDS SQL connection.",
+                  "explanation": "Vault API and SQL port are different destinations. GetSecretValue success does not validate database connectivity.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Each destination needs connectivity and authorization appropriate to its call.",
+                  "explanation": "Combine S3, Secrets Manager, RDS, and public API paths. Role, key policy, and SQL login perform different jobs.",
+                  "correct": true
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Separate the four calls and their destination requirements."
+                },
+                {
+                  "id": "path",
+                  "text": "Check private paths and public API IPv4 egress."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Check AWS permissions, KMS authorization, and SQL login for each call."
+                },
+                {
+                  "id": "verify",
+                  "text": "Test calls individually, then the integrated flow."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
+            }
           },
           {
             "id": "unknown",
@@ -17094,7 +17454,71 @@ window.DVA_TRANSLATIONS.en={
             "sources": [
               "lambda",
               "internet"
-            ]
+            ],
+            "defaultMode": "reason",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-2",
+                  "text": "Grant AdministratorAccess before investigating the error.",
+                  "explanation": "Unjustified privilege expansion neither establishes connectivity nor identifies the responsible control. Collect facts first.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "First identify destination, operation, constraints, and observed error.",
+                  "explanation": "These facts distinguish network and authorization issues and delimit candidate paths.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Creating NAT immediately is safest regardless of destination.",
+                  "explanation": "Without destination and constraints, NAT may be unnecessary or incompatible. It cannot repair denied authorization.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Collect hostname/API, operation, and observed error."
+                },
+                {
+                  "id": "path",
+                  "text": "Identify private-access, IPv4, or no-NAT constraints."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Compare paths compatible with those facts."
+                },
+                {
+                  "id": "verify",
+                  "text": "Prepare a controlled test of the selected path."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "path",
+                  "authorization"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation."
+            }
           }
         ]
       }

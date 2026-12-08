@@ -758,8 +758,8 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
 .decision-atlas { margin-bottom:32px; max-width:80ch; }
 .decision-box { min-width:0; overflow-wrap:anywhere; }
 .decision-atlas p { line-height:1.8; margin:14px 0; }
-.atlas-picker,.atlas-hypothesis { display:grid; gap:8px; margin:22px 0; font-weight:650; }
-.atlas-picker select,.atlas-hypothesis textarea { width:100%; min-width:0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--text); font:inherit; }
+.atlas-picker { display:grid; gap:8px; margin:22px 0; font-weight:650; }
+.atlas-picker select { width:100%; min-width:0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--text); font:inherit; }
 .atlas-case { padding:clamp(16px,3vw,28px); border:1px solid var(--border); border-radius:16px; background:var(--panel); }
 .atlas-options,.atlas-worked { margin:20px 0; padding:16px; border:1px solid var(--border); border-radius:12px; }
 .decision-atlas summary { cursor:pointer; font-weight:700; line-height:1.5; }
@@ -775,7 +775,18 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
 .atlas-feedback section { margin:18px 0; }
 .atlas-feedback h4 { margin-bottom:4px; }
 .atlas-sources { line-height:1.8; overflow-wrap:anywhere; font-size:.9rem; }
-@media(max-width:640px) { .atlas-pieces { grid-template-columns:1fr; } .atlas-picker select,.atlas-hypothesis textarea { font-size:16px; } }
+.atlas-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:24px 0 14px; }
+.atlas-modes button { min-width:0; min-height:48px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--panel-2); color:var(--text); font:inherit; font-weight:650; cursor:pointer; }
+.atlas-modes button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-strong); }
+.atlas-reasons { grid-template-columns:1fr; }
+.atlas-reasons label > span { line-height:1.7; }
+.atlas-order { list-style:none; padding:0; display:grid; gap:12px; }
+.atlas-order li { display:grid; grid-template-columns:28px minmax(0,1fr); gap:8px 12px; align-items:start; padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--panel-2); }
+.atlas-order li p { margin:0; overflow-wrap:anywhere; }
+.atlas-order-number { font-weight:800; line-height:1.8; color:var(--accent-strong); }
+.atlas-order-actions { grid-column:2; display:flex; flex-wrap:wrap; gap:8px; }
+.atlas-order-actions button { min-height:44px; }
+@media(max-width:640px) { .atlas-pieces { grid-template-columns:1fr; } .atlas-picker select { font-size:16px; } .atlas-modes button { font-size:14px; } }
 
 /* Small touch screens: preserve content width and let long code scroll locally. */
 @media (max-width: 520px) {

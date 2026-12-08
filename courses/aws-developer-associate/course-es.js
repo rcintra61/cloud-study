@@ -16483,11 +16483,10 @@ window.DVA_TRANSLATIONS.es={
         "title": "Conectividad Lambda: del problema a la composición",
         "introduction": [
           "La solución empieza al leer el problema. Las aulas distinguen red y autorización; aplica aquí el razonamiento, intenta una composición y compárala con la explicación resuelta.",
-          "Escribe una hipótesis antes de abrir las piezas. Cambia el escenario para ver cómo otro destino cambia la decisión. Los intentos se guardan sin declarar dominio de habilidades ni cambiar notas de simulacros."
+          "Elige cómo practicar: componer una solución, seleccionar el motivo u ordenar un plan de verificación. Cambia de escenario para comparar contextos. Se guardan elecciones e intentos sin alterar notas ni declarar dominio."
         ],
         "labels": {
           "scenario": "¿Qué situación vamos a resolver?",
-          "hypothesis": "¿Qué harías y por qué?",
           "explore": "Explorar piezas y probar mi composición",
           "selectPieces": "Selecciona componentes y configuración que cumplen requisitos. Combina piezas y compara rutas.",
           "pieces": "Componentes y configuración",
@@ -16504,7 +16503,28 @@ window.DVA_TRANSLATIONS.es={
             "incomplete": "La composición está incompleta",
             "incompatible": "Una elección viola la restricción",
             "insufficient": "Falta información para elegir una ruta"
-          }
+          },
+          "modes": {
+            "compose": "Componer solución",
+            "reason": "Elegir el motivo",
+            "order": "Ordenar pasos"
+          },
+          "modeGroup": "¿Cómo quieres practicar?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
+          "reasonCheck": "Comprobar justificación",
+          "reasonCorrect": "La justificación corresponde al caso",
+          "reasonIncorrect": "La justificación no corresponde al caso",
+          "reasonMissing": "Elige una justificación antes de comprobar.",
+          "orderPrompt": "Ordena el plan de verificación",
+          "orderInstructions": "Usa Subir y Bajar. Es un plan de razonamiento, no una secuencia obligatoria de creación AWS. Las comprobaciones independientes pueden intercambiarse.",
+          "up": "Subir",
+          "down": "Bajar",
+          "orderCheck": "Comprobar orden",
+          "orderCorrect": "La secuencia respeta las dependencias",
+          "orderIncorrect": "Algunos pasos necesitan cambiar de posición",
+          "before": "debe ir antes de",
+          "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
+          "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada."
         },
         "sources": [
           {
@@ -16735,7 +16755,75 @@ window.DVA_TRANSLATIONS.es={
             "sources": [
               "s3",
               "s3-interface"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-0",
+                  "text": "El acceso necesita ruta a S3 y autorización de lectura.",
+                  "explanation": "Endpoint y configuración dan conectividad; GetObject y policies aplicables autorizan lectura. Son controles complementarios.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Permitir GetObject crea automáticamente la conexión a S3.",
+                  "explanation": "GetObject autoriza una operación, no configura endpoints ni route tables. Puede existir autorización sin ruta.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "S3 solo admite Interface Endpoint, nunca Gateway Endpoint.",
+                  "explanation": "Gateway permite acceso S3 de la misma Región desde esta VPC. Interface también funciona con configuración y cobro adicionales.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identificar bucket, GetObject y restricción sin NAT."
+                },
+                {
+                  "id": "path",
+                  "text": "Comprobar ruta S3 y configuración de red."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comprobar role y policies de lectura."
+                },
+                {
+                  "id": "verify",
+                  "text": "Ejecutar lectura controlada y verificar resultado."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden."
+            }
           },
           {
             "id": "secret-private",
@@ -16817,7 +16905,75 @@ window.DVA_TRANSLATIONS.es={
             "sources": [
               "secrets",
               "auth"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-1",
+                  "text": "Crear KMS Interface Endpoint concede kms:Decrypt automáticamente.",
+                  "explanation": "Endpoint da conectividad, no permiso. Este código llama GetSecretValue, no directamente a KMS.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "S3 Gateway Endpoint accede a cualquier API AWS sin NAT.",
+                  "explanation": "El gateway S3 atiende S3. Secrets Manager requiere su integración privada apropiada.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Necesitamos ruta privada al cofre y autorizaciones del secreto y la clave.",
+                  "explanation": "Interface Endpoint, DNS y Security Group dan conectividad; GetSecretValue y autorización KMS controlan acceso.",
+                  "correct": true
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identificar GetSecretValue, secreto y clave."
+                },
+                {
+                  "id": "path",
+                  "text": "Comprobar endpoint, DNS y Security Group del cofre."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comprobar GetSecretValue y autorización decrypt necesaria."
+                },
+                {
+                  "id": "verify",
+                  "text": "Recuperar secreto de prueba sin registrar su valor."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden."
+            }
           },
           {
             "id": "rds-private",
@@ -16866,7 +17022,75 @@ window.DVA_TRANSLATIONS.es={
             "sources": [
               "rds",
               "lambda"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-2",
+                  "text": "Toda conexión RDS privada exige NAT e Internet Gateway.",
+                  "explanation": "La ruta local de la VPC no exige internet. NAT no sustituye reglas de puerto ni login SQL.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Usar dirección privada, Security Groups y login SQL autorizado.",
+                  "explanation": "RDS está en la misma VPC. La red conecta; el banco comprueba usuario, contraseña y privilegios SQL.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "GetSecretValue en la role también autoriza consultas SQL.",
+                  "explanation": "Obtener contraseña no concede privilegios SQL. El banco conserva autenticación y autorización separadas.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Identificar banco, puerto y autenticación usuario/contraseña."
+                },
+                {
+                  "id": "path",
+                  "text": "Comprobar dirección privada y Security Groups del banco."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comprobar credenciales y privilegios SQL necesarios."
+                },
+                {
+                  "id": "verify",
+                  "text": "Ejecutar consulta controlada con datos de prueba."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden."
+            }
           },
           {
             "id": "public-ipv4",
@@ -16913,7 +17137,75 @@ window.DVA_TRANSLATIONS.es={
             "whatIf": "Si existiera endpoint privado compatible, compáralo. IPv6 exigiría otro análisis; IPv4 es intencional.",
             "sources": [
               "internet"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-0",
+                  "text": "La salida IPv4 necesita NAT público, IGW y rutas configuradas.",
+                  "explanation": "La API es pública, solo IPv4 y sin integración privada. Otros endpoints no dan salida genérica.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Una subnet pública da automáticamente IP pública a Lambda.",
+                  "explanation": "La configuración VPC no asigna IP pública al entorno Lambda. Cambiar subnet no basta.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "El Interface Endpoint Secrets Manager sirve para la API externa.",
+                  "explanation": "Conecta a su servicio específico, no funciona como salida a cualquier proveedor.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Confirmar API pública solo IPv4 y sin integración privada."
+                },
+                {
+                  "id": "path",
+                  "text": "Comprobar NAT público, IGW y route tables."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comprobar DNS, salida y requisitos del proveedor."
+                },
+                {
+                  "id": "verify",
+                  "text": "Ejecutar llamada HTTPS controlada y observar respuesta."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden."
+            }
           },
           {
             "id": "combined",
@@ -17058,7 +17350,75 @@ window.DVA_TRANSLATIONS.es={
               "auth",
               "rds",
               "internet"
-            ]
+            ],
+            "defaultMode": "compose",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-1",
+                  "text": "NAT sustituye todos los endpoints y concede permisos AWS.",
+                  "explanation": "NAT no concede autorización ni satisface solo el requisito de rutas privadas AWS.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-2",
+                  "text": "El endpoint del cofre también crea la conexión SQL a RDS.",
+                  "explanation": "API del cofre y puerto SQL son destinos distintos. GetSecretValue no valida conectividad SQL.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Cada destino requiere su ruta y autorizaciones correspondientes.",
+                  "explanation": "Combina rutas S3, Secrets Manager, RDS y API pública. Role, key policy y login SQL tienen funciones diferentes.",
+                  "correct": true
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Separar las cuatro llamadas y sus requisitos."
+                },
+                {
+                  "id": "path",
+                  "text": "Comprobar rutas privadas y salida IPv4 externa."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comprobar permisos AWS, KMS y login SQL de cada llamada."
+                },
+                {
+                  "id": "verify",
+                  "text": "Probar llamadas por separado y después el flujo integrado."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "identify",
+                  "authorization"
+                ],
+                [
+                  "path",
+                  "verify"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden."
+            }
           },
           {
             "id": "unknown",
@@ -17090,7 +17450,71 @@ window.DVA_TRANSLATIONS.es={
             "sources": [
               "lambda",
               "internet"
-            ]
+            ],
+            "defaultMode": "reason",
+            "reasoning": {
+              "options": [
+                {
+                  "id": "reason-2",
+                  "text": "Conceder AdministratorAccess antes de investigar el error.",
+                  "explanation": "Ampliar privilegios sin evidencia no conecta ni identifica la causa. Obtén primero los hechos.",
+                  "correct": false
+                },
+                {
+                  "id": "reason-0",
+                  "text": "Primero obtener destino, operación, restricciones y error.",
+                  "explanation": "Estos hechos distinguen red de autorización y delimitan rutas candidatas.",
+                  "correct": true
+                },
+                {
+                  "id": "reason-1",
+                  "text": "Crear NAT inmediatamente es lo más seguro para cualquier destino.",
+                  "explanation": "Sin conocer destino y restricciones puede ser innecesario o incompatible; no corrige autorización denegada.",
+                  "correct": false
+                }
+              ]
+            },
+            "ordering": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "text": "Obtener hostname/API, operación y error."
+                },
+                {
+                  "id": "path",
+                  "text": "Identificar restricciones privadas, IPv4 o sin NAT."
+                },
+                {
+                  "id": "authorization",
+                  "text": "Comparar rutas compatibles con estos hechos."
+                },
+                {
+                  "id": "verify",
+                  "text": "Preparar prueba controlada de la ruta elegida."
+                }
+              ],
+              "initialOrder": [
+                "verify",
+                "path",
+                "identify",
+                "authorization"
+              ],
+              "constraints": [
+                [
+                  "identify",
+                  "path"
+                ],
+                [
+                  "path",
+                  "authorization"
+                ],
+                [
+                  "authorization",
+                  "verify"
+                ]
+              ],
+              "explanation": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada."
+            }
           }
         ]
       }
