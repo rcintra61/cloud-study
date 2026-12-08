@@ -12104,6 +12104,53 @@ window.DVA_TRANSLATIONS.en={
             }
           ],
           "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html"
+        },
+        {
+          "id": "dva-decision-narrative-1",
+          "depth": "deep",
+          "title": "Find the path before choosing a component",
+          "text": "Imagine one Lambda reading S3 files, querying a private database, and calling a payment API. Each destination needs its own path and authorization. Asking which service fixes access is premature until you know where the call goes, what it does, and which constraints matter.",
+          "paragraphs": [
+            "Can I reach the destination, and may I perform this operation, are independent questions. Routes, DNS, and Security Groups address the first; IAM, resource policies, and service authentication address the second. A working endpoint can deliver a request that the service rejects with AccessDenied. A permissive role can also exist without a network path to the API.",
+            "Identify destination, Region, protocol, and private-access requirements. No internet is a constraint; operational simplicity compares paths that remain valid. If the destination is unspecified, ask for it rather than creating NAT by habit. Compare components relevant to this problem rather than inventorying all of AWS."
+          ],
+          "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "id": "dva-decision-narrative-2",
+          "depth": "deep",
+          "title": "S3, Secrets Manager, and RDS require different reasoning",
+          "text": "For a private-subnet Lambda reading a same-Region bucket from its own VPC, an S3 Gateway Endpoint is often the simple path. Associate it with the route tables of participating subnets. An endpoint without the right table is incomplete; an execution role with GetObject but no path provides authorization without transport.",
+          "paragraphs": [
+            "S3 also supports Interface Endpoints. They use private interfaces, need appropriate Security Groups and DNS configuration, and have their own charges. They can support contexts beyond the gateway path, such as on-premises private connectivity. Gateway is not mandatory for every S3 scenario: compare caller location and requirements. This exercise’s interface path uses an endpoint-specific hostname in the client.",
+            "Secrets Manager uses an Interface Endpoint for private API access. With private DNS and appropriate VPC DNS settings, its normal service hostname can use the private path. A private RDS database in the same VPC instead uses local connectivity and Security Group rules on the DB port. A Secrets Manager endpoint accesses the vault API, not the SQL connection.",
+            "This database uses username/password authentication. A role can permit retrieving credentials, but the database still validates login and SQL privileges. For a customer managed KMS key protecting the secret, check decrypt authorization. Retrieving a secret does not mean application code calls KMS directly; a KMS Interface Endpoint is not automatically necessary merely because a key protects the secret."
+          ],
+          "source": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+        },
+        {
+          "id": "dva-decision-narrative-3",
+          "depth": "deep",
+          "title": "A different destination changes the composition",
+          "text": "Now add a public API supporting only IPv4 and no private endpoint for this application. S3 and Secrets Manager endpoints do not provide general internet egress. A VPC-connected Lambda can use a Public NAT Gateway, Internet Gateway, and appropriate routes for this path. A public subnet does not give the execution environment a public IP.",
+          "paragraphs": [
+            "The private subnet sends default IPv4 egress to NAT. Public NAT resides in a subnet with an IGW path and appropriate public configuration. DNS, egress rules, and destination availability must also work. IAM does not create these routes. Verify each segment in a real configuration rather than treating a diagram as proof.",
+            "For all four destinations, combine paths: gateway or interface for S3, interface for Secrets Manager, local access for RDS, and NAT egress for the public API. In this exercise AWS service traffic must remain private even with public API egress. NAT addresses an additional requirement rather than automatically replacing the earlier paths.",
+            "Change one requirement and reconsider. If the external API is removed, NAT is no longer necessary for these private destinations. If the S3 caller becomes on-premises, the gateway/interface comparison changes. Understanding those changes demonstrates reasoning beyond memorized associations."
+          ],
+          "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "id": "dva-decision-narrative-4",
+          "depth": "deep",
+          "title": "From symptoms to evidence: AccessDenied versus timeout",
+          "text": "AccessDenied normally means an authorization response was received. Identify principal, action, and resource; inspect execution role, resource policy, denies, and endpoint policy. Include KMS authorization when a customer managed key protects the secret. Do not make buckets public or grant AdministratorAccess to conceal an unexplained policy failure.",
+          "paragraphs": [
+            "For a timeout, identify the waiting call, resolved hostname, selected subnets, route tables, and Security Group rules. Also inspect target health, saturation, and client time budgets. Timeout does not prove a network fault; the operation failed to finish on time. Logs and traces distinguish network waits, database waits, and slow processing.",
+            "If GetSecretValue succeeds but SQL times out, vault success does not validate the database path: they are different destinations. Check the private address, port, and RDS Security Group before modifying vault policy. If connection succeeds but credentials are rejected, investigate authentication and SQL privileges.",
+            "Test one hypothesis at a time and predict the result before making changes. Confirm fixes with controlled synthetic-data calls without logging secrets. The Decisions exercise trains this reasoning; it neither changes AWS resources nor replaces integration testing in an authorized environment."
+          ],
+          "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html"
         }
       ],
       "decisions": [
@@ -16283,6 +16330,34 @@ window.DVA_TRANSLATIONS.en={
         {
           "title": "Protect a Function URL behind CloudFront",
           "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html"
+        },
+        {
+          "title": "Lambda · VPC",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "title": "Lambda · internet",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "title": "S3 · Gateway Endpoint",
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+        },
+        {
+          "title": "S3 · Interface Endpoint",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html"
+        },
+        {
+          "title": "Secrets Manager · VPC Endpoint",
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html"
+        },
+        {
+          "title": "Secrets Manager · IAM/KMS",
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html"
+        },
+        {
+          "title": "RDS · Security Groups",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html"
         }
       ],
       "skills": [
@@ -16396,8 +16471,633 @@ window.DVA_TRANSLATIONS.en={
         {
           "term": "OAC",
           "definition": "Origin Access Control"
+        },
+        {
+          "term": "DNS",
+          "definition": "Domain Name System"
+        },
+        {
+          "term": "IPv4",
+          "definition": "Internet Protocol version 4"
         }
-      ]
+      ],
+      "decisionAtlas": {
+        "id": "lambda-connectivity-v1",
+        "language": "en",
+        "title": "Lambda connectivity: from problem to composition",
+        "introduction": [
+          "A solution starts by reading the problem. The module lessons explain why networking and authorization are separate controls; apply that reasoning here, try a composition, then compare it with a worked explanation.",
+          "Write a hypothesis before opening components. Switch scenarios to see how a new destination changes the decision. Attempts are saved in this course without marking skills mastered or affecting mock-exam scores."
+        ],
+        "labels": {
+          "scenario": "Which situation shall we solve?",
+          "hypothesis": "What would you do, and why?",
+          "explore": "Explore components and test my composition",
+          "selectPieces": "Select components and configuration meeting the requirements. Combine components and compare different paths.",
+          "pieces": "Components and configuration",
+          "check": "Check my reasoning",
+          "explanation": "Read the worked explanation",
+          "whatIf": "What if the context changes?",
+          "dependency": "Configuration still needed",
+          "extra": "Components without a demonstrated need here",
+          "extraReason": "They may belong to another solution, but add them only when a requirement justifies their purpose.",
+          "limits": "This analysis covers the stated requirements. Actual policies, DNS, routes, and network rules still need validation in an authorized environment.",
+          "status": {
+            "recommended": "Meets requirements with the preferred path",
+            "tradeoff": "Meets requirements with trade-offs or extra components",
+            "incomplete": "The composition is still incomplete",
+            "incompatible": "A choice violates the constraint",
+            "insufficient": "More information is needed to choose a path"
+          }
+        },
+        "sources": [
+          {
+            "id": "lambda",
+            "title": "Lambda · VPC",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+          },
+          {
+            "id": "internet",
+            "title": "Lambda · internet",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+          },
+          {
+            "id": "s3",
+            "title": "S3 · Gateway Endpoint",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+          },
+          {
+            "id": "s3-interface",
+            "title": "S3 · Interface Endpoint",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html"
+          },
+          {
+            "id": "secrets",
+            "title": "Secrets Manager · VPC Endpoint",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html"
+          },
+          {
+            "id": "auth",
+            "title": "Secrets Manager · IAM/KMS",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html"
+          },
+          {
+            "id": "rds",
+            "title": "RDS · Security Groups",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html"
+          }
+        ],
+        "verifiedAt": "2026-12-08",
+        "skills": [
+          "1.2.1",
+          "2.1.6",
+          "2.2.7",
+          "4.1.1"
+        ],
+        "scope": "bounded-pilot",
+        "pieces": [
+          {
+            "id": "s3-gateway",
+            "requires": [
+              "s3-routes"
+            ],
+            "source": "s3",
+            "name": "S3 Gateway Endpoint",
+            "description": "Connects this VPC to same-Region S3 through the gateway path; does not grant bucket read access."
+          },
+          {
+            "id": "s3-routes",
+            "requires": [],
+            "source": "s3",
+            "name": "S3 route tables",
+            "description": "Associate the route tables used by Lambda subnets with the Gateway Endpoint."
+          },
+          {
+            "id": "s3-interface",
+            "requires": [
+              "endpoint-sg",
+              "endpoint-dns"
+            ],
+            "source": "s3-interface",
+            "name": "S3 Interface Endpoint",
+            "description": "Provides S3 access through private interfaces; needs access configuration and has its own charges."
+          },
+          {
+            "id": "secret-interface",
+            "requires": [
+              "endpoint-sg",
+              "endpoint-dns"
+            ],
+            "source": "secrets",
+            "name": "Secrets Manager Interface Endpoint",
+            "description": "Provides a private path to the Secrets Manager API without NAT."
+          },
+          {
+            "id": "endpoint-sg",
+            "requires": [],
+            "source": "secrets",
+            "name": "Interface Endpoint Security Group",
+            "description": "Allow Lambda HTTPS to the endpoint; check source egress and endpoint ingress on 443."
+          },
+          {
+            "id": "endpoint-dns",
+            "requires": [],
+            "source": "s3-interface",
+            "name": "Interface Endpoint DNS",
+            "description": "Use its endpoint-specific name; Secrets Manager private DNS also supports the normal service hostname."
+          },
+          {
+            "id": "public-nat",
+            "requires": [
+              "igw",
+              "default-route"
+            ],
+            "source": "internet",
+            "name": "Public NAT Gateway",
+            "description": "IPv4 egress from private subnets to public destinations through the configured IGW path."
+          },
+          {
+            "id": "igw",
+            "requires": [],
+            "source": "internet",
+            "name": "Internet Gateway (IGW)",
+            "description": "VPC internet connection; alone gives Lambda neither a public IP nor internet access."
+          },
+          {
+            "id": "default-route",
+            "requires": [],
+            "source": "internet",
+            "name": "NAT egress routes",
+            "description": "Private subnet: IPv4 default route to NAT; NAT public subnet: route to the IGW."
+          },
+          {
+            "id": "execution-role",
+            "requires": [],
+            "source": "auth",
+            "name": "Execution role permissions",
+            "description": "Allow necessary resource actions such as GetObject or GetSecretValue; check denies and resource/endpoint policies."
+          },
+          {
+            "id": "kms-permission",
+            "requires": [],
+            "source": "auth",
+            "name": "KMS authorization for the secret",
+            "description": "Allow kms:Decrypt and use of the customer managed key under applicable key policy/IAM authorization."
+          },
+          {
+            "id": "db-path",
+            "requires": [],
+            "source": "rds",
+            "name": "RDS local path and Security Groups",
+            "description": "Use the private DB address and allow its port from the Lambda Security Group; check source egress."
+          },
+          {
+            "id": "db-login",
+            "requires": [],
+            "source": "rds",
+            "name": "Database authentication and privileges",
+            "description": "In this scenario, use valid username/password with SQL permissions; an IAM role does not replace this login."
+          },
+          {
+            "id": "kms-endpoint",
+            "requires": [],
+            "source": "auth",
+            "name": "KMS Interface Endpoint",
+            "description": "Network path for direct application calls to KMS; not permission to decrypt."
+          }
+        ],
+        "cases": [
+          {
+            "id": "s3-private",
+            "title": "Read same-Region S3 without NAT",
+            "problem": "Read objects from a same-Region bucket. The company prohibits creating NAT; prefer a simple path from this VPC.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. The bucket uses SSE-S3 with no additional KMS authorization here. This accesses the object API, not the website endpoint.",
+            "requirements": [
+              {
+                "id": "s3",
+                "title": "Reach S3 without NAT",
+                "missing": "A complete S3 path is missing: gateway and route tables, or interface with Security Group and DNS.",
+                "alternatives": [
+                  {
+                    "id": "gateway",
+                    "all": [
+                      "s3-gateway",
+                      "s3-routes"
+                    ],
+                    "preferred": true,
+                    "explanation": "Gateway and its tables provide the preferred same-VPC/Region path without adding private interfaces."
+                  },
+                  {
+                    "id": "interface",
+                    "all": [
+                      "s3-interface",
+                      "endpoint-sg",
+                      "endpoint-dns"
+                    ],
+                    "preferred": false,
+                    "explanation": "An Interface Endpoint also works with correct DNS and Security Groups, but adds configuration and charges needing justification."
+                  }
+                ]
+              },
+              {
+                "id": "role",
+                "title": "Authorize the AWS operation",
+                "missing": "Execution role authorization for the action/resource is missing; other applicable policies also matter.",
+                "alternatives": [
+                  {
+                    "id": "role",
+                    "all": [
+                      "execution-role"
+                    ],
+                    "preferred": true,
+                    "explanation": "The role authorizes scenario operations on appropriate resources. This complements networking rather than creating it."
+                  }
+                ]
+              }
+            ],
+            "candidates": [
+              "s3-gateway",
+              "s3-routes",
+              "s3-interface",
+              "endpoint-sg",
+              "endpoint-dns",
+              "execution-role",
+              "public-nat",
+              "igw",
+              "default-route"
+            ],
+            "forbidden": [
+              "public-nat"
+            ],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [],
+            "explanation": [
+              "Separate GetObject authorization from the bucket network path. Identity and applicable policies authorize; endpoints and routes provide connectivity. Neither completes the other.",
+              "Gateway plus correct route tables is preferred here. Interface with DNS and Security Group also works, with extra configuration and charges. NAT violates the stated constraint."
+            ],
+            "whatIf": "If the consumer were on-premises requiring private connectivity, Gateway would not provide that same path. Interface would then have a functional justification.",
+            "sources": [
+              "s3",
+              "s3-interface"
+            ]
+          },
+          {
+            "id": "secret-private",
+            "title": "Retrieve a secret without NAT",
+            "problem": "Retrieve a secret through the Secrets Manager API without creating NAT.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. The secret uses a customer managed KMS key. Code calls GetSecretValue, not the KMS API directly.",
+            "requirements": [
+              {
+                "id": "secret",
+                "title": "Reach Secrets Manager without NAT",
+                "missing": "The Secrets Manager Interface Endpoint and its network/DNS configuration are missing.",
+                "alternatives": [
+                  {
+                    "id": "private-secret",
+                    "all": [
+                      "secret-interface",
+                      "endpoint-sg",
+                      "endpoint-dns"
+                    ],
+                    "preferred": true,
+                    "explanation": "Endpoint, Security Group, and DNS provide private API connectivity; operation authorization remains necessary."
+                  }
+                ]
+              },
+              {
+                "id": "role",
+                "title": "Authorize the AWS operation",
+                "missing": "Execution role authorization for the action/resource is missing; other applicable policies also matter.",
+                "alternatives": [
+                  {
+                    "id": "role",
+                    "all": [
+                      "execution-role"
+                    ],
+                    "preferred": true,
+                    "explanation": "The role authorizes scenario operations on appropriate resources. This complements networking rather than creating it."
+                  }
+                ]
+              },
+              {
+                "id": "kms",
+                "title": "Authorize secret decryption",
+                "missing": "Applicable authorization for the customer managed key is missing.",
+                "alternatives": [
+                  {
+                    "id": "key",
+                    "all": [
+                      "kms-permission"
+                    ],
+                    "preferred": true,
+                    "explanation": "Key authorization supports secret retrieval without creating a network path or requiring direct KMS calls from this code."
+                  }
+                ]
+              }
+            ],
+            "candidates": [
+              "secret-interface",
+              "endpoint-sg",
+              "endpoint-dns",
+              "execution-role",
+              "kms-permission",
+              "kms-endpoint",
+              "s3-gateway",
+              "s3-routes",
+              "public-nat",
+              "igw",
+              "default-route"
+            ],
+            "forbidden": [
+              "public-nat"
+            ],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [],
+            "explanation": [
+              "Select the Secrets Manager Interface Endpoint and complete HTTPS access. With suitable private DNS, the SDK can keep its normal service hostname. An S3 Gateway Endpoint does not reach arbitrary AWS APIs.",
+              "Allow GetSecretValue and required key decryption. Creating a KMS endpoint grants no key permission and is not automatically required for this code’s GetSecretValue call."
+            ],
+            "whatIf": "If code began calling KMS directly, also evaluate networking for that new call. This differs from authorizing key use during secret retrieval.",
+            "sources": [
+              "secrets",
+              "auth"
+            ]
+          },
+          {
+            "id": "rds-private",
+            "title": "Connect to private same-VPC RDS",
+            "problem": "Query private RDS in the same VPC. The password was already retrieved securely; do not create NAT.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. The database uses username/password, without IAM database authentication in this exercise.",
+            "requirements": [
+              {
+                "id": "db",
+                "title": "Connect and authenticate to RDS",
+                "missing": "Local path/Security Groups and appropriate SQL authentication are missing.",
+                "alternatives": [
+                  {
+                    "id": "local-db",
+                    "all": [
+                      "db-path",
+                      "db-login"
+                    ],
+                    "preferred": true,
+                    "explanation": "The private address and database-port rules provide connectivity. RDS validates SQL login; IAM does not replace the password in this scenario."
+                  }
+                ]
+              }
+            ],
+            "candidates": [
+              "db-path",
+              "db-login",
+              "execution-role",
+              "secret-interface",
+              "endpoint-sg",
+              "endpoint-dns",
+              "public-nat",
+              "igw",
+              "default-route"
+            ],
+            "forbidden": [
+              "public-nat"
+            ],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [],
+            "explanation": [
+              "SQL uses the private RDS address. Check local connectivity, DB-port ingress from the Lambda Security Group, and appropriate source egress. This is not a Secrets Manager API call.",
+              "RDS still validates credentials and SQL privileges. Role GetSecretValue alone does not grant table queries; NAT is not the missing control for local connectivity."
+            ],
+            "whatIf": "Vault retrieval succeeding while SQL times out points to a different path. A successful connection followed by credential rejection instead calls for login/privilege investigation.",
+            "sources": [
+              "rds",
+              "lambda"
+            ]
+          },
+          {
+            "id": "public-ipv4",
+            "title": "Call an IPv4-only public API",
+            "problem": "Call a public HTTPS API supporting IPv4 only. Its provider offers no private integration.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. The exercise API needs no AWS credentials. NAT creation is allowed.",
+            "requirements": [
+              {
+                "id": "internet",
+                "title": "Reach the public IPv4 API",
+                "missing": "Combine public NAT, IGW, and appropriate egress routes.",
+                "alternatives": [
+                  {
+                    "id": "nat-egress",
+                    "all": [
+                      "public-nat",
+                      "igw",
+                      "default-route"
+                    ],
+                    "preferred": true,
+                    "explanation": "NAT, IGW, and routes provide the specified IPv4 egress; private endpoints do not offer this general-purpose path."
+                  }
+                ]
+              }
+            ],
+            "candidates": [
+              "public-nat",
+              "igw",
+              "default-route",
+              "s3-gateway",
+              "s3-routes",
+              "secret-interface",
+              "endpoint-sg",
+              "endpoint-dns",
+              "execution-role"
+            ],
+            "forbidden": [],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [],
+            "explanation": [
+              "Combine Public NAT Gateway, IGW, and subnet egress routes. Public NAT needs appropriate public configuration; components represent a configured path, not merely a service name.",
+              "S3 and Secrets Manager endpoints reach specific services. Broad IAM cannot provide external egress; a public subnet does not give Lambda a public IP either."
+            ],
+            "whatIf": "If a compatible private endpoint became available, compare it. IPv6 support would require a different analysis; IPv4 is intentional here.",
+            "sources": [
+              "internet"
+            ]
+          },
+          {
+            "id": "combined",
+            "title": "Use all four destinations in one function",
+            "problem": "Read S3, retrieve a secret, connect to private RDS, and call the IPv4 public API. AWS service traffic must use the stated private paths.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. S3 is same-Region with SSE-S3. The secret uses a customer managed key; RDS uses username/password. The public API has no private integration.",
+            "requirements": [
+              {
+                "id": "s3",
+                "title": "Reach S3 without NAT",
+                "missing": "A complete S3 path is missing: gateway and route tables, or interface with Security Group and DNS.",
+                "alternatives": [
+                  {
+                    "id": "gateway",
+                    "all": [
+                      "s3-gateway",
+                      "s3-routes"
+                    ],
+                    "preferred": true,
+                    "explanation": "Gateway and its tables provide the preferred same-VPC/Region path without adding private interfaces."
+                  },
+                  {
+                    "id": "interface",
+                    "all": [
+                      "s3-interface",
+                      "endpoint-sg",
+                      "endpoint-dns"
+                    ],
+                    "preferred": false,
+                    "explanation": "An Interface Endpoint also works with correct DNS and Security Groups, but adds configuration and charges needing justification."
+                  }
+                ]
+              },
+              {
+                "id": "secret",
+                "title": "Reach Secrets Manager without NAT",
+                "missing": "The Secrets Manager Interface Endpoint and its network/DNS configuration are missing.",
+                "alternatives": [
+                  {
+                    "id": "private-secret",
+                    "all": [
+                      "secret-interface",
+                      "endpoint-sg",
+                      "endpoint-dns"
+                    ],
+                    "preferred": true,
+                    "explanation": "Endpoint, Security Group, and DNS provide private API connectivity; operation authorization remains necessary."
+                  }
+                ]
+              },
+              {
+                "id": "role",
+                "title": "Authorize the AWS operation",
+                "missing": "Execution role authorization for the action/resource is missing; other applicable policies also matter.",
+                "alternatives": [
+                  {
+                    "id": "role",
+                    "all": [
+                      "execution-role"
+                    ],
+                    "preferred": true,
+                    "explanation": "The role authorizes scenario operations on appropriate resources. This complements networking rather than creating it."
+                  }
+                ]
+              },
+              {
+                "id": "kms",
+                "title": "Authorize secret decryption",
+                "missing": "Applicable authorization for the customer managed key is missing.",
+                "alternatives": [
+                  {
+                    "id": "key",
+                    "all": [
+                      "kms-permission"
+                    ],
+                    "preferred": true,
+                    "explanation": "Key authorization supports secret retrieval without creating a network path or requiring direct KMS calls from this code."
+                  }
+                ]
+              },
+              {
+                "id": "db",
+                "title": "Connect and authenticate to RDS",
+                "missing": "Local path/Security Groups and appropriate SQL authentication are missing.",
+                "alternatives": [
+                  {
+                    "id": "local-db",
+                    "all": [
+                      "db-path",
+                      "db-login"
+                    ],
+                    "preferred": true,
+                    "explanation": "The private address and database-port rules provide connectivity. RDS validates SQL login; IAM does not replace the password in this scenario."
+                  }
+                ]
+              },
+              {
+                "id": "internet",
+                "title": "Reach the public IPv4 API",
+                "missing": "Combine public NAT, IGW, and appropriate egress routes.",
+                "alternatives": [
+                  {
+                    "id": "nat-egress",
+                    "all": [
+                      "public-nat",
+                      "igw",
+                      "default-route"
+                    ],
+                    "preferred": true,
+                    "explanation": "NAT, IGW, and routes provide the specified IPv4 egress; private endpoints do not offer this general-purpose path."
+                  }
+                ]
+              }
+            ],
+            "candidates": [
+              "s3-gateway",
+              "s3-routes",
+              "s3-interface",
+              "secret-interface",
+              "endpoint-sg",
+              "endpoint-dns",
+              "public-nat",
+              "igw",
+              "default-route",
+              "execution-role",
+              "kms-permission",
+              "db-path",
+              "db-login",
+              "kms-endpoint"
+            ],
+            "forbidden": [],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [],
+            "explanation": [
+              "Compose an S3 path, vault Interface Endpoint, local DB path/login, and NAT public egress. Complete each path’s dependencies rather than seeking one universal component.",
+              "Role and key permissions remain necessary. NAT does not grant secret access; the vault endpoint does not create SQL connectivity. Each component should serve a stated requirement."
+            ],
+            "whatIf": "Remove the public API: remaining private destinations do not require NAT. Retain it only for another justified egress requirement.",
+            "sources": [
+              "s3",
+              "secrets",
+              "auth",
+              "rds",
+              "internet"
+            ]
+          },
+          {
+            "id": "unknown",
+            "title": "The destination is unspecified",
+            "problem": "A team only says Lambda is in private subnets and cannot access a service. They ask you to choose an endpoint or NAT.",
+            "assumptions": "Lambda is already attached to private subnets in an IPv4 VPC. VPC DNS works, NACLs allow the flows, and Lambda egress rules allow necessary traffic. Policies and rules represented by components must be correctly configured. Destination, AccessDenied versus timeout, and private-access requirements are not known.",
+            "requirements": [],
+            "candidates": [
+              "s3-gateway",
+              "s3-routes",
+              "public-nat",
+              "igw",
+              "default-route",
+              "execution-role",
+              "secret-interface",
+              "endpoint-sg",
+              "endpoint-dns"
+            ],
+            "forbidden": [],
+            "forbiddenReason": "This case prohibits creating NAT. Selecting it violates the constraint even with correct IAM permissions.",
+            "unknowns": [
+              "Identify destination/operation, connectivity constraints, and the observed error before choosing components."
+            ],
+            "explanation": [
+              "Available facts cannot justify one solution. Ask for called hostname/API, caller location, and observed error. Determine whether the target is public, an AWS service, or a private database.",
+              "This prevents broadening permissions when routing is missing, or creating NAT for an authorization failure. Once facts are known, choose a preceding scenario and compare paths."
+            ],
+            "whatIf": "Same-Region S3 without NAT narrows the choices differently from a public IPv4 API. New information enables the decision.",
+            "sources": [
+              "lambda",
+              "internet"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "05",

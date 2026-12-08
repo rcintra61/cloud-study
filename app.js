@@ -103,7 +103,7 @@
     if (window[activeConfig.translationsGlobal]?.[language]) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script=document.createElement('script');
-      script.src=`${activeConfig.packPrefix}${language}.js?v=20261105-selection-4`;
+      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-decision-pilot':'20261105-selection-4'}`;
       script.onload=()=>{window.applyEditorialFixes?.();window.applyMultipleResponseQuestions?.();window.applyAz104DidacticRevision?.();window.applyAz104CourseNarrative?.();window.applyAwsDidacticLayer?.();resolve();};
       script.onerror=()=>reject(new Error(`Unable to load language ${language}`));
       document.head.append(script);
@@ -853,7 +853,13 @@
     }
 
     if (currentTab === 'decisions') {
-      body.innerHTML = `<div class="content-section"><h2>${t('architectureDecisions')}</h2><p>${t('decisionsText')}</p>${m.decisions.map(d=>`<div class="decision"><div class="decision-box"><strong>${t('prompt')}</strong><p>${escapeHtml(d.question)}</p></div><div class="decision-arrow">→</div><div class="decision-box"><strong>${t('decision')}</strong><p>${escapeHtml(d.answer)}</p></div></div>`).join('')}</div>`;
+      body.innerHTML = `${m.decisionAtlas?'<div id="decisionAtlas"></div>':''}<div class="content-section"><h2>${t('architectureDecisions')}</h2><p>${t('decisionsText')}</p>${m.decisions.map(d=>`<div class="decision"><div class="decision-box"><strong>${t('prompt')}</strong><p>${escapeHtml(d.question)}</p></div><div class="decision-arrow">→</div><div class="decision-box"><strong>${t('decision')}</strong><p>${escapeHtml(d.answer)}</p></div></div>`).join('')}</div>`;
+      if(m.decisionAtlas&&window.DecisionAtlas){
+        if(!state.decisionPractice||typeof state.decisionPractice!=='object'||Array.isArray(state.decisionPractice))state.decisionPractice={};
+        const key=m.decisionAtlas.id;
+        if(!state.decisionPractice[key]||typeof state.decisionPractice[key]!=='object'||Array.isArray(state.decisionPractice[key]))state.decisionPractice[key]={};
+        window.DecisionAtlas.mount(el('decisionAtlas'),m.decisionAtlas,state.decisionPractice[key],saveState);
+      }
       return;
     }
 

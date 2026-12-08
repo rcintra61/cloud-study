@@ -755,6 +755,28 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
 .option > span { min-width: 0; }
 .option .question-source-code { margin: .5rem 0 0; }
 
+.decision-atlas { margin-bottom:32px; max-width:80ch; }
+.decision-box { min-width:0; overflow-wrap:anywhere; }
+.decision-atlas p { line-height:1.8; margin:14px 0; }
+.atlas-picker,.atlas-hypothesis { display:grid; gap:8px; margin:22px 0; font-weight:650; }
+.atlas-picker select,.atlas-hypothesis textarea { width:100%; min-width:0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--text); font:inherit; }
+.atlas-case { padding:clamp(16px,3vw,28px); border:1px solid var(--border); border-radius:16px; background:var(--panel); }
+.atlas-options,.atlas-worked { margin:20px 0; padding:16px; border:1px solid var(--border); border-radius:12px; }
+.decision-atlas summary { cursor:pointer; font-weight:700; line-height:1.5; }
+.atlas-pieces { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px 0; border:0; min-width:0; }
+.atlas-pieces legend { margin-bottom:12px; font-weight:650; }
+.atlas-pieces label { display:flex; align-items:flex-start; gap:10px; padding:14px; border:1px solid var(--border); border-radius:10px; min-width:0; cursor:pointer; background:var(--panel-2); }
+.atlas-pieces input { flex:none; width:19px; height:19px; margin-top:4px; accent-color:var(--accent); }
+.atlas-pieces label > span { min-width:0; }
+.atlas-pieces strong,.atlas-pieces span span { display:block; overflow-wrap:anywhere; }
+.atlas-pieces span span { margin-top:7px; font-size:.9rem; line-height:1.65; color:var(--muted); }
+.atlas-feedback { margin-top:20px; border-left:4px solid var(--accent); padding:4px 0 4px 16px; }
+.atlas-feedback h3 { font-size:1.1rem; }
+.atlas-feedback section { margin:18px 0; }
+.atlas-feedback h4 { margin-bottom:4px; }
+.atlas-sources { line-height:1.8; overflow-wrap:anywhere; font-size:.9rem; }
+@media(max-width:640px) { .atlas-pieces { grid-template-columns:1fr; } .atlas-picker select,.atlas-hypothesis textarea { font-size:16px; } }
+
 /* Small touch screens: preserve content width and let long code scroll locally. */
 @media (max-width: 520px) {
   .main-content, .view, .card, .module-body { min-width: 0; }
