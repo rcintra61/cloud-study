@@ -1751,9 +1751,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-01-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -1773,11 +1773,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -1792,11 +1791,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -1809,8 +1814,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -1825,72 +1829,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Proveedor de credenciales SDK",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
+                  "explanation": "Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Continuar mediante tokens de paginación",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
+                  "explanation": "Recupera páginas posteriores."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes.",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada.",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 }
               ]
             },
             "explanation": [
               "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-              },
-              {
-                "title": "Continuar mediante tokens de paginación",
-                "text": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-              },
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes."
-              }
             ]
           },
           {
@@ -1901,8 +1863,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -1917,72 +1878,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Proveedor de credenciales SDK",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Recupera credenciales de la fuente configurada y puede renovarlas."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Continuar mediante tokens de paginación",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Recupera páginas posteriores."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes.",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada.",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
                 }
               ]
             },
             "explanation": [
               "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Proveedor de credenciales SDK",
-                "text": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              },
-              {
-                "title": "Continuar mediante tokens de paginación",
-                "text": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              },
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              }
             ]
           },
           {
@@ -1993,8 +1912,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -2009,72 +1927,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Proveedor de credenciales SDK",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
+                  "explanation": "Recupera credenciales de la fuente configurada y puede renovarlas."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Continuar mediante tokens de paginación",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
+                  "explanation": "Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes.",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada.",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 }
               ]
             },
             "explanation": [
               "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-              },
-              {
-                "title": "Proveedor de credenciales SDK",
-                "text": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-              },
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada."
-              }
             ]
           },
           {
@@ -2085,8 +1961,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -2101,72 +1976,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Proveedor de credenciales SDK",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Recupera credenciales de la fuente configurada y puede renovarlas."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Continuar mediante tokens de paginación",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Recupera páginas posteriores."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes.",
-                  "explanation": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada.",
-                  "explanation": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 }
               ]
             },
             "explanation": [
               "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Proveedor de credenciales SDK",
-                "text": "Proveedor de credenciales SDK. Satisface el requisito: Recupera credenciales de la fuente configurada y puede renovarlas; no concede permisos ausentes. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "Continuar mediante tokens de paginación",
-                "text": "Continuar mediante tokens de paginación. Satisface el requisito: Recupera páginas posteriores; más permisos no hacen completa una respuesta paginada. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              }
             ]
           },
           {
@@ -7432,9 +7265,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-02-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -7454,11 +7287,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -7473,11 +7305,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -7490,8 +7328,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7506,72 +7343,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "IAM role con credenciales temporales",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
+                  "explanation": "Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Trust policy de la role",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
+                  "explanation": "Define quién puede asumir la role."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Identificar y corregir el Deny aplicable",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
+                  "explanation": "Un Deny explícito aplicable prevalece sobre Allow."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas.",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores.",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación.",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens."
                 }
               ]
             },
             "explanation": [
               "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Trust policy de la role",
-                "text": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-              },
-              {
-                "title": "Identificar y corregir el Deny aplicable",
-                "text": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-              },
-              {
-                "title": "Cognito user pool",
-                "text": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas."
-              }
             ]
           },
           {
@@ -7582,8 +7377,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7598,72 +7392,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "IAM role con credenciales temporales",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
+                  "explanation": "Proporciona identidad asumible para workloads."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Identificar y corregir el Deny aplicable",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
+                  "explanation": "Un Deny explícito aplicable prevalece sobre Allow."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Trust policy de la role",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas.",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación.",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores.",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
+                  "explanation": "Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
                 }
               ]
             },
             "explanation": [
               "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "IAM role con credenciales temporales",
-                "text": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-              },
-              {
-                "title": "Identificar y corregir el Deny aplicable",
-                "text": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-              },
-              {
-                "title": "Cognito user pool",
-                "text": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores."
-              }
             ]
           },
           {
@@ -7674,8 +7426,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7690,72 +7441,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "IAM role con credenciales temporales",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
+                  "explanation": "Proporciona identidad asumible para workloads."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Identificar y corregir el Deny aplicable",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
+                  "explanation": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Trust policy de la role",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas.",
-                  "explanation": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación.",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores.",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
+                  "explanation": "Define quién puede asumir la role."
                 }
               ]
             },
             "explanation": [
               "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Cognito user pool",
-                "text": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-              },
-              {
-                "title": "IAM role con credenciales temporales",
-                "text": "IAM role con credenciales temporales. Satisface el requisito: Proporciona identidad asumible para workloads; evita claves fijas, pero requiere policies adecuadas. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-              },
-              {
-                "title": "Trust policy de la role",
-                "text": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación."
-              }
             ]
           },
           {
@@ -7766,8 +7475,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7782,72 +7490,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-2",
                   "correct": false,
                   "text": "Trust policy de la role",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
+                  "explanation": "Define quién puede asumir la role."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Identificar y corregir el Deny aplicable",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
+                  "explanation": "Un Deny explícito aplicable prevalece sobre Allow."
                 },
                 {
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cognito identity pool",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores.",
-                  "explanation": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación.",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-                },
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas.",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
+                  "explanation": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
                 }
               ]
             },
             "explanation": [
               "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Trust policy de la role",
-                "text": "Trust policy de la role. Satisface el requisito: Define quién puede asumir la role; los permisos de sesión determinan acciones posteriores. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-              },
-              {
-                "title": "Identificar y corregir el Deny aplicable",
-                "text": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-              },
-              {
-                "title": "Cognito identity pool",
-                "text": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools."
-              }
             ]
           },
           {
@@ -7858,8 +7524,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7874,72 +7539,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-5",
                   "correct": true,
                   "text": "Cognito identity pool",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
+                  "explanation": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens."
                 },
                 {
                   "id": "decision-6",
                   "correct": false,
                   "text": "AWS STS AssumeRole",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
+                  "explanation": "Devuelve credenciales temporales para una role autorizada."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Identificar y corregir el Deny aplicable",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-5",
-                  "correct": true,
-                  "text": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas.",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados.",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación.",
-                  "explanation": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
+                  "explanation": "Un Deny explícito aplicable prevalece sobre Allow."
                 }
               ]
             },
             "explanation": [
               "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Cognito user pool",
-                "text": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-              },
-              {
-                "title": "AWS STS AssumeRole",
-                "text": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-              },
-              {
-                "title": "Identificar y corregir el Deny aplicable",
-                "text": "Identificar y corregir el Deny aplicable. Satisface el requisito: Un Deny explícito aplicable prevalece sobre Allow; añadir Allow no elimina la denegación. El escenario actual requiere: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
-              }
             ]
           },
           {
@@ -7950,8 +7573,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -7966,72 +7588,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cognito identity pool",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
+                  "explanation": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Firma AWS Signature Version 4",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
+                  "explanation": "Autentica solicitudes AWS con credenciales."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Cognito user pool",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
+                  "explanation": "Autentica usuarios de la aplicación y emite tokens."
                 },
                 {
                   "id": "decision-6",
                   "correct": true,
                   "text": "AWS STS AssumeRole",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas.",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática.",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools.",
-                  "explanation": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": true,
-                  "text": "Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados.",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
+                  "explanation": "Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
                 }
               ]
             },
             "explanation": [
               "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Cognito identity pool",
-                "text": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-              },
-              {
-                "title": "Firma AWS Signature Version 4",
-                "text": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-              },
-              {
-                "title": "Cognito user pool",
-                "text": "Cognito user pool. Satisface el requisito: Autentica usuarios de la aplicación y emite tokens; difiere de credenciales AWS mediante identity pools. El escenario actual requiere: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados."
-              }
             ]
           },
           {
@@ -8042,8 +7622,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -8058,72 +7637,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-8",
                   "correct": false,
                   "text": "Policy basada en recurso",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
+                  "explanation": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles."
                 },
                 {
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cognito identity pool",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
+                  "explanation": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas."
                 },
                 {
                   "id": "decision-7",
                   "correct": true,
                   "text": "Firma AWS Signature Version 4",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
+                  "explanation": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
                 },
                 {
                   "id": "decision-6",
                   "correct": false,
                   "text": "AWS STS AssumeRole",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador.",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-                },
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas.",
-                  "explanation": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": true,
-                  "text": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática.",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados.",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
+                  "explanation": "Devuelve credenciales temporales para una role autorizada."
                 }
               ]
             },
             "explanation": [
               "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Policy basada en recurso",
-                "text": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-              },
-              {
-                "title": "Cognito identity pool",
-                "text": "Cognito identity pool. Satisface el requisito: Intercambia identidades autenticadas o invitadas por acceso temporal AWS mediante roles configuradas. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-              },
-              {
-                "title": "AWS STS AssumeRole",
-                "text": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática."
-              }
             ]
           },
           {
@@ -8134,8 +7671,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -8150,72 +7686,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-6",
                   "correct": false,
                   "text": "AWS STS AssumeRole",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
+                  "explanation": "Devuelve credenciales temporales para una role autorizada."
                 },
                 {
                   "id": "decision-8",
                   "correct": true,
                   "text": "Policy basada en recurso",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
+                  "explanation": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Firma AWS Signature Version 4",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
+                  "explanation": "Autentica solicitudes AWS con credenciales."
                 },
                 {
                   "id": "decision-9",
                   "correct": false,
                   "text": "Policy de permisos de identidad",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados.",
-                  "explanation": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": true,
-                  "text": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador.",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática.",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-                },
-                {
-                  "id": "decision-9",
-                  "correct": false,
-                  "text": "Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role.",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
+                  "explanation": "Autoriza acciones en recursos definidos."
                 }
               ]
             },
             "explanation": [
               "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS STS AssumeRole",
-                "text": "AWS STS AssumeRole. Satisface el requisito: Devuelve credenciales temporales para una role autorizada; requiere confianza y permisos apropiados. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-              },
-              {
-                "title": "Firma AWS Signature Version 4",
-                "text": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-              },
-              {
-                "title": "Policy de permisos de identidad",
-                "text": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador."
-              }
             ]
           },
           {
@@ -8226,8 +7720,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -8242,72 +7735,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-9",
                   "correct": true,
                   "text": "Policy de permisos de identidad",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
+                  "explanation": "Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
                 },
                 {
                   "id": "decision-8",
                   "correct": false,
                   "text": "Policy basada en recurso",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
+                  "explanation": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles."
                 },
                 {
                   "id": "decision-10",
                   "correct": false,
                   "text": "Exigir MFA mediante condición apropiada",
-                  "explanation": "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
+                  "explanation": "Añade factor de autenticación humana."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Firma AWS Signature Version 4",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-9",
-                  "correct": true,
-                  "text": "Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role.",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador.",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-                },
-                {
-                  "id": "decision-10",
-                  "correct": false,
-                  "text": "Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes.",
-                  "explanation": "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática.",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
+                  "explanation": "Autentica solicitudes AWS con credenciales."
                 }
               ]
             },
             "explanation": [
               "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Policy basada en recurso",
-                "text": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-              },
-              {
-                "title": "Exigir MFA mediante condición apropiada",
-                "text": "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-              },
-              {
-                "title": "Firma AWS Signature Version 4",
-                "text": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role."
-              }
             ]
           },
           {
@@ -8318,8 +7769,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -8334,72 +7784,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-9",
                   "correct": false,
                   "text": "Policy de permisos de identidad",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
+                  "explanation": "Autoriza acciones en recursos definidos."
                 },
                 {
                   "id": "decision-8",
                   "correct": false,
                   "text": "Policy basada en recurso",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
+                  "explanation": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Firma AWS Signature Version 4",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
+                  "explanation": "Autentica solicitudes AWS con credenciales."
                 },
                 {
                   "id": "decision-10",
                   "correct": true,
                   "text": "Exigir MFA mediante condición apropiada",
-                  "explanation": "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-9",
-                  "correct": false,
-                  "text": "Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role.",
-                  "explanation": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador.",
-                  "explanation": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática.",
-                  "explanation": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-                },
-                {
-                  "id": "decision-10",
-                  "correct": true,
-                  "text": "Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes.",
-                  "explanation": "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
+                  "explanation": "Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
                 }
               ]
             },
             "explanation": [
               "Exigir MFA mediante condición apropiada. Satisface el requisito: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Policy de permisos de identidad",
-                "text": "Policy de permisos de identidad. Satisface el requisito: Autoriza acciones en recursos definidos; no sustituye la trust policy necesaria para asumir una role. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-              },
-              {
-                "title": "Policy basada en recurso",
-                "text": "Policy basada en recurso. Satisface el requisito: Controla acceso al recurso, incluyendo relaciones entre cuentas compatibles; evalúa también permisos del llamador. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-              },
-              {
-                "title": "Firma AWS Signature Version 4",
-                "text": "Firma AWS Signature Version 4. Satisface el requisito: Autentica solicitudes AWS con credenciales; una contraseña de consola no sustituye la firma programática. El escenario actual requiere: Añade factor de autenticación humana; no sustituye roles de workloads ni concede acciones ausentes."
-              }
             ]
           },
           {
@@ -13235,9 +12643,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-03-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -13257,11 +12665,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -13276,11 +12683,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -13293,8 +12706,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13309,72 +12721,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "AWS Secrets Manager",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
+                  "explanation": "Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS KMS y autorización de uso de clave",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
+                  "explanation": "Administra claves y operaciones criptográficas."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Systems Manager Parameter Store",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
+                  "explanation": "Organiza configuración y SecureString."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla.",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación.",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base.",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
+                  "explanation": "Administra certificados TLS para integraciones compatibles."
                 }
               ]
             },
             "explanation": [
               "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS KMS y autorización de uso de clave",
-                "text": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-              },
-              {
-                "title": "Systems Manager Parameter Store",
-                "text": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-              },
-              {
-                "title": "AWS Certificate Manager",
-                "text": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla."
-              }
             ]
           },
           {
@@ -13385,8 +12755,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13401,72 +12770,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "AWS Secrets Manager",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
+                  "explanation": "Guarda credenciales y admite rotación configurada."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Systems Manager Parameter Store",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
+                  "explanation": "Organiza configuración y SecureString."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
+                  "explanation": "Administra certificados TLS para integraciones compatibles."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "AWS KMS y autorización de uso de clave",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla.",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base.",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación.",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
+                  "explanation": "Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
                 }
               ]
             },
             "explanation": [
               "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS Secrets Manager",
-                "text": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-              },
-              {
-                "title": "Systems Manager Parameter Store",
-                "text": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-              },
-              {
-                "title": "AWS Certificate Manager",
-                "text": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación."
-              }
             ]
           },
           {
@@ -13477,8 +12804,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13493,72 +12819,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
+                  "explanation": "Administra certificados TLS para integraciones compatibles."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "AWS Secrets Manager",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
+                  "explanation": "Guarda credenciales y admite rotación configurada."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Systems Manager Parameter Store",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
+                  "explanation": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS KMS y autorización de uso de clave",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla.",
-                  "explanation": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base.",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación.",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
+                  "explanation": "Administra claves y operaciones criptográficas."
                 }
               ]
             },
             "explanation": [
               "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS Certificate Manager",
-                "text": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-              },
-              {
-                "title": "AWS Secrets Manager",
-                "text": "AWS Secrets Manager. Satisface el requisito: Guarda credenciales y admite rotación configurada; la aplicación debe recuperar la versión actual sin exponerla. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-              },
-              {
-                "title": "AWS KMS y autorización de uso de clave",
-                "text": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base."
-              }
             ]
           },
           {
@@ -13569,8 +12853,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13585,72 +12868,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS KMS y autorización de uso de clave",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
+                  "explanation": "Administra claves y operaciones criptográficas."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
+                  "explanation": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Systems Manager Parameter Store",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
+                  "explanation": "Organiza configuración y SecureString."
                 },
                 {
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cifrado en cliente antes del envío",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación.",
-                  "explanation": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base.",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-                },
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente.",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
+                  "explanation": "El cliente cifra antes de transmitir al almacenamiento."
                 }
               ]
             },
             "explanation": [
               "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS KMS y autorización de uso de clave",
-                "text": "AWS KMS y autorización de uso de clave. Satisface el requisito: Administra claves y operaciones criptográficas; no es almacén de contraseñas de base de la aplicación. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-              },
-              {
-                "title": "Systems Manager Parameter Store",
-                "text": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-              },
-              {
-                "title": "Cifrado en cliente antes del envío",
-                "text": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base."
-              }
             ]
           },
           {
@@ -13661,8 +12902,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13677,72 +12917,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-5",
                   "correct": true,
                   "text": "Cifrado en cliente antes del envío",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
+                  "explanation": "El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
+                  "explanation": "Administra certificados TLS para integraciones compatibles."
                 },
                 {
                   "id": "decision-6",
                   "correct": false,
                   "text": "Cifrado server-side al almacenar",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
+                  "explanation": "El servicio cifra datos almacenados."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Systems Manager Parameter Store",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-5",
-                  "correct": true,
-                  "text": "El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente.",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos.",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base.",
-                  "explanation": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
+                  "explanation": "Organiza configuración y SecureString."
                 }
               ]
             },
             "explanation": [
               "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS Certificate Manager",
-                "text": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-              },
-              {
-                "title": "Cifrado server-side al almacenar",
-                "text": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-              },
-              {
-                "title": "Systems Manager Parameter Store",
-                "text": "Systems Manager Parameter Store. Satisface el requisito: Organiza configuración y SecureString; no equivale por sí solo a rotación automática de credenciales de base. El escenario actual requiere: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente."
-              }
             ]
           },
           {
@@ -13753,8 +12951,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13769,72 +12966,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cifrado en cliente antes del envío",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
+                  "explanation": "El cliente cifra antes de transmitir al almacenamiento."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Autorizar customer managed key y recurso",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
+                  "explanation": "Acceso KMS entre cuentas puede requerir policies de clave e identidad."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS Certificate Manager",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
+                  "explanation": "Administra certificados TLS para integraciones compatibles."
                 },
                 {
                   "id": "decision-6",
                   "correct": true,
                   "text": "Cifrado server-side al almacenar",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente.",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente.",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base.",
-                  "explanation": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": true,
-                  "text": "El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos.",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
+                  "explanation": "El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
                 }
               ]
             },
             "explanation": [
               "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Cifrado en cliente antes del envío",
-                "text": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-              },
-              {
-                "title": "Autorizar customer managed key y recurso",
-                "text": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-              },
-              {
-                "title": "AWS Certificate Manager",
-                "text": "AWS Certificate Manager. Satisface el requisito: Administra certificados TLS para integraciones compatibles; no guarda secretos de contraseña de base. El escenario actual requiere: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos."
-              }
             ]
           },
           {
@@ -13845,8 +13000,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13861,72 +13015,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-8",
                   "correct": false,
                   "text": "Sanitizar datos antes de logs",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
+                  "explanation": "Elimina o enmascara secretos en origen."
                 },
                 {
                   "id": "decision-5",
                   "correct": false,
                   "text": "Cifrado en cliente antes del envío",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
+                  "explanation": "El cliente cifra antes de transmitir al almacenamiento."
                 },
                 {
                   "id": "decision-7",
                   "correct": true,
                   "text": "Autorizar customer managed key y recurso",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
+                  "explanation": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
                 },
                 {
                   "id": "decision-6",
                   "correct": false,
                   "text": "Cifrado server-side al almacenar",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos.",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-                },
-                {
-                  "id": "decision-5",
-                  "correct": false,
-                  "text": "El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente.",
-                  "explanation": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": true,
-                  "text": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente.",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-                },
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos.",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
+                  "explanation": "El servicio cifra datos almacenados."
                 }
               ]
             },
             "explanation": [
               "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Sanitizar datos antes de logs",
-                "text": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-              },
-              {
-                "title": "Cifrado en cliente antes del envío",
-                "text": "Cifrado en cliente antes del envío. Satisface el requisito: El cliente cifra antes de transmitir al almacenamiento; requiere gestionar claves y recuperación correctamente. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-              },
-              {
-                "title": "Cifrado server-side al almacenar",
-                "text": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente."
-              }
             ]
           },
           {
@@ -13937,8 +13049,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -13953,72 +13064,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-6",
                   "correct": false,
                   "text": "Cifrado server-side al almacenar",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
+                  "explanation": "El servicio cifra datos almacenados."
                 },
                 {
                   "id": "decision-8",
                   "correct": true,
                   "text": "Sanitizar datos antes de logs",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
+                  "explanation": "Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Autorizar customer managed key y recurso",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
+                  "explanation": "Acceso KMS entre cuentas puede requerir policies de clave e identidad."
                 },
                 {
                   "id": "decision-9",
                   "correct": false,
                   "text": "TLS con validación de certificado",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-6",
-                  "correct": false,
-                  "text": "El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos.",
-                  "explanation": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": true,
-                  "text": "Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos.",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente.",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-                },
-                {
-                  "id": "decision-9",
-                  "correct": false,
-                  "text": "Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino.",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
+                  "explanation": "Protege transporte y autentica endpoints mediante confianza."
                 }
               ]
             },
             "explanation": [
               "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Cifrado server-side al almacenar",
-                "text": "Cifrado server-side al almacenar. Satisface el requisito: El servicio cifra datos almacenados; no sustituye TLS en tránsito ni permisos para leer objetos. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-              },
-              {
-                "title": "Autorizar customer managed key y recurso",
-                "text": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-              },
-              {
-                "title": "TLS con validación de certificado",
-                "text": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos."
-              }
             ]
           },
           {
@@ -14029,8 +13098,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -14045,72 +13113,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-9",
                   "correct": true,
                   "text": "TLS con validación de certificado",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
+                  "explanation": "Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
                 },
                 {
                   "id": "decision-8",
                   "correct": false,
                   "text": "Sanitizar datos antes de logs",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
+                  "explanation": "Elimina o enmascara secretos en origen."
                 },
                 {
                   "id": "decision-10",
                   "correct": false,
                   "text": "AWS CloudTrail",
-                  "explanation": "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
+                  "explanation": "Registra actividad API para auditoría."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Autorizar customer managed key y recurso",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-9",
-                  "correct": true,
-                  "text": "Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino.",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos.",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-                },
-                {
-                  "id": "decision-10",
-                  "correct": false,
-                  "text": "Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función.",
-                  "explanation": "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente.",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
+                  "explanation": "Acceso KMS entre cuentas puede requerir policies de clave e identidad."
                 }
               ]
             },
             "explanation": [
               "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Sanitizar datos antes de logs",
-                "text": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-              },
-              {
-                "title": "AWS CloudTrail",
-                "text": "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-              },
-              {
-                "title": "Autorizar customer managed key y recurso",
-                "text": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino."
-              }
             ]
           },
           {
@@ -14121,8 +13147,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -14137,72 +13162,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-9",
                   "correct": false,
                   "text": "TLS con validación de certificado",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
+                  "explanation": "Protege transporte y autentica endpoints mediante confianza."
                 },
                 {
                   "id": "decision-8",
                   "correct": false,
                   "text": "Sanitizar datos antes de logs",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
+                  "explanation": "Elimina o enmascara secretos en origen."
                 },
                 {
                   "id": "decision-7",
                   "correct": false,
                   "text": "Autorizar customer managed key y recurso",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
+                  "explanation": "Acceso KMS entre cuentas puede requerir policies de clave e identidad."
                 },
                 {
                   "id": "decision-10",
                   "correct": true,
                   "text": "AWS CloudTrail",
-                  "explanation": "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-9",
-                  "correct": false,
-                  "text": "Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino.",
-                  "explanation": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-                },
-                {
-                  "id": "decision-8",
-                  "correct": false,
-                  "text": "Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos.",
-                  "explanation": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-                },
-                {
-                  "id": "decision-7",
-                  "correct": false,
-                  "text": "Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente.",
-                  "explanation": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-                },
-                {
-                  "id": "decision-10",
-                  "correct": true,
-                  "text": "Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función.",
-                  "explanation": "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
+                  "explanation": "Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
                 }
               ]
             },
             "explanation": [
               "AWS CloudTrail. Satisface el requisito: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "TLS con validación de certificado",
-                "text": "TLS con validación de certificado. Satisface el requisito: Protege transporte y autentica endpoints mediante confianza; no sustituye cifrado persistente en destino. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-              },
-              {
-                "title": "Sanitizar datos antes de logs",
-                "text": "Sanitizar datos antes de logs. Satisface el requisito: Elimina o enmascara secretos en origen; cifrar logs no impide que lectores autorizados vean esos datos. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-              },
-              {
-                "title": "Autorizar customer managed key y recurso",
-                "text": "Autorizar customer managed key y recurso. Satisface el requisito: Acceso KMS entre cuentas puede requerir policies de clave e identidad; solo permiso S3 es insuficiente. El escenario actual requiere: Registra actividad API para auditoría; métricas de duración y error operativo tienen otra función."
-              }
             ]
           },
           {
@@ -19071,7 +18054,13 @@ window.DVA_TRANSLATIONS.es={
           "orderIncorrect": "Algunos pasos necesitan cambiar de posición",
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
-          "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada."
+          "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada"
         },
         "sources": [
           {
@@ -20068,9 +19057,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-04-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -20090,11 +19079,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -20109,11 +19097,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -20126,8 +19120,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -20142,72 +19135,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Reserved concurrency Lambda",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
+                  "explanation": "Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Provisioned concurrency Lambda",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
+                  "explanation": "Mantiene capacidad inicializada para reducir arranque."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Inicializar clientes reutilizables fuera del handler",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
+                  "explanation": "Reutiliza clientes y conexiones en invocaciones calientes."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "ReportBatchItemFailures para SQS/Lambda",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados.",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia.",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios.",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados.",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
+                  "explanation": "Informa ítems fallidos para no repetir éxitos cuando se configura."
                 }
               ]
             },
             "explanation": [
               "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Provisioned concurrency Lambda",
-                "text": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-              },
-              {
-                "title": "Inicializar clientes reutilizables fuera del handler",
-                "text": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-              },
-              {
-                "title": "ReportBatchItemFailures para SQS/Lambda",
-                "text": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados."
-              }
             ]
           },
           {
@@ -20218,8 +19169,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -20234,72 +19184,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Reserved concurrency Lambda",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
+                  "explanation": "Limita concurrencia de la función y reserva su parte."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Inicializar clientes reutilizables fuera del handler",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
+                  "explanation": "Reutiliza clientes y conexiones en invocaciones calientes."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "ReportBatchItemFailures para SQS/Lambda",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
+                  "explanation": "Informa ítems fallidos para no repetir éxitos cuando se configura."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Provisioned concurrency Lambda",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados.",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios.",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados.",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia.",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
+                  "explanation": "Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
                 }
               ]
             },
             "explanation": [
               "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Reserved concurrency Lambda",
-                "text": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-              },
-              {
-                "title": "Inicializar clientes reutilizables fuera del handler",
-                "text": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-              },
-              {
-                "title": "ReportBatchItemFailures para SQS/Lambda",
-                "text": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia."
-              }
             ]
           },
           {
@@ -20310,8 +19218,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -20326,72 +19233,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "ReportBatchItemFailures para SQS/Lambda",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
+                  "explanation": "Informa ítems fallidos para no repetir éxitos cuando se configura."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Reserved concurrency Lambda",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
+                  "explanation": "Limita concurrencia de la función y reserva su parte."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Inicializar clientes reutilizables fuera del handler",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
+                  "explanation": "Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Provisioned concurrency Lambda",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados.",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados.",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios.",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia.",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
+                  "explanation": "Mantiene capacidad inicializada para reducir arranque."
                 }
               ]
             },
             "explanation": [
               "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "ReportBatchItemFailures para SQS/Lambda",
-                "text": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-              },
-              {
-                "title": "Reserved concurrency Lambda",
-                "text": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-              },
-              {
-                "title": "Provisioned concurrency Lambda",
-                "text": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios."
-              }
             ]
           },
           {
@@ -20402,8 +19267,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -20418,72 +19282,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Reserved concurrency Lambda",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
+                  "explanation": "Limita concurrencia de la función y reserva su parte."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "ReportBatchItemFailures para SQS/Lambda",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
+                  "explanation": "Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Inicializar clientes reutilizables fuera del handler",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
+                  "explanation": "Reutiliza clientes y conexiones en invocaciones calientes."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Provisioned concurrency Lambda",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados.",
-                  "explanation": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados.",
-                  "explanation": "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios.",
-                  "explanation": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia.",
-                  "explanation": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
+                  "explanation": "Mantiene capacidad inicializada para reducir arranque."
                 }
               ]
             },
             "explanation": [
               "ReportBatchItemFailures para SQS/Lambda. Satisface el requisito: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Reserved concurrency Lambda",
-                "text": "Reserved concurrency Lambda. Satisface el requisito: Limita concurrencia de la función y reserva su parte; no mantiene entornos previamente inicializados. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-              },
-              {
-                "title": "Inicializar clientes reutilizables fuera del handler",
-                "text": "Inicializar clientes reutilizables fuera del handler. Satisface el requisito: Reutiliza clientes y conexiones en invocaciones calientes; estado sensible no debe filtrarse entre usuarios. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-              },
-              {
-                "title": "Provisioned concurrency Lambda",
-                "text": "Provisioned concurrency Lambda. Satisface el requisito: Mantiene capacidad inicializada para reducir arranque; tiene costo y no elimina toda latencia. El escenario actual requiere: Informa ítems fallidos para no repetir éxitos cuando se configura; el consumidor aún debe tolerar duplicados."
-              }
             ]
           },
           {
@@ -26119,9 +24941,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-05-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -26141,11 +24963,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -26160,11 +24981,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -26177,8 +25004,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -26193,72 +25019,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Lambda authorizer",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
+                  "explanation": "Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Mapping templates REST API",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
+                  "explanation": "Transforman payloads compatibles."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Caché de respuestas REST API",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
+                  "explanation": "Evita integraciones repetidas para respuestas reutilizables."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Configuración CORS adecuada",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios.",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas.",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios.",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador.",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
+                  "explanation": "Permite orígenes y métodos de navegador definidos."
                 }
               ]
             },
             "explanation": [
               "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Mapping templates REST API",
-                "text": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-              },
-              {
-                "title": "Caché de respuestas REST API",
-                "text": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-              },
-              {
-                "title": "Configuración CORS adecuada",
-                "text": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios."
-              }
             ]
           },
           {
@@ -26269,8 +25053,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -26285,72 +25068,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Lambda authorizer",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
+                  "explanation": "Ejecuta autorización personalizada en APIs compatibles."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Caché de respuestas REST API",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
+                  "explanation": "Evita integraciones repetidas para respuestas reutilizables."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Configuración CORS adecuada",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
+                  "explanation": "Permite orígenes y métodos de navegador definidos."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Mapping templates REST API",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios.",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios.",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador.",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas.",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
+                  "explanation": "Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
                 }
               ]
             },
             "explanation": [
               "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Lambda authorizer",
-                "text": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-              },
-              {
-                "title": "Caché de respuestas REST API",
-                "text": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-              },
-              {
-                "title": "Configuración CORS adecuada",
-                "text": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas."
-              }
             ]
           },
           {
@@ -26361,8 +25102,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -26377,72 +25117,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Configuración CORS adecuada",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
+                  "explanation": "Permite orígenes y métodos de navegador definidos."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Lambda authorizer",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
+                  "explanation": "Ejecuta autorización personalizada en APIs compatibles."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Caché de respuestas REST API",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
+                  "explanation": "Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Mapping templates REST API",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador.",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios.",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios.",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas.",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
+                  "explanation": "Transforman payloads compatibles."
                 }
               ]
             },
             "explanation": [
               "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Configuración CORS adecuada",
-                "text": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-              },
-              {
-                "title": "Lambda authorizer",
-                "text": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-              },
-              {
-                "title": "Mapping templates REST API",
-                "text": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios."
-              }
             ]
           },
           {
@@ -26453,8 +25151,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -26469,72 +25166,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Lambda authorizer",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
+                  "explanation": "Ejecuta autorización personalizada en APIs compatibles."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Configuración CORS adecuada",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
+                  "explanation": "Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Caché de respuestas REST API",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
+                  "explanation": "Evita integraciones repetidas para respuestas reutilizables."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Mapping templates REST API",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios.",
-                  "explanation": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador.",
-                  "explanation": "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios.",
-                  "explanation": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas.",
-                  "explanation": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
+                  "explanation": "Transforman payloads compatibles."
                 }
               ]
             },
             "explanation": [
               "Configuración CORS adecuada. Satisface el requisito: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Lambda authorizer",
-                "text": "Lambda authorizer. Satisface el requisito: Ejecuta autorización personalizada en APIs compatibles; una API key no sustituye autenticación de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-              },
-              {
-                "title": "Caché de respuestas REST API",
-                "text": "Caché de respuestas REST API. Satisface el requisito: Evita integraciones repetidas para respuestas reutilizables; clave y vigencia deben impedir mezclar datos de usuarios. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-              },
-              {
-                "title": "Mapping templates REST API",
-                "text": "Mapping templates REST API. Satisface el requisito: Transforman payloads compatibles; variables de stage configuran valores, no reformatean directamente respuestas. El escenario actual requiere: Permite orígenes y métodos de navegador definidos; no concede permisos AWS ni bloquea llamadas fuera del navegador."
-              }
             ]
           },
           {
@@ -30914,9 +29569,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-06-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -30936,11 +29591,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -30955,11 +29609,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -30972,8 +29632,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -30988,72 +29647,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "DynamoDB Query",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
+                  "explanation": "Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Global secondary index",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
+                  "explanation": "Ofrece partition key alternativa y puede crearse después."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ConditionExpression de escritura",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
+                  "explanation": "Aplica condiciones atómicamente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "DynamoDB TTL",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla.",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte.",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia.",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto.",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
+                  "explanation": "Marca ítems expirados para eliminación asíncrona."
                 }
               ]
             },
             "explanation": [
               "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Global secondary index",
-                "text": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-              },
-              {
-                "title": "ConditionExpression de escritura",
-                "text": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-              },
-              {
-                "title": "DynamoDB TTL",
-                "text": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla."
-              }
             ]
           },
           {
@@ -31064,8 +29681,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -31080,72 +29696,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "DynamoDB Query",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
+                  "explanation": "Busca por valor de partition key y condición opcional de sort key."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ConditionExpression de escritura",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
+                  "explanation": "Aplica condiciones atómicamente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "DynamoDB TTL",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
+                  "explanation": "Marca ítems expirados para eliminación asíncrona."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Global secondary index",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla.",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia.",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto.",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte.",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
+                  "explanation": "Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
                 }
               ]
             },
             "explanation": [
               "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "DynamoDB Query",
-                "text": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-              },
-              {
-                "title": "ConditionExpression de escritura",
-                "text": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-              },
-              {
-                "title": "DynamoDB TTL",
-                "text": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte."
-              }
             ]
           },
           {
@@ -31156,8 +29730,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -31172,72 +29745,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "DynamoDB TTL",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
+                  "explanation": "Marca ítems expirados para eliminación asíncrona."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "DynamoDB Query",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
+                  "explanation": "Busca por valor de partition key y condición opcional de sort key."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "ConditionExpression de escritura",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
+                  "explanation": "Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Global secondary index",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto.",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla.",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia.",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte.",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
+                  "explanation": "Ofrece partition key alternativa y puede crearse después."
                 }
               ]
             },
             "explanation": [
               "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "DynamoDB TTL",
-                "text": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-              },
-              {
-                "title": "DynamoDB Query",
-                "text": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-              },
-              {
-                "title": "Global secondary index",
-                "text": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia."
-              }
             ]
           },
           {
@@ -31248,8 +29779,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -31264,72 +29794,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "DynamoDB Query",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
+                  "explanation": "Busca por valor de partition key y condición opcional de sort key."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "DynamoDB TTL",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
+                  "explanation": "Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ConditionExpression de escritura",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
+                  "explanation": "Aplica condiciones atómicamente."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Global secondary index",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla.",
-                  "explanation": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto.",
-                  "explanation": "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia.",
-                  "explanation": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte.",
-                  "explanation": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
+                  "explanation": "Ofrece partition key alternativa y puede crearse después."
                 }
               ]
             },
             "explanation": [
               "DynamoDB TTL. Satisface el requisito: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "DynamoDB Query",
-                "text": "DynamoDB Query. Satisface el requisito: Busca por valor de partition key y condición opcional de sort key; difiere de escanear toda la tabla. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-              },
-              {
-                "title": "ConditionExpression de escritura",
-                "text": "ConditionExpression de escritura. Satisface el requisito: Aplica condiciones atómicamente; evita intervalos inseguros de leer y escribir sin controlar concurrencia. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-              },
-              {
-                "title": "Global secondary index",
-                "text": "Global secondary index. Satisface el requisito: Ofrece partition key alternativa y puede crearse después; lecturas GSI no ofrecen consistencia fuerte. El escenario actual requiere: Marca ítems expirados para eliminación asíncrona; no garantiza borrado en el segundo exacto."
-              }
             ]
           },
           {
@@ -34884,9 +33372,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-07-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -34906,11 +33394,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -34925,11 +33412,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -34942,8 +33435,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -34958,72 +33450,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "S3 presigned URL",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
+                  "explanation": "Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "S3 multipart upload",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
+                  "explanation": "Divide objetos grandes en partes reintentables."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "S3 Versioning",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
+                  "explanation": "Conserva versiones para recuperar sobrescrituras."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Delega acceso temporal según permisos del firmante; no exige hacer público el bucket.",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final.",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo.",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 }
               ]
             },
             "explanation": [
               "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "S3 multipart upload",
-                "text": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-              },
-              {
-                "title": "S3 Versioning",
-                "text": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-              },
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket."
-              }
             ]
           },
           {
@@ -35034,8 +33484,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -35050,72 +33499,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "S3 presigned URL",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
+                  "explanation": "Delega acceso temporal según permisos del firmante."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "S3 Versioning",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
+                  "explanation": "Conserva versiones para recuperar sobrescrituras."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "S3 multipart upload",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Delega acceso temporal según permisos del firmante; no exige hacer público el bucket.",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo.",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final.",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
+                  "explanation": "Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
                 }
               ]
             },
             "explanation": [
               "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "S3 presigned URL",
-                "text": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-              },
-              {
-                "title": "S3 Versioning",
-                "text": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-              },
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final."
-              }
             ]
           },
           {
@@ -35126,8 +33533,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -35142,72 +33548,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "S3 presigned URL",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
+                  "explanation": "Delega acceso temporal según permisos del firmante."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "S3 Versioning",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
+                  "explanation": "Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "S3 multipart upload",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Delega acceso temporal según permisos del firmante; no exige hacer público el bucket.",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo.",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final.",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
+                  "explanation": "Divide objetos grandes en partes reintentables."
                 }
               ]
             },
             "explanation": [
               "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-              },
-              {
-                "title": "S3 presigned URL",
-                "text": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-              },
-              {
-                "title": "S3 multipart upload",
-                "text": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo."
-              }
             ]
           },
           {
@@ -35218,8 +33582,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -35234,72 +33597,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "S3 presigned URL",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Delega acceso temporal según permisos del firmante."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "S3 Versioning",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Conserva versiones para recuperar sobrescrituras."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "S3 multipart upload",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Delega acceso temporal según permisos del firmante; no exige hacer público el bucket.",
-                  "explanation": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo.",
-                  "explanation": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final.",
-                  "explanation": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Divide objetos grandes en partes reintentables."
                 }
               ]
             },
             "explanation": [
               "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "S3 presigned URL",
-                "text": "S3 presigned URL. Satisface el requisito: Delega acceso temporal según permisos del firmante; no exige hacer público el bucket. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "S3 Versioning",
-                "text": "S3 Versioning. Satisface el requisito: Conserva versiones para recuperar sobrescrituras; no sustituye acceso ni replica datos por sí solo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "S3 multipart upload",
-                "text": "S3 multipart upload. Satisface el requisito: Divide objetos grandes en partes reintentables; no publica un objeto incompleto como versión final. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              }
             ]
           },
           {
@@ -37570,9 +35891,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-08-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -37592,11 +35913,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -37611,11 +35931,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -37628,8 +35954,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -37644,72 +35969,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Amazon RDS Proxy",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
+                  "explanation": "Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Read replica con endpoint de lectura",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
+                  "explanation": "Descarga consultas y puede retrasarse."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ElastiCache con expiración e invalidación",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
+                  "explanation": "Reduce lecturas repetidas y latencia."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Despliegue Multi-AZ adecuado",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento.",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only.",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché.",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren.",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
+                  "explanation": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica."
                 }
               ]
             },
             "explanation": [
               "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Read replica con endpoint de lectura",
-                "text": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-              },
-              {
-                "title": "ElastiCache con expiración e invalidación",
-                "text": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-              },
-              {
-                "title": "Despliegue Multi-AZ adecuado",
-                "text": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento."
-              }
             ]
           },
           {
@@ -37720,8 +36003,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -37736,72 +36018,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon RDS Proxy",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
+                  "explanation": "Administra y reutiliza conexiones."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ElastiCache con expiración e invalidación",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
+                  "explanation": "Reduce lecturas repetidas y latencia."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Despliegue Multi-AZ adecuado",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
+                  "explanation": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Read replica con endpoint de lectura",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento.",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché.",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren.",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only.",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
+                  "explanation": "Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
                 }
               ]
             },
             "explanation": [
               "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Amazon RDS Proxy",
-                "text": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-              },
-              {
-                "title": "ElastiCache con expiración e invalidación",
-                "text": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-              },
-              {
-                "title": "Despliegue Multi-AZ adecuado",
-                "text": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only."
-              }
             ]
           },
           {
@@ -37812,8 +36052,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -37828,72 +36067,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Despliegue Multi-AZ adecuado",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
+                  "explanation": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon RDS Proxy",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
+                  "explanation": "Administra y reutiliza conexiones."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "ElastiCache con expiración e invalidación",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
+                  "explanation": "Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Read replica con endpoint de lectura",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren.",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento.",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché.",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only.",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
+                  "explanation": "Descarga consultas y puede retrasarse."
                 }
               ]
             },
             "explanation": [
               "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Despliegue Multi-AZ adecuado",
-                "text": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-              },
-              {
-                "title": "Amazon RDS Proxy",
-                "text": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-              },
-              {
-                "title": "Read replica con endpoint de lectura",
-                "text": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché."
-              }
             ]
           },
           {
@@ -37904,8 +36101,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -37920,72 +36116,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon RDS Proxy",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
+                  "explanation": "Administra y reutiliza conexiones."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Despliegue Multi-AZ adecuado",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
+                  "explanation": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ElastiCache con expiración e invalidación",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
+                  "explanation": "Reduce lecturas repetidas y latencia."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Read replica con endpoint de lectura",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento.",
-                  "explanation": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren.",
-                  "explanation": "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché.",
-                  "explanation": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only.",
-                  "explanation": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
+                  "explanation": "Descarga consultas y puede retrasarse."
                 }
               ]
             },
             "explanation": [
               "Despliegue Multi-AZ adecuado. Satisface el requisito: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Amazon RDS Proxy",
-                "text": "Amazon RDS Proxy. Satisface el requisito: Administra y reutiliza conexiones; no sustituye read replicas ni corrige solo SQL lento. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-              },
-              {
-                "title": "ElastiCache con expiración e invalidación",
-                "text": "ElastiCache con expiración e invalidación. Satisface el requisito: Reduce lecturas repetidas y latencia; planifica consistencia y conserva datos irremplazables fuera de caché. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-              },
-              {
-                "title": "Read replica con endpoint de lectura",
-                "text": "Read replica con endpoint de lectura. Satisface el requisito: Descarga consultas y puede retrasarse; no envíes escrituras a endpoints read-only. El escenario actual requiere: Prioriza disponibilidad. Un standby de DB instance Multi-AZ no es read replica; DB clusters difieren."
-              }
             ]
           },
           {
@@ -40842,9 +38996,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-09-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -40864,11 +39018,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -40883,11 +39036,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -40900,8 +39059,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -40916,72 +39074,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "SQS FIFO y message groups",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
+                  "explanation": "Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Visibility timeout SQS",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
+                  "explanation": "Oculta temporalmente mensajes recibidos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "SNS con una cola por consumidor",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados.",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos.",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos.",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
+                  "explanation": "Cada sistema recibe copia y ritmo independiente."
                 }
               ]
             },
             "explanation": [
               "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Visibility timeout SQS",
-                "text": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-              },
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-              },
-              {
-                "title": "SNS con una cola por consumidor",
-                "text": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados."
-              }
             ]
           },
           {
@@ -40992,8 +39108,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -41008,72 +39123,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "SQS FIFO y message groups",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
+                  "explanation": "Ordena por grupo y deduplica."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "SNS con una cola por consumidor",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
+                  "explanation": "Cada sistema recibe copia y ritmo independiente."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Visibility timeout SQS",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados.",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos.",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos.",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
+                  "explanation": "Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
                 }
               ]
             },
             "explanation": [
               "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "SQS FIFO y message groups",
-                "text": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-              },
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-              },
-              {
-                "title": "SNS con una cola por consumidor",
-                "text": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos."
-              }
             ]
           },
           {
@@ -41084,8 +39157,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -41100,72 +39172,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "SNS con una cola por consumidor",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Cada sistema recibe copia y ritmo independiente."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "SQS FIFO y message groups",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Ordena por grupo y deduplica."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Visibility timeout SQS",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos.",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados.",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos.",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Oculta temporalmente mensajes recibidos."
                 }
               ]
             },
             "explanation": [
               "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "SNS con una cola por consumidor",
-                "text": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              },
-              {
-                "title": "SQS FIFO y message groups",
-                "text": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              },
-              {
-                "title": "Visibility timeout SQS",
-                "text": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              }
             ]
           },
           {
@@ -41176,8 +39206,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -41192,72 +39221,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "SQS FIFO y message groups",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
+                  "explanation": "Ordena por grupo y deduplica."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "SNS con una cola por consumidor",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
+                  "explanation": "Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Visibility timeout SQS",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados.",
-                  "explanation": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos.",
-                  "explanation": "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos.",
-                  "explanation": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
+                  "explanation": "Oculta temporalmente mensajes recibidos."
                 }
               ]
             },
             "explanation": [
               "SNS con una cola por consumidor. Satisface el requisito: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "SQS FIFO y message groups",
-                "text": "SQS FIFO y message groups. Satisface el requisito: Ordena por grupo y deduplica; efectos externos no quedan automáticamente libres de duplicados. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-              },
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-              },
-              {
-                "title": "Visibility timeout SQS",
-                "text": "Visibility timeout SQS. Satisface el requisito: Oculta temporalmente mensajes recibidos; reaparecen si no se borran tras procesarlos. El escenario actual requiere: Cada sistema recibe copia y ritmo independiente; una cola compartida reparte trabajo, no copias para todos."
-              }
             ]
           },
           {
@@ -44183,9 +42170,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-10-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -44205,11 +42192,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -44224,11 +42210,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -44241,8 +42233,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -44257,72 +42248,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Regla EventBridge por contenido",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
+                  "explanation": "Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Step Functions con Retry y Catch",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
+                  "explanation": "Coordina estados, decisiones y fallos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Kinesis Data Streams",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
+                  "explanation": "Retiene flujos para consumidores y reproceso."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Amazon Data Firehose",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso.",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia.",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Retiene flujos para consumidores y reproceso; el orden es por shard, no global.",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams.",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
+                  "explanation": "Simplifica entrega administrada con buffering."
                 }
               ]
             },
             "explanation": [
               "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Step Functions con Retry y Catch",
-                "text": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-              },
-              {
-                "title": "Kinesis Data Streams",
-                "text": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-              },
-              {
-                "title": "Amazon Data Firehose",
-                "text": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso."
-              }
             ]
           },
           {
@@ -44333,8 +42282,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -44349,72 +42297,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Regla EventBridge por contenido",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
+                  "explanation": "Filtra y enruta eventos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Kinesis Data Streams",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
+                  "explanation": "Retiene flujos para consumidores y reproceso."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Amazon Data Firehose",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
+                  "explanation": "Simplifica entrega administrada con buffering."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Step Functions con Retry y Catch",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso.",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Retiene flujos para consumidores y reproceso; el orden es por shard, no global.",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams.",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia.",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
+                  "explanation": "Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
                 }
               ]
             },
             "explanation": [
               "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Regla EventBridge por contenido",
-                "text": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-              },
-              {
-                "title": "Kinesis Data Streams",
-                "text": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-              },
-              {
-                "title": "Amazon Data Firehose",
-                "text": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia."
-              }
             ]
           },
           {
@@ -44425,8 +42331,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -44441,72 +42346,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Amazon Data Firehose",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
+                  "explanation": "Simplifica entrega administrada con buffering."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Regla EventBridge por contenido",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
+                  "explanation": "Filtra y enruta eventos."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Kinesis Data Streams",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
+                  "explanation": "Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Step Functions con Retry y Catch",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams.",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso.",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Retiene flujos para consumidores y reproceso; el orden es por shard, no global.",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia.",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
+                  "explanation": "Coordina estados, decisiones y fallos."
                 }
               ]
             },
             "explanation": [
               "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Amazon Data Firehose",
-                "text": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-              },
-              {
-                "title": "Regla EventBridge por contenido",
-                "text": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-              },
-              {
-                "title": "Step Functions con Retry y Catch",
-                "text": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Retiene flujos para consumidores y reproceso; el orden es por shard, no global."
-              }
             ]
           },
           {
@@ -44517,8 +42380,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -44533,72 +42395,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Regla EventBridge por contenido",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
+                  "explanation": "Filtra y enruta eventos."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Amazon Data Firehose",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
+                  "explanation": "Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Kinesis Data Streams",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
+                  "explanation": "Retiene flujos para consumidores y reproceso."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Step Functions con Retry y Catch",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso.",
-                  "explanation": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams.",
-                  "explanation": "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Retiene flujos para consumidores y reproceso; el orden es por shard, no global.",
-                  "explanation": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia.",
-                  "explanation": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
+                  "explanation": "Coordina estados, decisiones y fallos."
                 }
               ]
             },
             "explanation": [
               "Amazon Data Firehose. Satisface el requisito: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Regla EventBridge por contenido",
-                "text": "Regla EventBridge por contenido. Satisface el requisito: Filtra y enruta eventos; no define por sí sola todos los pasos y compensaciones de un proceso. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-              },
-              {
-                "title": "Kinesis Data Streams",
-                "text": "Kinesis Data Streams. Satisface el requisito: Retiene flujos para consumidores y reproceso; el orden es por shard, no global. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-              },
-              {
-                "title": "Step Functions con Retry y Catch",
-                "text": "Step Functions con Retry y Catch. Satisface el requisito: Coordina estados, decisiones y fallos; las tareas aún necesitan permisos e idempotencia. El escenario actual requiere: Simplifica entrega administrada con buffering; no sustituye todo consumidor personalizado Data Streams."
-              }
             ]
           },
           {
@@ -49018,9 +46838,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-11-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -49040,11 +46860,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -49059,11 +46878,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -49076,8 +46901,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -49092,72 +46916,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "CloudFormation change set",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
+                  "explanation": "Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "CloudFormation drift detection",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
+                  "explanation": "Compara estado actual compatible con el esperado."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "AWS SAM template y CLI",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
+                  "explanation": "Modela apps serverless y apoya pruebas/build/deploy."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS CDK y síntesis",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Permite revisar cambios antes de ejecutar; no es backup de datos modificados.",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras.",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado.",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue.",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
+                  "explanation": "Define infraestructura en lenguajes compatibles y sintetiza templates."
                 }
               ]
             },
             "explanation": [
               "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudFormation drift detection",
-                "text": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-              },
-              {
-                "title": "AWS SAM template y CLI",
-                "text": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-              },
-              {
-                "title": "AWS CDK y síntesis",
-                "text": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Permite revisar cambios antes de ejecutar; no es backup de datos modificados."
-              }
             ]
           },
           {
@@ -49168,8 +46950,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -49184,72 +46965,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudFormation change set",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
+                  "explanation": "Permite revisar cambios antes de ejecutar."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "AWS SAM template y CLI",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
+                  "explanation": "Modela apps serverless y apoya pruebas/build/deploy."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS CDK y síntesis",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
+                  "explanation": "Define infraestructura en lenguajes compatibles y sintetiza templates."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "CloudFormation drift detection",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Permite revisar cambios antes de ejecutar; no es backup de datos modificados.",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado.",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue.",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras.",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
+                  "explanation": "Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
                 }
               ]
             },
             "explanation": [
               "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudFormation change set",
-                "text": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-              },
-              {
-                "title": "AWS SAM template y CLI",
-                "text": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-              },
-              {
-                "title": "AWS CDK y síntesis",
-                "text": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras."
-              }
             ]
           },
           {
@@ -49260,8 +46999,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -49276,72 +47014,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS CDK y síntesis",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
+                  "explanation": "Define infraestructura en lenguajes compatibles y sintetiza templates."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudFormation change set",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
+                  "explanation": "Permite revisar cambios antes de ejecutar."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "AWS SAM template y CLI",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
+                  "explanation": "Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "CloudFormation drift detection",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue.",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Permite revisar cambios antes de ejecutar; no es backup de datos modificados.",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado.",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras.",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
+                  "explanation": "Compara estado actual compatible con el esperado."
                 }
               ]
             },
             "explanation": [
               "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS CDK y síntesis",
-                "text": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-              },
-              {
-                "title": "CloudFormation change set",
-                "text": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-              },
-              {
-                "title": "CloudFormation drift detection",
-                "text": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado."
-              }
             ]
           },
           {
@@ -49352,8 +47048,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -49368,72 +47063,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudFormation change set",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
+                  "explanation": "Permite revisar cambios antes de ejecutar."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "AWS CDK y síntesis",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
+                  "explanation": "Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "AWS SAM template y CLI",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
+                  "explanation": "Modela apps serverless y apoya pruebas/build/deploy."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "CloudFormation drift detection",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Permite revisar cambios antes de ejecutar; no es backup de datos modificados.",
-                  "explanation": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue.",
-                  "explanation": "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado.",
-                  "explanation": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras.",
-                  "explanation": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
+                  "explanation": "Compara estado actual compatible con el esperado."
                 }
               ]
             },
             "explanation": [
               "AWS CDK y síntesis. Satisface el requisito: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudFormation change set",
-                "text": "CloudFormation change set. Satisface el requisito: Permite revisar cambios antes de ejecutar; no es backup de datos modificados. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-              },
-              {
-                "title": "AWS SAM template y CLI",
-                "text": "AWS SAM template y CLI. Satisface el requisito: Modela apps serverless y apoya pruebas/build/deploy; no es alojamiento de aplicaciones separado. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-              },
-              {
-                "title": "CloudFormation drift detection",
-                "text": "CloudFormation drift detection. Satisface el requisito: Compara estado actual compatible con el esperado; no previsualiza actualizaciones futuras. El escenario actual requiere: Define infraestructura en lenguajes compatibles y sintetiza templates; siguen siendo necesarios permisos y despliegue."
-              }
             ]
           },
           {
@@ -51768,9 +49421,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-12-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -51790,11 +49443,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -51809,11 +49461,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -51826,8 +49484,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -51842,72 +49499,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "AWS CodeBuild",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
+                  "explanation": "Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS CodePipeline",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
+                  "explanation": "Coordina etapas y promociones."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Artefacto versionado ya probado",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
+                  "explanation": "Promueve el resultado aprobado."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "buildspec.yml de CodeBuild",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2.",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo.",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos.",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy.",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
+                  "explanation": "Describe fases y comandos de build."
                 }
               ]
             },
             "explanation": [
               "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS CodePipeline",
-                "text": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-              },
-              {
-                "title": "Artefacto versionado ya probado",
-                "text": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-              },
-              {
-                "title": "buildspec.yml de CodeBuild",
-                "text": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2."
-              }
             ]
           },
           {
@@ -51918,8 +49533,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -51934,72 +49548,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "AWS CodeBuild",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
+                  "explanation": "Compila, prueba y produce artefactos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Artefacto versionado ya probado",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
+                  "explanation": "Promueve el resultado aprobado."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "buildspec.yml de CodeBuild",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
+                  "explanation": "Describe fases y comandos de build."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "AWS CodePipeline",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2.",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos.",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy.",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo.",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
+                  "explanation": "Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
                 }
               ]
             },
             "explanation": [
               "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS CodeBuild",
-                "text": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-              },
-              {
-                "title": "Artefacto versionado ya probado",
-                "text": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-              },
-              {
-                "title": "buildspec.yml de CodeBuild",
-                "text": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo."
-              }
             ]
           },
           {
@@ -52010,8 +49582,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -52026,72 +49597,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "buildspec.yml de CodeBuild",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
+                  "explanation": "Describe fases y comandos de build."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "AWS CodeBuild",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
+                  "explanation": "Compila, prueba y produce artefactos."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Artefacto versionado ya probado",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
+                  "explanation": "Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS CodePipeline",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy.",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2.",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos.",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo.",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
+                  "explanation": "Coordina etapas y promociones."
                 }
               ]
             },
             "explanation": [
               "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "buildspec.yml de CodeBuild",
-                "text": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-              },
-              {
-                "title": "AWS CodeBuild",
-                "text": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-              },
-              {
-                "title": "AWS CodePipeline",
-                "text": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos."
-              }
             ]
           },
           {
@@ -52102,8 +49631,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -52118,72 +49646,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "AWS CodeBuild",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
+                  "explanation": "Compila, prueba y produce artefactos."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "buildspec.yml de CodeBuild",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
+                  "explanation": "Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Artefacto versionado ya probado",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
+                  "explanation": "Promueve el resultado aprobado."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "AWS CodePipeline",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2.",
-                  "explanation": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy.",
-                  "explanation": "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos.",
-                  "explanation": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo.",
-                  "explanation": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
+                  "explanation": "Coordina etapas y promociones."
                 }
               ]
             },
             "explanation": [
               "buildspec.yml de CodeBuild. Satisface el requisito: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS CodeBuild",
-                "text": "AWS CodeBuild. Satisface el requisito: Compila, prueba y produce artefactos; no es el agente que instala revisiones en EC2. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-              },
-              {
-                "title": "Artefacto versionado ya probado",
-                "text": "Artefacto versionado ya probado. Satisface el requisito: Promueve el resultado aprobado; recompilar por entorno puede producir paquetes distintos. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-              },
-              {
-                "title": "AWS CodePipeline",
-                "text": "AWS CodePipeline. Satisface el requisito: Coordina etapas y promociones; servicios/acciones de cada etapa ejecutan el trabajo. El escenario actual requiere: Describe fases y comandos de build; appspec.yml describe despliegue EC2/on-premises CodeDeploy."
-              }
             ]
           },
           {
@@ -55806,9 +53292,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-13-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -55828,11 +53314,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -55847,11 +53332,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -55864,8 +53355,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -55880,72 +53370,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "AppSpec de CodeDeploy",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
+                  "explanation": "Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Blue/green con capacidad sustituta",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
+                  "explanation": "Valida capacidad nueva antes de cambiar tráfico."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Alias Lambda con tráfico ponderado",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
+                  "explanation": "Cambia tráfico entre versiones y facilita reversión."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Health checks y rollback por métricas",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild.",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos.",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias.",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional.",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
+                  "explanation": "Detectan revisiones degradadas y apoyan recuperación."
                 }
               ]
             },
             "explanation": [
               "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Blue/green con capacidad sustituta",
-                "text": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-              },
-              {
-                "title": "Alias Lambda con tráfico ponderado",
-                "text": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-              },
-              {
-                "title": "Health checks y rollback por métricas",
-                "text": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild."
-              }
             ]
           },
           {
@@ -55956,8 +53404,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -55972,72 +53419,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "AppSpec de CodeDeploy",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
+                  "explanation": "Describe despliegue, destinos y hooks por plataforma."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Alias Lambda con tráfico ponderado",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
+                  "explanation": "Cambia tráfico entre versiones y facilita reversión."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Health checks y rollback por métricas",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
+                  "explanation": "Detectan revisiones degradadas y apoyan recuperación."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Blue/green con capacidad sustituta",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild.",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias.",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional.",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos.",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
+                  "explanation": "Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
                 }
               ]
             },
             "explanation": [
               "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AppSpec de CodeDeploy",
-                "text": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-              },
-              {
-                "title": "Alias Lambda con tráfico ponderado",
-                "text": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-              },
-              {
-                "title": "Health checks y rollback por métricas",
-                "text": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos."
-              }
             ]
           },
           {
@@ -56048,8 +53453,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -56064,72 +53468,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Health checks y rollback por métricas",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
+                  "explanation": "Detectan revisiones degradadas y apoyan recuperación."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "AppSpec de CodeDeploy",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
+                  "explanation": "Describe despliegue, destinos y hooks por plataforma."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Alias Lambda con tráfico ponderado",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
+                  "explanation": "Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Blue/green con capacidad sustituta",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional.",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild.",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias.",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos.",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
+                  "explanation": "Valida capacidad nueva antes de cambiar tráfico."
                 }
               ]
             },
             "explanation": [
               "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Health checks y rollback por métricas",
-                "text": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-              },
-              {
-                "title": "AppSpec de CodeDeploy",
-                "text": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-              },
-              {
-                "title": "Blue/green con capacidad sustituta",
-                "text": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias."
-              }
             ]
           },
           {
@@ -56140,8 +53502,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -56156,72 +53517,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "AppSpec de CodeDeploy",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
+                  "explanation": "Describe despliegue, destinos y hooks por plataforma."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Health checks y rollback por métricas",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
+                  "explanation": "Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Alias Lambda con tráfico ponderado",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
+                  "explanation": "Cambia tráfico entre versiones y facilita reversión."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Blue/green con capacidad sustituta",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild.",
-                  "explanation": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional.",
-                  "explanation": "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias.",
-                  "explanation": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos.",
-                  "explanation": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
+                  "explanation": "Valida capacidad nueva antes de cambiar tráfico."
                 }
               ]
             },
             "explanation": [
               "Health checks y rollback por métricas. Satisface el requisito: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AppSpec de CodeDeploy",
-                "text": "AppSpec de CodeDeploy. Satisface el requisito: Describe despliegue, destinos y hooks por plataforma; no es el archivo de comandos CodeBuild. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-              },
-              {
-                "title": "Alias Lambda con tráfico ponderado",
-                "text": "Alias Lambda con tráfico ponderado. Satisface el requisito: Cambia tráfico entre versiones y facilita reversión; un alias no apunta a otro alias. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-              },
-              {
-                "title": "Blue/green con capacidad sustituta",
-                "text": "Blue/green con capacidad sustituta. Satisface el requisito: Valida capacidad nueva antes de cambiar tráfico; planifica costo temporal y compatibilidad de datos. El escenario actual requiere: Detectan revisiones degradadas y apoyan recuperación; éxito del comando no demuestra salud funcional."
-              }
             ]
           },
           {
@@ -57890,9 +55209,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-14-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -57912,11 +55231,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -57931,11 +55249,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -57948,8 +55272,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -57964,72 +55287,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Amazon ECR",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
+                  "explanation": "Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "IAM task role ECS",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
+                  "explanation": "Autoriza llamadas de aplicación."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ECS task execution role",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
+                  "explanation": "Autoriza al agente para imágenes y logs configurados."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Volúmenes Amazon EFS",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS.",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks.",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación.",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs.",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
+                  "explanation": "Ofrecen archivos compartidos para tasks compatibles."
                 }
               ]
             },
             "explanation": [
               "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "IAM task role ECS",
-                "text": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-              },
-              {
-                "title": "ECS task execution role",
-                "text": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-              },
-              {
-                "title": "Volúmenes Amazon EFS",
-                "text": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS."
-              }
             ]
           },
           {
@@ -58040,8 +55321,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -58056,72 +55336,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon ECR",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
+                  "explanation": "Guarda imágenes versionadas."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ECS task execution role",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
+                  "explanation": "Autoriza al agente para imágenes y logs configurados."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Volúmenes Amazon EFS",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
+                  "explanation": "Ofrecen archivos compartidos para tasks compatibles."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "IAM task role ECS",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS.",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación.",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs.",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks.",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
+                  "explanation": "Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
                 }
               ]
             },
             "explanation": [
               "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Amazon ECR",
-                "text": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-              },
-              {
-                "title": "ECS task execution role",
-                "text": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-              },
-              {
-                "title": "Volúmenes Amazon EFS",
-                "text": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks."
-              }
             ]
           },
           {
@@ -58132,8 +55370,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -58148,72 +55385,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Volúmenes Amazon EFS",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
+                  "explanation": "Ofrecen archivos compartidos para tasks compatibles."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon ECR",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
+                  "explanation": "Guarda imágenes versionadas."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "ECS task execution role",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
+                  "explanation": "Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "IAM task role ECS",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs.",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS.",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación.",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks.",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
+                  "explanation": "Autoriza llamadas de aplicación."
                 }
               ]
             },
             "explanation": [
               "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Volúmenes Amazon EFS",
-                "text": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-              },
-              {
-                "title": "Amazon ECR",
-                "text": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-              },
-              {
-                "title": "IAM task role ECS",
-                "text": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación."
-              }
             ]
           },
           {
@@ -58224,8 +55419,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -58240,72 +55434,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Amazon ECR",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
+                  "explanation": "Guarda imágenes versionadas."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Volúmenes Amazon EFS",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
+                  "explanation": "Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "ECS task execution role",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
+                  "explanation": "Autoriza al agente para imágenes y logs configurados."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "IAM task role ECS",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS.",
-                  "explanation": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs.",
-                  "explanation": "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación.",
-                  "explanation": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks.",
-                  "explanation": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
+                  "explanation": "Autoriza llamadas de aplicación."
                 }
               ]
             },
             "explanation": [
               "Volúmenes Amazon EFS. Satisface el requisito: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Amazon ECR",
-                "text": "Amazon ECR. Satisface el requisito: Guarda imágenes versionadas; almacenar una imagen no inicia automáticamente un service ECS. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-              },
-              {
-                "title": "ECS task execution role",
-                "text": "ECS task execution role. Satisface el requisito: Autoriza al agente para imágenes y logs configurados; no sustituye identidad de la aplicación. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-              },
-              {
-                "title": "IAM task role ECS",
-                "text": "IAM task role ECS. Satisface el requisito: Autoriza llamadas de aplicación; difiere de execution role usada por el agente al preparar tasks. El escenario actual requiere: Ofrecen archivos compartidos para tasks compatibles; bind mounts locales no dan persistencia compartida entre AZs."
-              }
             ]
           },
           {
@@ -62142,9 +59294,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-15-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -62164,11 +59316,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -62183,11 +59334,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -62200,8 +59357,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -62216,72 +59372,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "CloudWatch Logs y Logs Insights",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
+                  "explanation": "Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Métricas y alarmas CloudWatch",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
+                  "explanation": "Miden comportamiento y condiciones."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "CloudWatch Embedded Metric Format",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos.",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base.",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo.",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
+                  "explanation": "Emite métricas mediante logs con formato correcto."
                 }
               ]
             },
             "explanation": [
               "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Métricas y alarmas CloudWatch",
-                "text": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-              },
-              {
-                "title": "CloudWatch Embedded Metric Format",
-                "text": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos."
-              }
             ]
           },
           {
@@ -62292,8 +59406,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -62308,72 +59421,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudWatch Logs y Logs Insights",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
+                  "explanation": "Investigan eventos y campos."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "CloudWatch Embedded Metric Format",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
+                  "explanation": "Emite métricas mediante logs con formato correcto."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Métricas y alarmas CloudWatch",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos.",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo.",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base.",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
+                  "explanation": "Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
                 }
               ]
             },
             "explanation": [
               "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudWatch Logs y Logs Insights",
-                "text": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-              },
-              {
-                "title": "CloudWatch Embedded Metric Format",
-                "text": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base."
-              }
             ]
           },
           {
@@ -62384,8 +59455,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -62400,72 +59470,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "CloudWatch Embedded Metric Format",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Emite métricas mediante logs con formato correcto."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudWatch Logs y Logs Insights",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Investigan eventos y campos."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Métricas y alarmas CloudWatch",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo.",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos.",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base.",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Miden comportamiento y condiciones."
                 }
               ]
             },
             "explanation": [
               "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudWatch Embedded Metric Format",
-                "text": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              },
-              {
-                "title": "CloudWatch Logs y Logs Insights",
-                "text": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              },
-              {
-                "title": "Métricas y alarmas CloudWatch",
-                "text": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              }
             ]
           },
           {
@@ -62476,8 +59504,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -62492,72 +59519,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "CloudWatch Logs y Logs Insights",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
+                  "explanation": "Investigan eventos y campos."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "CloudWatch Embedded Metric Format",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
+                  "explanation": "Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Métricas y alarmas CloudWatch",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos.",
-                  "explanation": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo.",
-                  "explanation": "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base.",
-                  "explanation": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
+                  "explanation": "Miden comportamiento y condiciones."
                 }
               ]
             },
             "explanation": [
               "CloudWatch Embedded Metric Format. Satisface el requisito: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "CloudWatch Logs y Logs Insights",
-                "text": "CloudWatch Logs y Logs Insights. Satisface el requisito: Investigan eventos y campos; difieren de métricas numéricas agregadas y traces distribuidos. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-              },
-              {
-                "title": "Métricas y alarmas CloudWatch",
-                "text": "Métricas y alarmas CloudWatch. Satisface el requisito: Miden comportamiento y condiciones; no muestran por sí solas cada detalle de llamadas a la base. El escenario actual requiere: Emite métricas mediante logs con formato correcto; dimensiones de alta cardinalidad multiplican series y costo."
-              }
             ]
           },
           {
@@ -64566,9 +61551,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-16-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -64598,11 +61583,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -64617,11 +61601,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -64634,8 +61624,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -64652,72 +61641,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
+                  "explanation": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Ajustar memoria y medir duración/costo",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
+                  "explanation": "Memoria Lambda influye en CPU disponible. Mide resultados."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "FilterCriteria del event source mapping",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
+                  "explanation": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa.",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo.",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen.",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 }
               ]
             },
             "explanation": [
               "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Ajustar memoria y medir duración/costo",
-                "text": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-              },
-              {
-                "title": "FilterCriteria del event source mapping",
-                "text": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-              },
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
-              }
             ]
           },
           {
@@ -64728,8 +61675,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -64746,72 +61692,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
+                  "explanation": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "FilterCriteria del event source mapping",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
+                  "explanation": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Ajustar memoria y medir duración/costo",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa.",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen.",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo.",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
+                  "explanation": "Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
                 }
               ]
             },
             "explanation": [
               "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                "text": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-              },
-              {
-                "title": "FilterCriteria del event source mapping",
-                "text": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-              },
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo."
-              }
             ]
           },
           {
@@ -64822,8 +61726,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -64840,72 +61743,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
+                  "explanation": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "FilterCriteria del event source mapping",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
+                  "explanation": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Ajustar memoria y medir duración/costo",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa.",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen.",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo.",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
+                  "explanation": "Memoria Lambda influye en CPU disponible. Mide resultados."
                 }
               ]
             },
             "explanation": [
               "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Retry limitado con backoff y jitter",
-                "text": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-              },
-              {
-                "title": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                "text": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-              },
-              {
-                "title": "Ajustar memoria y medir duración/costo",
-                "text": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
-              }
             ]
           },
           {
@@ -64916,8 +61777,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -64934,72 +61794,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Retry limitado con backoff y jitter",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "FilterCriteria del event source mapping",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Ajustar memoria y medir duración/costo",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa.",
-                  "explanation": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido.",
-                  "explanation": "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen.",
-                  "explanation": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo.",
-                  "explanation": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
+                  "explanation": "Memoria Lambda influye en CPU disponible. Mide resultados."
                 }
               ]
             },
             "explanation": [
               "Retry limitado con backoff y jitter. Satisface el requisito: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Revisar DNS, rutas, Security Groups y salida de VPC",
-                "text": "Revisar DNS, rutas, Security Groups y salida de VPC. El síntoma afecta un destino público desde subnet privada. Revisa DNS y salida, incluyendo rutas y NAT cuando corresponda a IPv4. Pool de base de datos no crea conectividad externa. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              },
-              {
-                "title": "FilterCriteria del event source mapping",
-                "text": "FilterCriteria del event source mapping. El filtro del mapping selecciona registros de fuentes soportadas antes de invocar el handler. Filtros SNS controlan entregas de suscripciones. Revisa también el tratamiento de registros descartados según origen. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              },
-              {
-                "title": "Ajustar memoria y medir duración/costo",
-                "text": "Ajustar memoria y medir duración/costo. Satisface el requisito: Memoria Lambda influye en CPU disponible. Mide resultados; más memoria no soluciona todo. El escenario actual requiere: Ayuda ante fallos transitorios y throttling con espera limitada; no corrige permisos ni payload inválido."
-              }
             ]
           },
           {
@@ -65854,9 +62672,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-17-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -65876,11 +62694,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -65895,11 +62712,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -65912,8 +62735,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -65928,72 +62750,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Prueba unitaria con dependencias aisladas",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
+                  "explanation": "Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Prueba de integración aislada",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
+                  "explanation": "Valida contratos y permisos reales entre servicios."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Mock API con respuestas controladas",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
+                  "explanation": "Prueba clientes sin backend real."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS AppConfig con feature flag",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC.",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados.",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real.",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas.",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
+                  "explanation": "Distribuye configuración consumida por la app."
                 }
               ]
             },
             "explanation": [
               "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Prueba de integración aislada",
-                "text": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-              },
-              {
-                "title": "Mock API con respuestas controladas",
-                "text": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-              },
-              {
-                "title": "AWS AppConfig con feature flag",
-                "text": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC."
-              }
             ]
           },
           {
@@ -66004,8 +62784,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -66020,72 +62799,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Prueba unitaria con dependencias aisladas",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
+                  "explanation": "Verifica lógica controlada."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Mock API con respuestas controladas",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
+                  "explanation": "Prueba clientes sin backend real."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS AppConfig con feature flag",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
+                  "explanation": "Distribuye configuración consumida por la app."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Prueba de integración aislada",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC.",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real.",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas.",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados.",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
+                  "explanation": "Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
                 }
               ]
             },
             "explanation": [
               "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Prueba unitaria con dependencias aisladas",
-                "text": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-              },
-              {
-                "title": "Mock API con respuestas controladas",
-                "text": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-              },
-              {
-                "title": "AWS AppConfig con feature flag",
-                "text": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados."
-              }
             ]
           },
           {
@@ -66096,8 +62833,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -66112,72 +62848,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "AWS AppConfig con feature flag",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
+                  "explanation": "Distribuye configuración consumida por la app."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Prueba unitaria con dependencias aisladas",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
+                  "explanation": "Verifica lógica controlada."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Mock API con respuestas controladas",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
+                  "explanation": "Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Prueba de integración aislada",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas.",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC.",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real.",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados.",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
+                  "explanation": "Valida contratos y permisos reales entre servicios."
                 }
               ]
             },
             "explanation": [
               "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "AWS AppConfig con feature flag",
-                "text": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-              },
-              {
-                "title": "Prueba unitaria con dependencias aisladas",
-                "text": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-              },
-              {
-                "title": "Prueba de integración aislada",
-                "text": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real."
-              }
             ]
           },
           {
@@ -66188,8 +62882,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -66204,72 +62897,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Prueba unitaria con dependencias aisladas",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
+                  "explanation": "Verifica lógica controlada."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "AWS AppConfig con feature flag",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
+                  "explanation": "Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Mock API con respuestas controladas",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
+                  "explanation": "Prueba clientes sin backend real."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Prueba de integración aislada",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC.",
-                  "explanation": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas.",
-                  "explanation": "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real.",
-                  "explanation": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados.",
-                  "explanation": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
+                  "explanation": "Valida contratos y permisos reales entre servicios."
                 }
               ]
             },
             "explanation": [
               "AWS AppConfig con feature flag. Satisface el requisito: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Prueba unitaria con dependencias aisladas",
-                "text": "Prueba unitaria con dependencias aisladas. Satisface el requisito: Verifica lógica controlada; mocks no validan permisos reales ni rutas VPC. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-              },
-              {
-                "title": "Mock API con respuestas controladas",
-                "text": "Mock API con respuestas controladas. Satisface el requisito: Prueba clientes sin backend real; no demuestra funcionamiento de integración AWS real. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-              },
-              {
-                "title": "Prueba de integración aislada",
-                "text": "Prueba de integración aislada. Satisface el requisito: Valida contratos y permisos reales entre servicios; usa datos sintéticos y recursos controlados. El escenario actual requiere: Distribuye configuración consumida por la app; no compila código ni es almacén de contraseñas."
-              }
             ]
           },
           {
@@ -66764,9 +63415,9 @@ window.DVA_TRANSLATIONS.es={
       "decisionExercises": {
         "id": "developer-decisions-18-v1",
         "language": "es",
-        "title": "Decisiones en la práctica",
+        "title": "Pon en práctica lo estudiado",
         "introduction": [
-          "Lee el escenario y elige la solución o el mecanismo que cumple su requisito. En el plan del módulo, ordena los pasos. Revisa la explicación para comparar mecanismos, incluso si te equivocas."
+          "Resuelve los escenarios para comprobar cuándo usar cada recurso. Después de responder, compara las opciones en la corrección comentada. Al final, organiza un proceso del módulo en el ejercicio de ordenación."
         ],
         "pieces": [],
         "sources": [
@@ -66786,11 +63437,10 @@ window.DVA_TRANSLATIONS.es={
         "labels": {
           "modes": {
             "solution": "Elegir solución",
-            "reason": "Elegir el motivo",
             "order": "Ordenar pasos"
           },
           "modeGroup": "¿Cómo quieres practicar?",
-          "reasonPrompt": "¿Qué mecanismo explica la elección en este escenario?",
+          "reasonPrompt": "¿Qué justificación corresponde al escenario?",
           "reasonCheck": "Comprobar justificación",
           "reasonCorrect": "La justificación corresponde al caso",
           "reasonIncorrect": "La justificación no corresponde al caso",
@@ -66805,11 +63455,17 @@ window.DVA_TRANSLATIONS.es={
           "before": "debe ir antes de",
           "orderValid": "Identifica primero el problema. Comprueba rutas y autorización antes de probar el conjunto; esas dos comprobaciones admiten cualquier orden.",
           "unknownOrderValid": "Obtén hechos y después restricciones. Luego compara rutas y prepara validación controlada.",
-          "scenario": "Elige un escenario o plan",
+          "previousCase": "Actividad anterior",
+          "nextCase": "Siguiente actividad",
+          "position": "Actividad {current} de {total}",
+          "yourChoice": "Tu elección",
+          "correctChoice": "Respuesta correcta",
+          "correction": "Corrección comentada",
+          "scenario": "Actividades del módulo",
           "solutionPrompt": "¿Qué solución cumple directamente el requisito?",
-          "solutionCheck": "Comprobar solución",
-          "solutionCorrect": "Solución adecuada para este escenario",
-          "solutionIncorrect": "Esta solución atiende otro requisito",
+          "solutionCheck": "Ver corrección",
+          "solutionCorrect": "Respuesta correcta",
+          "solutionIncorrect": "Revisemos esta elección",
           "solutionMissing": "Elige una solución antes de comprobar.",
           "explanation": "Comparar alternativas y leer la explicación"
         },
@@ -66822,8 +63478,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -66838,72 +63493,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": true,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Rollback con contratos de datos compatibles",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Permite volver al código anterior manteniendo lectura."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": true,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo.",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 }
               ]
             },
             "explanation": [
               "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Rollback con contratos de datos compatibles",
-                "text": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              },
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones."
-              }
             ]
           },
           {
@@ -66914,8 +63527,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -66930,72 +63542,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-4",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 },
                 {
                   "id": "decision-2",
                   "correct": true,
                   "text": "Rollback con contratos de datos compatibles",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": true,
-                  "text": "Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo.",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
+                  "explanation": "Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
                 }
               ]
             },
             "explanation": [
               "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-              },
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo."
-              }
             ]
           },
           {
@@ -67006,8 +63576,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -67022,72 +63591,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-4",
                   "correct": false,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar."
                 },
                 {
                   "id": "decision-1",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-3",
                   "correct": true,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Rollback con contratos de datos compatibles",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-4",
-                  "correct": false,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": true,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo.",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
+                  "explanation": "Permite volver al código anterior manteniendo lectura."
                 }
               ]
             },
             "explanation": [
               "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Dead-letter queue y redrive",
-                "text": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              },
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              },
-              {
-                "title": "Rollback con contratos de datos compatibles",
-                "text": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría."
-              }
             ]
           },
           {
@@ -67098,8 +63625,7 @@ window.DVA_TRANSLATIONS.es={
             "assumptions": "",
             "defaultMode": "solution",
             "availableModes": [
-              "solution",
-              "reason"
+              "solution"
             ],
             "candidates": [],
             "requirements": [],
@@ -67114,72 +63640,30 @@ window.DVA_TRANSLATIONS.es={
                   "id": "decision-1",
                   "correct": false,
                   "text": "Clave estable y escritura condicional",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Evita efectos duplicados al repetirse el pedido."
                 },
                 {
                   "id": "decision-4",
                   "correct": true,
                   "text": "Dead-letter queue y redrive",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
                 },
                 {
                   "id": "decision-3",
                   "correct": false,
                   "text": "Tracing distribuido y correlación",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Muestra camino y tiempos por componente."
                 },
                 {
                   "id": "decision-2",
                   "correct": false,
                   "text": "Rollback con contratos de datos compatibles",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                }
-              ]
-            },
-            "reasoning": {
-              "options": [
-                {
-                  "id": "decision-1",
-                  "correct": false,
-                  "text": "Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones.",
-                  "explanation": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-4",
-                  "correct": true,
-                  "text": "Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa.",
-                  "explanation": "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-3",
-                  "correct": false,
-                  "text": "Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría.",
-                  "explanation": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-                },
-                {
-                  "id": "decision-2",
-                  "correct": false,
-                  "text": "Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo.",
-                  "explanation": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
+                  "explanation": "Permite volver al código anterior manteniendo lectura."
                 }
               ]
             },
             "explanation": [
               "Dead-letter queue y redrive. Satisface el requisito: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-            ],
-            "alternativeExplanations": [
-              {
-                "title": "Clave estable y escritura condicional",
-                "text": "Clave estable y escritura condicional. Satisface el requisito: Evita efectos duplicados al repetirse el pedido; un ID nuevo por intento no reconoce repeticiones. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              },
-              {
-                "title": "Tracing distribuido y correlación",
-                "text": "Tracing distribuido y correlación. Satisface el requisito: Muestra camino y tiempos por componente; requiere propagar contexto y recopilar telemetría. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              },
-              {
-                "title": "Rollback con contratos de datos compatibles",
-                "text": "Rollback con contratos de datos compatibles. Satisface el requisito: Permite volver al código anterior manteniendo lectura; revertir binarios no deshace schema destructivo. El escenario actual requiere: Aísla mensajes problemáticos para investigar y recuperar; no corrige automáticamente la causa."
-              }
             ]
           },
           {
