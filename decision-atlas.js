@@ -54,10 +54,12 @@
   }
 
   function renderReason(atlas, scenario, saved) {
-    const l=atlas.labels,options=scenario.reasoning.options;
-    const selected=options.find(option=>option.id===saved.reason);
+    const field=saved.mode==='solution'?'solution':'reason';
+    const l={...atlas.labels},options=(field==='solution'?scenario.solution:scenario.reasoning).options;
+    if(field==='solution')for(const suffix of ['Prompt','Check','Correct','Incorrect','Missing'])l['reason'+suffix]=l['solution'+suffix];
+    const selected=options.find(option=>option.id===saved[field]);
     const feedback=!selected?`<p>${escape(l.reasonMissing)}</p>`:`<h4>${escape(selected.correct?l.reasonCorrect:l.reasonIncorrect)}</h4><p>${escape(selected.explanation)}</p>`;
-    return `<section class="atlas-options"><fieldset class="atlas-pieces atlas-reasons"><legend>${escape(l.reasonPrompt)}</legend>${options.map(option=>`<label><input type="radio" name="atlas-reason" data-atlas-reason="${escape(option.id)}" ${saved.reason===option.id?'checked':''}><span>${escape(option.text)}</span></label>`).join('')}</fieldset><button class="btn btn-primary" type="button" data-atlas-reason-check>${escape(l.reasonCheck)}</button><div data-atlas-reason-feedback>${saved.reasonReviewed?`<div class="atlas-feedback" role="status">${feedback}</div>`:''}</div></section>`;
+    return `<section class="atlas-options"><fieldset class="atlas-pieces atlas-reasons"><legend>${escape(l.reasonPrompt)}</legend>${options.map(option=>`<label><input type="radio" name="atlas-reason" data-atlas-reason="${escape(option.id)}" ${saved[field]===option.id?'checked':''}><span>${escape(option.text)}</span></label>`).join('')}</fieldset><button class="btn btn-primary" type="button" data-atlas-reason-check>${escape(l.reasonCheck)}</button><div data-atlas-reason-feedback>${saved[field+'Reviewed']?`<div class="atlas-feedback" role="status">${feedback}</div>`:''}</div></section>`;
   }
 
   function renderOrder(atlas, scenario, saved) {
@@ -74,20 +76,21 @@
     const scenario=atlas.cases.find(item=>item.id===record.caseId)||atlas.cases[0];
     const saved=record.cases?.[scenario.id]||{};
     const selected=Array.isArray(saved.selected)?saved.selected:[];
-    const mode=['compose','reason','order'].includes(saved.mode)?saved.mode:scenario.defaultMode;
+    const modes=scenario.availableModes||['compose','reason','order'];
+    const mode=modes.includes(saved.mode)?saved.mode:scenario.defaultMode;
     const sources=[...new Set(scenario.sources)].map(id=>atlas.sources.find(s=>s.id===id));
     return `<section class="decision-atlas" aria-label="${escape(atlas.title)}">
       <h2>${escape(atlas.title)}</h2>${atlas.introduction.map(text=>`<p>${escape(text)}</p>`).join('')}
       <label class="atlas-picker">${escape(labels.scenario)}<select data-atlas-case>${atlas.cases.map(item=>`<option value="${escape(item.id)}" ${item.id===scenario.id?'selected':''}>${escape(item.title)}</option>`).join('')}</select></label>
-      <article class="atlas-case"><h3>${escape(scenario.title)}</h3><p>${escape(scenario.problem)}</p><p>${escape(scenario.assumptions)}</p>
-        ${window.StudyAcronyms?.render([scenario.problem,scenario.assumptions],atlas.language)||''}
-        <div class="atlas-modes" role="group" aria-label="${escape(labels.modeGroup)}">${Object.entries(labels.modes).map(([id,text])=>`<button type="button" data-atlas-mode="${escape(id)}" aria-pressed="${mode===id}">${escape(text)}</button>`).join('')}</div>
-        ${mode==='reason'?renderReason(atlas,scenario,saved):mode==='order'?renderOrder(atlas,scenario,saved):`<section class="atlas-options"><p>${escape(labels.selectPieces)}</p>
+      <article class="atlas-case"><h3>${escape(scenario.heading||scenario.title)}</h3><p>${escape(scenario.problem)}</p>${scenario.assumptions?`<p>${escape(scenario.assumptions)}</p>`:''}
+        ${window.StudyAcronyms?.render([scenario.problem,scenario.assumptions,...(mode==='solution'?scenario.solution?.options.map(o=>o.text):mode==='reason'?scenario.reasoning?.options.map(o=>o.text):mode==='order'?scenario.ordering?.steps.map(s=>s.text):[])||[]],atlas.language)||''}
+        <div class="atlas-modes" role="group" aria-label="${escape(labels.modeGroup)}">${Object.entries(labels.modes).filter(([id])=>modes.includes(id)).map(([id,text])=>`<button type="button" data-atlas-mode="${escape(id)}" aria-pressed="${mode===id}">${escape(text)}</button>`).join('')}</div>
+        ${mode==='reason'||mode==='solution'?renderReason(atlas,scenario,{...saved,mode}):mode==='order'?renderOrder(atlas,scenario,saved):`<section class="atlas-options"><p>${escape(labels.selectPieces)}</p>
           <fieldset class="atlas-pieces"><legend>${escape(labels.pieces)}</legend>${scenario.candidates.map(id=>atlas.pieces.find(p=>p.id===id)).map(piece=>`<label><input type="checkbox" data-atlas-piece="${escape(piece.id)}" ${selected.includes(piece.id)?'checked':''}><span><strong>${escape(piece.name)}</strong><span>${escape(piece.description)}</span></span></label>`).join('')}</fieldset>
           <button class="btn btn-primary" type="button" data-atlas-check>${escape(labels.check)}</button>
           <div data-atlas-feedback>${saved.reviewed?renderFeedback(atlas,scenario,evaluate(atlas,scenario.id,selected)):''}</div>
         </section>`}
-        <details class="atlas-worked"><summary>${escape(labels.explanation)}</summary>${scenario.explanation.map(text=>`<p>${escape(text)}</p>`).join('')}<h4>${escape(labels.whatIf)}</h4><p>${escape(scenario.whatIf)}</p></details>
+        <details class="atlas-worked"><summary>${escape(labels.explanation)}</summary>${scenario.explanation.map(text=>`<p>${escape(text)}</p>`).join('')}${(scenario.alternativeExplanations||[]).map(item=>`<section class="atlas-alternative"><h4>${escape(item.title)}</h4><p>${escape(item.text)}</p></section>`).join('')}${scenario.whatIf?`<h4>${escape(labels.whatIf)}</h4><p>${escape(scenario.whatIf)}</p>`:''}</details>
         <div class="atlas-sources">${sources.map(source=>`<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.title)}</a>`).join(' · ')}</div>
       </article>
     </section>`;
@@ -100,8 +103,8 @@
     const old=record.cases[scenario.id];
     const current=record.cases[scenario.id]=old&&typeof old==='object'&&!Array.isArray(old)?old:{};
     current.selected=(Array.isArray(current.selected)?current.selected:[]).filter(id=>scenario.candidates.includes(id));
-    if(!['compose','reason','order'].includes(current.mode))current.mode=scenario.defaultMode;
-    if(!validOrder(scenario.ordering,current.order)){current.order=[...scenario.ordering.initialOrder];current.orderReviewed=false;}
+    if(!(scenario.availableModes||['compose','reason','order']).includes(current.mode))current.mode=scenario.defaultMode;
+    if(scenario.ordering&&!validOrder(scenario.ordering,current.order)){current.order=[...scenario.ordering.initialOrder];current.orderReviewed=false;}
     container.innerHTML=render(atlas,record);
     const attempt=()=>{current.attempts=(Number.isSafeInteger(current.attempts)&&current.attempts>=0?Math.min(current.attempts,9999):0)+1;};
     container.querySelector('[data-atlas-case]').onchange=event=>{record.caseId=event.target.value;save();mount(container,atlas,record,save);};
@@ -119,12 +122,15 @@
       save();container.querySelector('[data-atlas-feedback]').innerHTML=renderFeedback(atlas,scenario,evaluate(atlas,scenario.id,current.selected));
     };
     container.querySelectorAll('[data-atlas-reason]').forEach(input=>input.onchange=()=>{
-      current.reason=input.dataset.atlasReason;current.reasonReviewed=false;
+      const field=current.mode==='solution'?'solution':'reason';
+      current[field]=input.dataset.atlasReason;current[field+'Reviewed']=false;
       container.querySelector('[data-atlas-reason-feedback]').innerHTML='';save();
     });
     const reasonCheck=container.querySelector('[data-atlas-reason-check]');
     if(reasonCheck)reasonCheck.onclick=()=>{
-      current.reasonReviewed=true;if(scenario.reasoning.options.some(option=>option.id===current.reason))attempt();
+      const field=current.mode==='solution'?'solution':'reason';
+      const task=field==='solution'?scenario.solution:scenario.reasoning;
+      current[field+'Reviewed']=true;if(task.options.some(option=>option.id===current[field]))attempt();
       save();mount(container,atlas,record,save);
     };
     container.querySelectorAll('[data-atlas-move]').forEach(button=>button.onclick=()=>{

@@ -103,7 +103,7 @@
     if (window[activeConfig.translationsGlobal]?.[language]) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script=document.createElement('script');
-      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-decision-actions':'20261105-selection-4'}`;
+      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-all-decisions':'20261105-selection-4'}`;
       script.onload=()=>{window.applyEditorialFixes?.();window.applyMultipleResponseQuestions?.();window.applyAz104DidacticRevision?.();window.applyAz104CourseNarrative?.();window.applyAwsDidacticLayer?.();resolve();};
       script.onerror=()=>reject(new Error(`Unable to load language ${language}`));
       document.head.append(script);
@@ -290,11 +290,12 @@
 
   function renderNav(filter='') {
     const term = filter.trim().toLowerCase();
-    courseNav.innerHTML = COURSE.phases.map(phase => {
-      const mods = COURSE.modules.filter(m => m.phase === phase.id && (!term || `${m.id} ${m.title} ${m.tags.join(' ')}`.toLowerCase().includes(term)));
+    const groups=activeConfig.sequentialStudy?[{id:null,title:t('studySequence')}]:COURSE.phases;
+    courseNav.innerHTML = groups.map(phase => {
+      const mods = COURSE.modules.filter(m => (phase.id===null||m.phase === phase.id) && (!term || `${m.id} ${m.title} ${m.tags.join(' ')}`.toLowerCase().includes(term)));
       if (!mods.length) return '';
       return `<div class="phase">
-        <div class="phase-title">${t('phase')} ${phase.id} · ${phase.title}</div>
+        <div class="phase-title">${phase.id===null?escapeHtml(phase.title):`${t('phase')} ${phase.id} · ${escapeHtml(phase.title)}`}</div>
         ${mods.map(m => {
           const ms = moduleState(m.id);
           const status = ms.completed ? 'done' : moduleProgress(m) > 0 ? 'started' : '';
@@ -337,13 +338,13 @@
         <h3>${escapeHtml(phase.title)}</h3>
         <p>${escapeHtml(phase.description)}</p>
         <div class="progress-track"><i style="width:${pct}%"></i></div>
-        <div class="dashboard-module-list" aria-label="${escapeHtml(t('phaseModules', { title: phase.title }))}">
+        ${activeConfig.sequentialStudy?'':`<div class="dashboard-module-list" aria-label="${escapeHtml(t('phaseModules', { title: phase.title }))}">
           ${mods.map(module => `<button class="dashboard-module-link" data-dashboard-module="${module.id}">
             <span>${module.id}</span>
             <strong>${escapeHtml(module.title)}</strong>
             <i aria-hidden="true">→</i>
           </button>`).join('')}
-        </div>
+        </div>`}
       </div>`;
     }).join('');
 
@@ -376,6 +377,7 @@
       </div>` : ''}
 
       <div class="section-title"><div><h2>${t('courseMap')}</h2><p>${t('courseMapText')}</p></div></div>
+      ${activeConfig.sequentialStudy?`<div class="card study-sequence-grid" aria-label="${escapeHtml(t('studySequence'))}">${COURSE.modules.map(module=>`<button class="dashboard-module-link" data-dashboard-module="${module.id}"><span>${module.id}</span><strong>${escapeHtml(module.title)}</strong><i aria-hidden="true">→</i></button>`).join('')}</div><div class="section-title"><h2>${t('courseDomains')}</h2></div>`:''}
       <div class="grid grid-3">${phaseCards}</div>
     `;
 
@@ -853,12 +855,12 @@
     }
 
     if (currentTab === 'decisions') {
-      body.innerHTML = `${m.decisionAtlas?'<div id="decisionAtlas"></div>':''}<div class="content-section"><h2>${t('architectureDecisions')}</h2><p>${t('decisionsText')}</p>${m.decisions.map(d=>`<div class="decision"><div class="decision-box"><strong>${t('prompt')}</strong><p>${escapeHtml(d.question)}</p></div><div class="decision-arrow">→</div><div class="decision-box"><strong>${t('decision')}</strong><p>${escapeHtml(d.answer)}</p></div></div>`).join('')}</div>`;
-      if(m.decisionAtlas&&window.DecisionAtlas){
+      body.innerHTML = `${m.decisionExercises?'<div id="decisionExercises"></div>':''}${m.decisionAtlas?'<div id="decisionAtlas"></div>':''}${m.decisionExercises?'':`<div class="content-section"><h2>${t('architectureDecisions')}</h2><p>${t('decisionsText')}</p>${m.decisions.map(d=>`<div class="decision"><div class="decision-box"><strong>${t('prompt')}</strong><p>${escapeHtml(d.question)}</p></div><div class="decision-arrow">→</div><div class="decision-box"><strong>${t('decision')}</strong><p>${escapeHtml(d.answer)}</p></div></div>`).join('')}</div>`}`;
+      for(const [id,atlas] of [['decisionExercises',m.decisionExercises],['decisionAtlas',m.decisionAtlas]])if(atlas&&window.DecisionAtlas){
         if(!state.decisionPractice||typeof state.decisionPractice!=='object'||Array.isArray(state.decisionPractice))state.decisionPractice={};
-        const key=m.decisionAtlas.id;
+        const key=atlas.id;
         if(!state.decisionPractice[key]||typeof state.decisionPractice[key]!=='object'||Array.isArray(state.decisionPractice[key]))state.decisionPractice[key]={};
-        window.DecisionAtlas.mount(el('decisionAtlas'),m.decisionAtlas,state.decisionPractice[key],saveState);
+        window.DecisionAtlas.mount(el(id),atlas,state.decisionPractice[key],saveState);
       }
       return;
     }

@@ -8,7 +8,7 @@ window.COURSE_CATALOG = {
       es:{title:'AWS Certified Developer – Associate',subtitle:'Desarrolla, protege, despliega y diagnostica aplicaciones AWS.'}
     },
     translationsGlobal:'DVA_TRANSLATIONS',packPrefix:'courses/aws-developer-associate/course-',availableLanguages:['pt','en','es'],storeKey:'dva-c02-developer-lab-v1',
-    durationSeconds:130*60,questionCount:65,
+    durationSeconds:130*60,questionCount:65,sequentialStudy:true,
     blueprint:[
       {id:'development',nameKey:'dvaDevelopment',weight:32,weightLabel:'32',count:21},
       {id:'security',nameKey:'dvaSecurity',weight:26,weightLabel:'26',count:17},
