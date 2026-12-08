@@ -59,7 +59,7 @@
     if(field==='solution')for(const suffix of ['Prompt','Check','Correct','Incorrect','Missing'])l['reason'+suffix]=l['solution'+suffix];
     const selected=options.find(option=>option.id===saved[field]);
     const feedback=!selected?`<p>${escape(l.reasonMissing)}</p>`:`<h4>${escape(selected.correct?l.reasonCorrect:l.reasonIncorrect)}</h4><p>${escape(selected.explanation)}</p>`;
-    return `<section class="atlas-options"><fieldset class="atlas-pieces atlas-reasons"><legend>${escape(l.reasonPrompt)}</legend>${options.map(option=>`<label><input type="radio" name="atlas-reason" data-atlas-reason="${escape(option.id)}" ${saved[field]===option.id?'checked':''}><span>${escape(option.text)}</span></label>`).join('')}</fieldset><button class="btn btn-primary" type="button" data-atlas-reason-check>${escape(l.reasonCheck)}</button><div data-atlas-reason-feedback>${saved[field+'Reviewed']?`<div class="atlas-feedback" role="status">${feedback}</div>`:''}</div></section>`;
+    return `<section class="atlas-options"><fieldset class="atlas-pieces atlas-reasons"><legend>${escape(l.reasonPrompt)}</legend>${options.map(option=>`<label><input type="radio" name="${escape(atlas.id+'-'+scenario.id+'-'+field)}" data-atlas-reason="${escape(option.id)}" ${saved[field]===option.id?'checked':''}><span>${escape(option.text)}</span></label>`).join('')}</fieldset><button class="btn btn-primary" type="button" data-atlas-reason-check>${escape(l.reasonCheck)}</button><div data-atlas-reason-feedback>${saved[field+'Reviewed']?`<div class="atlas-feedback" role="status">${feedback}</div>`:''}</div></section>`;
   }
 
   function renderOrder(atlas, scenario, saved) {
