@@ -761,8 +761,11 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
 .decision-atlas { margin-bottom:32px; max-width:80ch; }
 .decision-box { min-width:0; overflow-wrap:anywhere; }
 .decision-atlas p { line-height:1.8; margin:14px 0; }
-.atlas-picker { display:grid; gap:8px; margin:22px 0; font-weight:650; }
-.atlas-picker select { width:100%; min-width:0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--panel); color:var(--text); font:inherit; }
+.atlas-picker { min-width:0; margin:22px 0; border:1px solid var(--border); border-radius:10px; background:var(--panel); }
+.atlas-picker summary { padding:14px; cursor:pointer; font-weight:650; white-space:normal; overflow-wrap:anywhere; }
+.atlas-case-list { display:grid; gap:8px; padding:0 12px 12px; }
+.atlas-case-list button { width:100%; min-width:0; min-height:48px; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--panel-2); color:var(--text); font:inherit; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.6; cursor:pointer; }
+.atlas-case-list button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-strong); }
 .atlas-case { padding:clamp(16px,3vw,28px); border:1px solid var(--border); border-radius:16px; background:var(--panel); }
 .atlas-options,.atlas-worked { margin:20px 0; padding:16px; border:1px solid var(--border); border-radius:12px; }
 .decision-atlas summary { cursor:pointer; font-weight:700; line-height:1.5; }
@@ -791,7 +794,7 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
 .atlas-order-number { font-weight:800; line-height:1.8; color:var(--accent-strong); }
 .atlas-order-actions { grid-column:2; display:flex; flex-wrap:wrap; gap:8px; }
 .atlas-order-actions button { min-height:44px; }
-@media(max-width:640px) { .atlas-pieces { grid-template-columns:1fr; } .atlas-picker select { font-size:16px; } .atlas-modes button { font-size:14px; } }
+@media(max-width:640px) { .atlas-pieces { grid-template-columns:1fr; } .atlas-modes button { font-size:14px; } }
 
 /* Small touch screens: preserve content width and let long code scroll locally. */
 @media (max-width: 520px) {

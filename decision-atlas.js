@@ -81,8 +81,8 @@
     const sources=[...new Set(scenario.sources)].map(id=>atlas.sources.find(s=>s.id===id));
     return `<section class="decision-atlas" aria-label="${escape(atlas.title)}">
       <h2>${escape(atlas.title)}</h2>${atlas.introduction.map(text=>`<p>${escape(text)}</p>`).join('')}
-      <label class="atlas-picker">${escape(labels.scenario)}<select data-atlas-case>${atlas.cases.map(item=>`<option value="${escape(item.id)}" ${item.id===scenario.id?'selected':''}>${escape(item.title)}</option>`).join('')}</select></label>
-      <article class="atlas-case"><h3>${escape(scenario.heading||scenario.title)}</h3><p>${escape(scenario.problem)}</p>${scenario.assumptions?`<p>${escape(scenario.assumptions)}</p>`:''}
+      <details class="atlas-picker"><summary>${escape(labels.scenario)} · ${escape(scenario.heading||scenario.title)}</summary><div class="atlas-case-list" role="group" aria-label="${escape(labels.scenario)}">${atlas.cases.map(item=>`<button type="button" data-atlas-case="${escape(item.id)}" aria-pressed="${item.id===scenario.id}">${escape(item.title)}</button>`).join('')}</div></details>
+      <article class="atlas-case" tabindex="-1"><h3>${escape(scenario.heading||scenario.title)}</h3><p>${escape(scenario.problem)}</p>${scenario.assumptions?`<p>${escape(scenario.assumptions)}</p>`:''}
         ${window.StudyAcronyms?.render([scenario.problem,scenario.assumptions,...(mode==='solution'?scenario.solution?.options.map(o=>o.text):mode==='reason'?scenario.reasoning?.options.map(o=>o.text):mode==='order'?scenario.ordering?.steps.map(s=>s.text):[])||[]],atlas.language)||''}
         <div class="atlas-modes" role="group" aria-label="${escape(labels.modeGroup)}">${Object.entries(labels.modes).filter(([id])=>modes.includes(id)).map(([id,text])=>`<button type="button" data-atlas-mode="${escape(id)}" aria-pressed="${mode===id}">${escape(text)}</button>`).join('')}</div>
         ${mode==='reason'||mode==='solution'?renderReason(atlas,scenario,{...saved,mode}):mode==='order'?renderOrder(atlas,scenario,saved):`<section class="atlas-options"><p>${escape(labels.selectPieces)}</p>
@@ -107,7 +107,7 @@
     if(scenario.ordering&&!validOrder(scenario.ordering,current.order)){current.order=[...scenario.ordering.initialOrder];current.orderReviewed=false;}
     container.innerHTML=render(atlas,record);
     const attempt=()=>{current.attempts=(Number.isSafeInteger(current.attempts)&&current.attempts>=0?Math.min(current.attempts,9999):0)+1;};
-    container.querySelector('[data-atlas-case]').onchange=event=>{record.caseId=event.target.value;save();mount(container,atlas,record,save);};
+    container.querySelectorAll('[data-atlas-case]').forEach(button=>button.onclick=()=>{record.caseId=button.dataset.atlasCase;save();mount(container,atlas,record,save);container.querySelector('.atlas-case').focus();});
     container.querySelectorAll('[data-atlas-mode]').forEach(button=>button.onclick=()=>{
       current.mode=button.dataset.atlasMode;save();mount(container,atlas,record,save);
       container.querySelector(`[data-atlas-mode="${current.mode}"]`).focus();
