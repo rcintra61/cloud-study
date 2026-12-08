@@ -2065,6 +2065,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-01-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A team runs a worker that calls AWS APIs. Separate the process identity from the behavior of a failing request before changing code.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "SDK credential provider",
+            "text": "Retrieves configured-source credentials and can refresh them; it does not grant missing identity permissions."
+          },
+          {
+            "id": "path-1",
+            "title": "Bounded retry with backoff and jitter",
+            "text": "Helps transient failures and throttling with bounded delays; it does not fix denied access or invalid payloads."
+          },
+          {
+            "id": "path-2",
+            "title": "Continue through pagination tokens",
+            "text": "Retrieves subsequent result pages; more permissions do not make one paginated response complete."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SDKs, APIs, and resilient code",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Worker identity",
+            "goal": "Remove access keys from an EC2 worker’s code.",
+            "effect": "Prioritize temporary credentials from the instance role through the SDK provider. Changing retry behavior does not remove a static credential.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Request spikes",
+            "goal": "The worker already uses its role correctly but encounters throttling during peaks.",
+            "effect": "The focus shifts to bounded retries with backoff and jitter. Identity remains necessary; it is simply no longer the cause of this problem.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-01-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SDKs, APIs, and resilient code",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · SDKs, APIs, and resilient code",
+            "problem": "An EC2 worker has access keys in code. Order a controlled migration to temporary credentials, validating access before revoking the old keys.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Inventory guides permissions. The test must use the new identity before retiring the old credential. Do not copy production keys for testing."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identify the AWS calls and resources the worker actually uses."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Configure the instance IAM role with the necessary permissions and use the SDK credential provider."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Test without relying on stored keys and confirm the expected access."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Revoke the old keys after validation and remove copies from code and configuration."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Inventory guides permissions. The test must use the new identity before retiring the old credential. Do not copy production keys for testing."
+            }
+          }
+        ]
       }
     },
     {
@@ -7873,6 +8052,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-02-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "An integration needs both an AWS identity and permission to use it. These controls are related but address different parts of access.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "IAM role with temporary credentials",
+            "text": "Provides an assumable workload identity; avoids distributing static keys but still needs suitable policies."
+          },
+          {
+            "id": "path-1",
+            "title": "Role trust policy",
+            "text": "Defines who can assume the role; session permissions determine allowed actions afterward."
+          },
+          {
+            "id": "path-2",
+            "title": "Identify and resolve the applicable Deny",
+            "text": "An applicable explicit Deny overrides Allow; adding another Allow does not remove the denial."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · IAM, STS, and application authentication",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_evaluation-logic.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Run the application",
+            "goal": "Lambda must access resources without access keys in its package.",
+            "effect": "Start with the execution role and permissions needed by the code. Service trust and authorization of actions must both be correct.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Assume a role",
+            "goal": "A partner account must assume a role whose permissions already exist.",
+            "effect": "Compare the trust policy: who may assume the role. It does not replace permissions used by the resulting session.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-02-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · IAM, STS, and application authentication",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_evaluation-logic.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · IAM, STS, and application authentication",
+            "problem": "A Lambda must read only the Orders table. Order least-privilege configuration and validation, starting with an unconfigured function.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Define action and resource first. The role must exist and be associated before testing the function identity. A negative test complements the allowed read."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identify the read operation and Orders table ARN."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Define and associate the execution role with Lambda trust and read permission on the identified resource."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Run a controlled read on the Orders table."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Also verify that a read outside the allowed scope remains denied."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Define action and resource first. The role must exist and be associated before testing the function identity. A negative test complements the allowed read."
+            }
+          }
+        ]
       }
     },
     {
@@ -13251,6 +13609,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-03-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "Checkout needs a database password and cryptographic protection. Compare what is stored with what protects it.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "AWS Secrets Manager",
+            "text": "Stores credentials and supports configured rotation; applications must retrieve the current version without exposing it."
+          },
+          {
+            "id": "path-1",
+            "title": "AWS KMS and key-use authorization",
+            "text": "Manages keys and cryptographic operations; it is not the application's database-password vault."
+          },
+          {
+            "id": "path-2",
+            "title": "Systems Manager Parameter Store",
+            "text": "Organizes configuration and SecureString; it is not itself an automatic database-credential rotation workflow."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · KMS, secrets, and data protection",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Application credential",
+            "goal": "Store the database password and configure rotation.",
+            "effect": "Secrets Manager manages the secret value and configured rotation lifecycle. The application must retrieve the current version without exposing it.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Cryptographic key",
+            "goal": "Control and audit use of the key protecting data.",
+            "effect": "The focus is now KMS and key-use authorization. KMS and Secrets Manager can work together; a key does not replace password storage.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-03-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · KMS, secrets, and data protection",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · KMS, secrets, and data protection",
+            "problem": "An application will replace a fixed RDS password with a secret. Its code retrieves the current version; order a migration that validates retrieval before enabling rotation.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Storage alone does not prove retrieval works. Validate access and connection before introducing automatic credential changes."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identify the database credential and where the application uses it."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Store the secret and configure authorized application retrieval, including KMS where needed."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Test the connection using the retrieved secret without logging its value."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Configure and test rotation and confirm the application still retrieves the current credential."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Storage alone does not prove retrieval works. Validate access and connection before introducing automatic credential changes."
+            }
+          }
+        ]
       }
     },
     {
@@ -18017,7 +18554,7 @@ window.DVA_TRANSLATIONS.en={
         "title": "Lambda connectivity: from problem to composition",
         "introduction": [
           "A solution starts by reading the problem. The module lessons explain why networking and authorization are separate controls; apply that reasoning here, try a composition, then compare it with a worked explanation.",
-          "Choose how to practice: compose a solution, select the reason, or arrange a verification plan. Switch scenarios to compare contexts. Choices and attempts are saved without changing exam scores or declaring skill mastery."
+          "Combine components and inspect each role in the solution. Switch context to explore why another requirement changes the composition, or arrange a verification plan. Choices are saved without changing mock scores."
         ],
         "labels": {
           "scenario": "Which situation shall we solve?",
@@ -18363,7 +18900,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "secret-private",
@@ -18513,7 +19054,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "rds-private",
@@ -18630,7 +19175,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "public-ipv4",
@@ -18745,7 +19294,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "combined",
@@ -18958,7 +19511,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "unknown",
@@ -18991,7 +19548,7 @@ window.DVA_TRANSLATIONS.en={
               "lambda",
               "internet"
             ],
-            "defaultMode": "reason",
+            "defaultMode": "compose",
             "reasoning": {
               "options": [
                 {
@@ -19054,7 +19611,11 @@ window.DVA_TRANSLATIONS.en={
                 ]
               ],
               "explanation": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           }
         ]
       },
@@ -19312,6 +19873,185 @@ window.DVA_TRANSLATIONS.en={
               "ReportBatchItemFailures for SQS/Lambda. Meets the requirement: Reports failed items to avoid replaying successful entries when configured; consumers must still tolerate duplicates."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · Lambda: execution, events, and concurrency",
+            "problem": "A Lambda consumes SQS Standard batches and repeats successful items when another item fails. Order the fix and its validation.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Start with a reproducible case. Handler and mapping must agree on partial responses; this does not remove the need to tolerate duplicate delivery."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Reproduce a test batch with valid items and one failing item."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Enable ReportBatchItemFailures and update the handler to return failed identifiers."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Repeat the test and verify successful items are not retried by batch error handling."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Test duplicates and confirm processing effects remain idempotent."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Start with a reproducible case. Handler and mapping must agree on partial responses; this does not remove the need to tolerate duplicate delivery."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-04-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "An API uses Lambda and calls a capacity-limited database. Assess protecting the database separately from reducing initialization delay.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Lambda reserved concurrency",
+            "text": "Caps function concurrency and reserves its share; it does not keep execution environments preinitialized."
+          },
+          {
+            "id": "path-1",
+            "title": "Lambda provisioned concurrency",
+            "text": "Keeps capacity initialized to reduce startup on served paths; it costs money and does not eliminate all latency."
+          },
+          {
+            "id": "path-2",
+            "title": "Initialize reusable clients outside the handler",
+            "text": "Reuses clients and connections across warm invocations; sensitive user state must not leak across requests."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Lambda: execution, events, and concurrency",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Protect the dependency",
+            "goal": "Limit simultaneous executions of the function to avoid overwhelming the database.",
+            "effect": "Reserved concurrency caps function concurrency. Choose the limit around the dependency; demand above reserved capacity may be throttled.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Reduce initialization",
+            "goal": "Demand is predictable and the priority is keeping environments ready for calls.",
+            "effect": "Provisioned concurrency prepares environments and adds cost. Do not confuse this with limiting the load reaching the database.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-04-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Lambda: execution, events, and concurrency",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · Lambda: execution, events, and concurrency",
@@ -25255,6 +25995,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-05-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A REST API serves external clients. Separate the authorization contract from the payload contract between client and integration.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Lambda authorizer",
+            "text": "Runs custom authorization for supported APIs; API keys do not replace user authentication."
+          },
+          {
+            "id": "path-1",
+            "title": "REST API mapping templates",
+            "text": "Transform supported integration payloads; stage variables configure values rather than directly reshape responses."
+          },
+          {
+            "id": "path-2",
+            "title": "REST API response cache",
+            "text": "Avoids repeated integrations for reusable responses; key and lifetime must prevent mixing user data."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · API Gateway: APIs, authorization, and stages",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Authorize requests",
+            "goal": "Validate tokens with custom rules before allowing API access.",
+            "effect": "A Lambda authorizer implements authorization logic for a compatible API. Transforming a request body does not establish client identity.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Adapt the contract",
+            "goal": "Clients are already authorized; the non-proxy integration expects a different JSON format.",
+            "effect": "The focus becomes REST API mapping templates. They adapt the payload while authorization remains a separate responsibility.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-05-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · API Gateway: APIs, authorization, and stages",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · API Gateway: APIs, authorization, and stages",
+            "problem": "A REST API must validate tokens with custom logic using a Lambda authorizer. Order delivery with positive and negative tests before release.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "The authorization contract guides the function. Negative tests prevent treating token presence alone as authorization. API keys and CORS do not replace this control."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Define the claims and authorization rules required by the API."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Implement and associate the Lambda authorizer with the compatible API."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Test allowed, expired and invalid tokens in the test stage."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Release the validated configuration and monitor authorization errors."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "The authorization contract guides the function. Negative tests prevent treating token presence alone as authorization. API keys and CORS do not replace this control."
+            }
+          }
+        ]
       }
     },
     {
@@ -29883,6 +30802,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-06-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "An order catalog should start with application access patterns. Identify the key known to a read before choosing a query path.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "DynamoDB Query",
+            "text": "Reads a partition-key value with optional sort-key conditions; it differs from scanning and filtering the entire table."
+          },
+          {
+            "id": "path-1",
+            "title": "Global secondary index",
+            "text": "Provides an alternate partition key and can be added later; GSI reads do not offer strong consistency."
+          },
+          {
+            "id": "path-2",
+            "title": "Write ConditionExpression",
+            "text": "Applies conditions atomically to writes; avoids unsafe read-then-write concurrency gaps."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · DynamoDB: access, indexes, and consistency",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Existing key known",
+            "goal": "Read one customer’s orders using the existing customerId partition key.",
+            "effect": "Query uses that key to bound reads. A post-read filter does not turn Scan into an efficient key lookup.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Different lookup key",
+            "goal": "The application now searches by an attribute outside the current key pattern.",
+            "effect": "Compare a Global Secondary Index against the new access pattern. An index has costs and characteristics; few returned items alone do not justify creating one.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-06-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · DynamoDB: access, indexes, and consistency",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · DynamoDB: access, indexes, and consistency",
+            "problem": "An application must query orders by customerId. Order a paginated Query on a table using this partition key.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Query starts with the key access pattern. A successful first page does not guarantee all items; validate the complete set after traversing the necessary pages."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Confirm the access pattern and target customerId value."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Build Query with partition-key equality and sort-key conditions where applicable."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Read results and continue with LastEvaluatedKey while another page exists."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Validate the complete result set and observed consumption using test data."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Query starts with the key access pattern. A successful first page does not guarantee all items; validate the complete set after traversing the necessary pages."
+            }
+          }
+        ]
       }
     },
     {
@@ -33682,6 +34780,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-07-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A portal uploads files to S3. Delegating access and transferring parts solve different problems and can coexist.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "S3 presigned URL",
+            "text": "Delegates temporary operation access using signer permissions; the bucket need not become public."
+          },
+          {
+            "id": "path-1",
+            "title": "S3 multipart upload",
+            "text": "Splits a large object into retryable parts; it does not publish an incomplete object as the final version."
+          },
+          {
+            "id": "path-2",
+            "title": "S3 Versioning",
+            "text": "Keeps object versions for overwrite recovery; it does not replace access controls or replicate data alone."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · S3: objects, events, and secure access",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Delegate limited access",
+            "goal": "Let a client perform a time-limited authorized operation without receiving AWS credentials.",
+            "effect": "A presigned URL delegates the signed operation within its validity and permissions. The client remains constrained by the authorized scope.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Transfer a large file",
+            "goal": "The priority becomes sending parts and retrying only failed parts.",
+            "effect": "Multipart upload organizes transfer into parts through completion. It does not replace authorization: upload requests must still be allowed.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-07-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · S3: objects, events, and secure access",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · S3: objects, events, and secure access",
+            "problem": "A client uploads a large S3 file through multipart upload. Order the successful flow after permissions are configured.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Completion depends on the upload ID and part list. Uploaded parts alone are not the final object; plan abort or cleanup for abandoned uploads."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Initiate multipart upload and retain the upload ID."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Upload parts and retain their part numbers and ETags."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Complete the upload with the uploaded-part list."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Verify the final object and expected content."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Completion depends on the upload ID and part list. Uploaded parts alone are not the final object; plan abort or cleanup for abandoned uploads."
+            }
+          }
+        ]
       }
     },
     {
@@ -36142,6 +37419,185 @@ window.DVA_TRANSLATIONS.en={
               "Appropriate Multi-AZ deployment. Meets the requirement: Prioritizes availability. A Multi-AZ DB instance standby is not a read replica; DB clusters differ."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · RDS, connections, and application caching",
+            "problem": "An RDS API introduces cache-aside for reads that tolerate temporary staleness. Order a read with a cache miss.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "In this flow the database query follows the miss. Cache the retrieved result; expiration and invalidation bound staleness and must fit the use case."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Look up the cache using a key that correctly represents the query."
+                },
+                {
+                  "id": "step-2",
+                  "text": "On a cache miss, fetch the data from the database."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Populate the cache with the result and an appropriate expiration."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Respond with the retrieved data and monitor latency and hit rate."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "In this flow the database query follows the miss. Cache the retrieved result; expiration and invalidation bound staleness and must fit the use case."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-08-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "An RDS-backed API is under database pressure. Identify the source of pressure before adding infrastructure.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Amazon RDS Proxy",
+            "text": "Manages and reuses database connections; it does not replace read replicas or independently fix slow SQL."
+          },
+          {
+            "id": "path-1",
+            "title": "Read replica with a read endpoint",
+            "text": "Offloads queries and can lag; do not send writes to read-only replica endpoints."
+          },
+          {
+            "id": "path-2",
+            "title": "ElastiCache with expiration and invalidation",
+            "text": "Reduces repeated reads and latency; plan acceptable consistency and retain irreplaceable data elsewhere."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · RDS, connections, and application caching",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Too many connections",
+            "goal": "Function spikes repeatedly open and close database connections.",
+            "effect": "RDS Proxy manages and reuses connections. It does not make an expensive query cheap or eliminate database limits.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Too many reads",
+            "goal": "Connection management works, but reads dominate load and can tolerate replication lag.",
+            "effect": "A read replica can serve reads through its endpoint. The application must direct them and accept consistency characteristics; proxy and replica solve different problems.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-08-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · RDS, connections, and application caching",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · RDS, connections, and application caching",
@@ -39243,6 +40699,185 @@ window.DVA_TRANSLATIONS.en={
               "SNS with one queue per consumer. Meets the requirement: Each system gets its queue copy and independent pace; one shared queue distributes work rather than copies."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · SQS and SNS: queues, fan-out, and failures",
+            "problem": "An SQS consumer acknowledges a message only after processing. Order success; failures leave it available for retry according to configuration.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Deleting before success can lose work. Visibility timeout does not acknowledge processing, and the consumer must tolerate repeats even with this flow."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Receive the message and its receipt handle."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Process the business effect idempotently during the visibility window."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Confirm the effect succeeded before deleting the message."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Call DeleteMessage with the received receipt handle."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Deleting before success can lose work. Visibility timeout does not acknowledge processing, and the consumer must tolerate repeats even with this flow."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-09-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A queue consumer balances ordering, processing time and recovery. Changing a requirement changes the control worth examining.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "SQS FIFO and message groups",
+            "text": "Orders within groups and provides deduplication; external effects are not automatically duplicate-free."
+          },
+          {
+            "id": "path-1",
+            "title": "SQS visibility timeout",
+            "text": "Temporarily hides received messages; they return if not deleted after successful processing."
+          },
+          {
+            "id": "path-2",
+            "title": "Dead-letter queue and redrive",
+            "text": "Isolates problematic messages for investigation and recovery; it does not automatically fix the failure cause."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SQS and SNS: queues, fan-out, and failures",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Order per entity",
+            "goal": "Preserve the sequence of each order’s messages.",
+            "effect": "SQS FIFO and message groups address ordering within a group. Choose groups around independent work; a DLQ does not create this order.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Time to process",
+            "goal": "A message reappears while the consumer is still working.",
+            "effect": "Investigate visibility timeout and processing duration. Changing that window neither acknowledges success nor removes the need for idempotent processing.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-09-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SQS and SNS: queues, fan-out, and failures",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · SQS and SNS: queues, fan-out, and failures",
@@ -42417,6 +44052,185 @@ window.DVA_TRANSLATIONS.en={
               "Amazon Data Firehose. Meets the requirement: Simplifies buffered managed stream delivery; it does not replace every custom Data Streams consumer."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · EventBridge, Step Functions, and streaming",
+            "problem": "A Step Functions workflow must retry transient failures and handle exhausted retries. Order preparation and tests.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Rules depend on error classification. The second test verifies a different condition: recovery when retries no longer solve the problem."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Classify transient errors and those requiring separate handling."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Define bounded Retry and compatible Catch rules on the state."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Run a transient-failure test and observe attempts."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Run a test exhausting Retry and verify the Catch path."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Rules depend on error classification. The second test verifies a different condition: recovery when retries no longer solve the problem."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-10-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "Order events connect components. Distinguishing routing from orchestration avoids hiding business-process state in a delivery rule.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Content-based EventBridge rule",
+            "text": "Filters and routes events; it does not alone define every process step and compensation."
+          },
+          {
+            "id": "path-1",
+            "title": "Step Functions with Retry and Catch",
+            "text": "Coordinates states, decisions, and failures; called tasks still require suitable permissions and idempotency."
+          },
+          {
+            "id": "path-2",
+            "title": "Kinesis Data Streams",
+            "text": "Retains streams for consumers and replay; ordering is per shard, not global."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · EventBridge, Step Functions, and streaming",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Distribute events",
+            "goal": "Send events to destinations according to their content.",
+            "effect": "EventBridge matches a rule pattern against the event and routes to configured targets. This does not maintain state across business steps.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Coordinate steps",
+            "goal": "An order must wait for tasks, retry transient failures and follow a handling path.",
+            "effect": "Step Functions makes state coordination explicit through workflow Retry and Catch. EventBridge can still start the workflow; the services can complement each other.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-10-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · EventBridge, Step Functions, and streaming",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · EventBridge, Step Functions, and streaming",
@@ -47144,6 +48958,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-11-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "Infrastructure is described in CloudFormation. Separate reviewing a future change from investigating changes already made outside the template.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "CloudFormation change set",
+            "text": "Previews planned changes before execution; it is not a backup of modified data."
+          },
+          {
+            "id": "path-1",
+            "title": "CloudFormation drift detection",
+            "text": "Compares supported current resource state with stack expectations; it does not preview a future update."
+          },
+          {
+            "id": "path-2",
+            "title": "AWS SAM template and CLI",
+            "text": "Models serverless apps and supports tests/build/deploy; it is not separate application hosting."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CloudFormation, SAM, and CDK",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Before updating",
+            "goal": "Review affected resources and possible replacements before applying an update.",
+            "effect": "Use a change set to inspect the proposal. The review informs whether to proceed; it is not a data backup.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "After a manual change",
+            "goal": "A console change must be compared with the supported stack state.",
+            "effect": "Drift detection compares compatible current and expected state. It is not a preview of a future update.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-11-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CloudFormation, SAM, and CDK",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · CloudFormation, SAM, and CDK",
+            "problem": "A CloudFormation update must be reviewed before execution. Order the flow from an already edited and validated template.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "The change set describes the proposal before applying it. It is not a backup; data impact and recovery must be assessed before execution."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Create a change set for the proposed update."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Inspect changed resources, possible replacements and data impact."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Execute the approved change set."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Monitor stack events and validate the resulting resources."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "The change set describes the proposal before applying it. It is not a backup; data impact and recovery must be assessed before execution."
+            }
+          }
+        ]
       }
     },
     {
@@ -49668,6 +51661,185 @@ window.DVA_TRANSLATIONS.en={
               "CodeBuild buildspec.yml. Meets the requirement: Describes build phases and commands; appspec.yml describes EC2/on-premises CodeDeploy deployment."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · CI/CD: CodeBuild and CodePipeline",
+            "problem": "A pipeline must promote the tested package to production unchanged. Order a flow with manual approval.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Approval refers to an identified result. Rebuilding afterward may produce a different package; CodePipeline coordinates while actions execute the stages."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Obtain the source revision to build."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Build, test and produce a versioned artifact."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Approve promotion of that artifact after reviewing results."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Deploy the same approved artifact to production without rebuilding."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Approval refers to an identified result. Rebuilding afterward may produce a different package; CodePipeline coordinates while actions execute the stages."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-12-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "Delivery involves build work and promotion coordination. Compare who runs commands with who organizes stages.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "AWS CodeBuild",
+            "text": "Builds, tests, and produces artifacts through commands; it is not the agent installing revisions across EC2."
+          },
+          {
+            "id": "path-1",
+            "title": "AWS CodePipeline",
+            "text": "Coordinates stages and promotions; stage services/actions perform the corresponding work."
+          },
+          {
+            "id": "path-2",
+            "title": "Previously tested versioned artifact",
+            "text": "Promotes the approved output; independent rebuilding per environment can create different packages."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CI/CD: CodeBuild and CodePipeline",
+            "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Run the build",
+            "goal": "Install dependencies, compile, test and produce a package from a buildspec.",
+            "effect": "CodeBuild runs this work in the build environment. Identify the resulting package so delivery knows exactly what was approved.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Coordinate delivery",
+            "goal": "Connect source, build, approval and deployment in a promotion workflow.",
+            "effect": "CodePipeline coordinates actions. It does not replace services that build or deploy; promoting the same artifact avoids changing content after approval.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-12-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CI/CD: CodeBuild and CodePipeline",
+            "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · CI/CD: CodeBuild and CodePipeline",
@@ -53598,6 +55770,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-13-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A team wants lower-risk version delivery. Strategy depends on the destination and the available traffic controls.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "CodeDeploy AppSpec",
+            "text": "Describes platform-specific deployment, targets, and hooks; it is not the CodeBuild compilation-command file."
+          },
+          {
+            "id": "path-1",
+            "title": "Blue/green with replacement capacity",
+            "text": "Validates new capacity before traffic shifts; plan temporary cost and data compatibility."
+          },
+          {
+            "id": "path-2",
+            "title": "Lambda alias with weighted routing",
+            "text": "Shifts traffic between published versions and supports reversal; aliases do not target aliases."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CodeDeploy and Elastic Beanstalk",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Replacement environment",
+            "goal": "Validate new capacity separately before redirecting traffic.",
+            "effect": "Blue/green separates environments for a controlled switch. Plan temporary additional capacity and data compatibility for a possible return.",
+            "priority": "path-1"
+          },
+          {
+            "id": "changed",
+            "label": "Lambda versions",
+            "goal": "Distribute a fraction of calls between published function versions.",
+            "effect": "A weighted alias routes between published versions. It does not create an entire second application environment; shifting traffic back also does not undo data changes.",
+            "priority": "path-2"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-13-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CodeDeploy and Elastic Beanstalk",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · CodeDeploy and Elastic Beanstalk",
+            "problem": "A blue/green update must validate the new environment before traffic shifts. Order the successful path.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Creating an environment does not prove health. Validation precedes the shift; monitoring afterward detects issues under actual traffic. Code rollback does not undo destructive data changes."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Prepare the replacement environment with the new revision and compatible data."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Validate health and behavior in the replacement environment."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Redirect traffic to the validated revision."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Monitor metrics after the shift and retain the planned rollback option."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Creating an environment does not prove health. Validation precedes the shift; monitoring afterward detects issues under actual traffic. Code rollback does not undo destructive data changes."
+            }
+          }
+        ]
       }
     },
     {
@@ -55460,6 +57811,185 @@ window.DVA_TRANSLATIONS.en={
               "Amazon EFS volumes. Meets the requirement: Provide shared files for supported tasks; local bind mounts do not provide cross-AZ shared persistence."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · Containers: ECR, ECS, and Fargate",
+            "problem": "An ECS task needs a new image and DynamoDB PutItem access. Order task revision and deployment.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "The definition references an available image. The service uses the deployed revision; test application code through its task role, since the execution role serves the agent."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Build the image and publish it to ECR with an identifiable reference."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Register a task definition revision with that image, an application task role and an appropriate agent execution role."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Update the service to use the registered revision."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Check startup, logs and PutItem with the expected permissions."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "The definition references an available image. The service uses the deployed revision; test application code through its task role, since the execution role serves the agent."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-14-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "An ECS task must start and then call AWS services. Compare the code’s identity with the identity preparing execution.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Amazon ECR",
+            "text": "Stores versioned images for runtimes; storing an image does not automatically start an ECS service."
+          },
+          {
+            "id": "path-1",
+            "title": "ECS IAM task role",
+            "text": "Authorizes application service calls; differs from the execution role used by the agent to prepare tasks."
+          },
+          {
+            "id": "path-2",
+            "title": "ECS task execution role",
+            "text": "Authorizes agent work such as image retrieval and configured logs; it does not replace application identity."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Containers: ECR, ECS, and Fargate",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Code permissions",
+            "goal": "The application in the container must call DynamoDB PutItem.",
+            "effect": "The task role supplies application permissions. Granting the action only to the execution role does not make it the container code’s identity.",
+            "priority": "path-1"
+          },
+          {
+            "id": "changed",
+            "label": "Task preparation",
+            "goal": "The agent must pull the private image and send logs according to configuration.",
+            "effect": "The task execution role serves agent operations. The image remains in ECR; registry, startup and application permissions have distinct roles.",
+            "priority": "path-2"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-14-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Containers: ECR, ECS, and Fargate",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · Containers: ECR, ECS, and Fargate",
@@ -59604,6 +62134,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-15-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A team investigates an API. Useful evidence depends on inspecting one event or observing an aggregate trend.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "CloudWatch Logs and Logs Insights",
+            "text": "Investigate events and query fields; differ from aggregate numerical metrics and distributed traces."
+          },
+          {
+            "id": "path-1",
+            "title": "CloudWatch metrics and alarms",
+            "text": "Measure behavior and evaluate conditions; alone they do not expose every database-call detail."
+          },
+          {
+            "id": "path-2",
+            "title": "Distributed tracing and correlation",
+            "text": "Shows request paths and component timing; context propagation and telemetry collection are required."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Observability: logs, metrics, and tracing",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "One specific request",
+            "goal": "Investigate fields and messages recorded for a requestId.",
+            "effect": "Logs and Logs Insights query detailed events. Investigation depends on the fields recorded, without tokens or other secrets.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "A recurring condition",
+            "goal": "Raise an alarm when an aggregate error rate exceeds a defined threshold.",
+            "effect": "Metrics and alarms track the time series. A trace can explain a call path but does not replace the series feeding this alarm.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-15-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Observability: logs, metrics, and tracing",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · Observability: logs, metrics, and tracing",
+            "problem": "A request slows down across API, Lambda and database. Order trace-based investigation without changing architecture before collecting evidence.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Locate elapsed time first. Evidence should drive the hypothesis, and a change demonstrates improvement only against the initial measurement."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Select a slow request and its correlation context."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Locate the trace and compare segment and dependency durations."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Form a hypothesis about the latency-heavy segment and test a controlled change."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Repeat measurements and compare with the previous evidence."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Locate elapsed time first. Evidence should drive the hypothesis, and a change demonstrates improvement only against the initial measurement."
+            }
+          }
+        ]
       }
     },
     {
@@ -61879,6 +64588,205 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-16-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A function is slow or cannot access dependencies. Use evidence to choose the intervention before increasing capacity.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Inspect DNS, routes, Security Groups, and VPC egress",
+            "text": "The symptom concerns a public destination from a private subnet. Inspect DNS and the outbound path, including routes and NAT where appropriate for IPv4. Database pooling does not create external connectivity."
+          },
+          {
+            "id": "path-1",
+            "title": "Adjust memory and measure duration/cost",
+            "text": "Lambda memory influences available CPU resources. Measure outcomes instead of assuming more memory always fixes problems."
+          },
+          {
+            "id": "path-2",
+            "title": "Event source mapping FilterCriteria",
+            "text": "Mapping filters select records from supported sources before handler invocation. SNS subscription filtering controls subscription deliveries instead. Also check how the source handles filtered-out records."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+          },
+          {
+            "id": "source-1",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting.html"
+          },
+          {
+            "id": "source-2",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Destination access",
+            "goal": "Lambda reaches a private database but not a public API.",
+            "effect": "Focus on DNS and the network path, including routes and egress where applicable. More memory does not create a route to the destination.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "CPU work",
+            "goal": "Connectivity works and measurements indicate CPU-bound handler work.",
+            "effect": "Compare memory, duration and cost under representative load. Memory influences available CPU, but measure the best setting rather than assuming it.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-16-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+          },
+          {
+            "id": "source-1",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting.html"
+          },
+          {
+            "id": "source-2",
+            "title": "AWS · Troubleshooting, performance, and limits",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · Troubleshooting, performance, and limits",
+            "problem": "A CPU-bound Lambda has high duration. Order a memory experiment that considers more than duration.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Memory influences available CPU, but its effect must be measured. Without a baseline and comparable load, shorter duration does not establish best value."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Measure duration, errors and cost under representative load at the current setting."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Change memory in a controlled environment while keeping load comparable."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Run the same load and collect new measurements."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Compare duration and cost to decide whether to keep or revert the change."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Memory influences available CPU, but its effect must be measured. Without a baseline and comparable load, shorter duration does not establish best value."
+            }
+          }
+        ]
       }
     },
     {
@@ -62982,6 +65890,185 @@ window.DVA_TRANSLATIONS.en={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-17-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "A test should demonstrate a concrete property. Compare proving business logic with proving a real integration in the AWS account.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Unit test with isolated dependencies",
+            "text": "Checks logic under controlled conditions; mocks do not validate real account permissions or VPC routes."
+          },
+          {
+            "id": "path-1",
+            "title": "Integration test in an isolated environment",
+            "text": "Validates real contracts and permissions between services; use synthetic data and controlled resources."
+          },
+          {
+            "id": "path-2",
+            "title": "API mock with controlled responses",
+            "text": "Tests clients without real backends; does not prove the actual AWS integration works."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Testing, configuration, and environments",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Isolated logic",
+            "goal": "Check handler calculations without networking and with substitute dependencies.",
+            "effect": "Unit testing isolates logic and enables edge cases. It does not establish that IAM, DNS or a remote service works in the deployed environment.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Real integration",
+            "goal": "Validate that the deployed handler accesses DynamoDB with intended permissions.",
+            "effect": "Integration testing needs a controlled environment and synthetic data. It complements rather than replaces unit tests.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-17-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Testing, configuration, and environments",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Module plan · Testing, configuration, and environments",
+            "problem": "A handler passes with mocks and must now validate real DynamoDB access. Order an integration test using synthetic data.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Mocks isolate logic but do not establish actual IAM or integration. The test needs controlled deployment and must clean only what it created."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Define the expected operation and prepare an isolated test environment."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Deploy the handler and configure permissions and dependencies there."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Execute calls with synthetic data and check actual DynamoDB effects."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Record results and clean only resources and data created by the test."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Mocks isolate logic but do not establish actual IAM or integration. The test needs controlled deployment and must clean only what it created."
+            }
+          }
+        ]
       }
     },
     {
@@ -63662,6 +66749,185 @@ window.DVA_TRANSLATIONS.en={
               "Dead-letter queue and redrive. Meets the requirement: Isolates problematic messages for investigation and recovery; it does not automatically fix the failure cause."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Module plan · Integrated project and Developer review",
+            "problem": "A checkout version changes persisted data. Order delivery that preserves returning to previous code.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Compatibility must exist before delivery. Redirecting traffic cannot recover an incompatible schema; earlier tests must establish the return path."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Define a data contract compatible with both old and new versions."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Test both versions with data in the planned format."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Gradually release the new version and monitor business metrics and errors."
+                },
+                {
+                  "id": "step-4",
+                  "text": "If failure criteria occur, return to previous code and verify data readability."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Compatibility must exist before delivery. Redirecting traffic cannot recover an incompatible schema; earlier tests must establish the return path."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-18-v1",
+        "language": "en",
+        "labels": {
+          "title": "How to decide in this project",
+          "context": "Explore the requirement",
+          "goal": "Current requirement",
+          "effect": "Why the priority changes",
+          "paths": "Compare what each path does",
+          "priority": "Priority in this context",
+          "note": "These paths are not necessarily mutually exclusive. Compare which directly addresses the current requirement and which serves another part of the project.",
+          "process": "Practice the process",
+          "processIntro": "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        },
+        "intro": "Checkout must tolerate repetitions and new versions. Compare protecting one request’s effect with preserving a return to previous code.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Stable key and conditional write",
+            "text": "Prevents duplicate effects when the same order returns; a new identifier per attempt cannot recognize repeats."
+          },
+          {
+            "id": "path-1",
+            "title": "Rollback with compatible data contracts",
+            "text": "Supports old-code recovery without losing data readability; reverting binaries does not undo destructive schema changes."
+          },
+          {
+            "id": "path-2",
+            "title": "Distributed tracing and correlation",
+            "text": "Shows request paths and component timing; context propagation and telemetry collection are required."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Integrated project and Developer review",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Repeated events",
+            "goal": "The same order may arrive again after timeout or redelivery.",
+            "effect": "A stable key and conditional write help prevent duplicate effects. A new identifier per attempt loses the link to the original request.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Return to a version",
+            "goal": "New data must still be readable by the previous code.",
+            "effect": "The decision centers on a compatible data contract. Reverting the binary or redirecting traffic does not automatically recover a destructive schema change.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-18-v1",
+        "language": "en",
+        "title": "Practice the process",
+        "introduction": [
+          "Now arrange the steps of a module process. This activity addresses execution; the comparison above addresses choosing a path."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Integrated project and Developer review",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Module plan",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Choose a solution",
+            "order": "Order steps"
+          },
+          "modeGroup": "How would you like to practice?",
+          "reasonPrompt": "Which justification fits this scenario?",
+          "reasonCheck": "Check justification",
+          "reasonCorrect": "This justification fits the case",
+          "reasonIncorrect": "This justification does not fit the case",
+          "reasonMissing": "Choose a justification before checking.",
+          "orderPrompt": "Arrange the verification plan",
+          "orderInstructions": "Use Move up and Move down. This plan has explicit dependencies; it is not a universal order for every project.",
+          "up": "Move up",
+          "down": "Move down",
+          "orderCheck": "Check order",
+          "orderCorrect": "The sequence respects this plan’s dependencies.",
+          "orderIncorrect": "Review the stated dependencies before checking again.",
+          "before": "must come before",
+          "orderValid": "Identify the problem first. Check paths and authorization before the integrated test; those two checks can occur in either order.",
+          "unknownOrderValid": "Collect facts, then identify constraints. Only then compare paths and prepare controlled validation.",
+          "previousCase": "Previous activity",
+          "nextCase": "Next activity",
+          "position": "Activity {current} of {total}",
+          "yourChoice": "Your choice",
+          "correctChoice": "Correct answer",
+          "correction": "Worked feedback",
+          "scenario": "Module activities",
+          "solutionPrompt": "Which solution directly meets the requirement?",
+          "solutionCheck": "Review answer",
+          "solutionCorrect": "Correct",
+          "solutionIncorrect": "Review this choice",
+          "solutionMissing": "Choose a solution before checking.",
+          "explanation": "Compare alternatives and read the explanation"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Module plan · Integrated project and Developer review",

@@ -97,7 +97,7 @@
     const position=atlas.cases.indexOf(scenario);
     return `<section class="decision-atlas" aria-label="${escape(atlas.title)}">
       <h2>${escape(atlas.title)}</h2>${atlas.introduction.map(text=>`<p>${escape(text)}</p>`).join('')}
-      <details class="atlas-picker"><summary>${escape(labels.scenario)} · ${escape(scenario.heading||scenario.title)}</summary><div class="atlas-case-list" role="group" aria-label="${escape(labels.scenario)}">${atlas.cases.map(item=>`<button type="button" data-atlas-case="${escape(item.id)}" aria-pressed="${item.id===scenario.id}">${escape(item.title)}</button>`).join('')}</div></details>
+      ${atlas.cases.length>1?`<details class="atlas-picker"><summary>${escape(labels.scenario)} · ${escape(scenario.heading||scenario.title)}</summary><div class="atlas-case-list" role="group" aria-label="${escape(labels.scenario)}">${atlas.cases.map(item=>`<button type="button" data-atlas-case="${escape(item.id)}" aria-pressed="${item.id===scenario.id}">${escape(item.title)}</button>`).join('')}</div></details>`:''}
       <article class="atlas-case" tabindex="-1"><h3>${escape(scenario.heading||scenario.title)}</h3><p>${escape(scenario.problem)}</p>${scenario.assumptions?`<p>${escape(scenario.assumptions)}</p>`:''}
         ${window.StudyAcronyms?.render([scenario.problem,scenario.assumptions,...(mode==='solution'?scenario.solution?.options.map(o=>o.text):mode==='reason'?scenario.reasoning?.options.map(o=>o.text):mode==='order'?scenario.ordering?.steps.map(s=>s.text):[])||[]],atlas.language)||''}
         ${modes.length>1?`<div class="atlas-modes" role="group" aria-label="${escape(labels.modeGroup)}">${Object.entries(labels.modes).filter(([id])=>modes.includes(id)).map(([id,text])=>`<button type="button" data-atlas-mode="${escape(id)}" aria-pressed="${mode===id}">${escape(text)}</button>`).join('')}</div>`:''}
@@ -109,7 +109,7 @@
         ${atlas.scope==='module-decisions'?'':`<details class="atlas-worked"><summary>${escape(labels.explanation)}</summary>${scenario.explanation.map(text=>`<p>${escape(text)}</p>`).join('')}${scenario.whatIf?`<h4>${escape(labels.whatIf)}</h4><p>${escape(scenario.whatIf)}</p>`:''}</details>`}
         <div class="atlas-sources">${sources.map(source=>`<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.title)}</a>`).join(' · ')}</div>
       </article>
-      <nav class="atlas-navigation" aria-label="${escape(labels.scenario)}"><button type="button" class="btn btn-light" data-atlas-go="${escape(atlas.cases[position-1]?.id||'')}" ${position===0?'disabled':''}>${escape(labels.previousCase)}</button><span>${escape(labels.position.replace('{current}',position+1).replace('{total}',atlas.cases.length))}</span><button type="button" class="btn btn-primary" data-atlas-go="${escape(atlas.cases[position+1]?.id||'')}" ${position===atlas.cases.length-1?'disabled':''}>${escape(labels.nextCase)}</button></nav>
+      ${atlas.cases.length>1?`<nav class="atlas-navigation" aria-label="${escape(labels.scenario)}"><button type="button" class="btn btn-light" data-atlas-go="${escape(atlas.cases[position-1]?.id||'')}" ${position===0?'disabled':''}>${escape(labels.previousCase)}</button><span>${escape(labels.position.replace('{current}',position+1).replace('{total}',atlas.cases.length))}</span><button type="button" class="btn btn-primary" data-atlas-go="${escape(atlas.cases[position+1]?.id||'')}" ${position===atlas.cases.length-1?'disabled':''}>${escape(labels.nextCase)}</button></nav>`:''}
     </section>`;
   }
 
@@ -174,5 +174,24 @@
     const orderCheck=container.querySelector('[data-atlas-order-check]');
     if(orderCheck)orderCheck.onclick=()=>{current.orderReviewed=true;attempt();save();mount(container,atlas,record,save);};
   }
-  window.DecisionAtlas={evaluate,evaluateOrder,render,mount,shuffledIds,choiceOptions};
+  function renderGuide(guide,record) {
+    const context=guide.contexts.find(item=>item.id===record.context)||guide.contexts[0],l=guide.labels;
+    return `<section class="decision-guide" aria-label="${escape(l.title)}"><h2>${escape(l.title)}</h2><p>${escape(guide.intro)}</p>
+      <div class="guide-contexts" role="group" aria-label="${escape(l.context)}">${guide.contexts.map(item=>`<button type="button" data-guide-context="${escape(item.id)}" aria-pressed="${context.id===item.id}">${escape(item.label)}</button>`).join('')}</div>
+      <div class="guide-effect" aria-live="polite"><h3>${escape(l.goal)}</h3><p>${escape(context.goal)}</p><h3>${escape(l.effect)}</h3><p>${escape(context.effect)}</p></div>
+      <h3>${escape(l.paths)}</h3><p class="muted">${escape(l.note)}</p><div class="guide-paths">${guide.paths.map(path=>`<article class="guide-path ${path.id===context.priority?'guide-priority':''}"><h4>${escape(path.title)}</h4>${path.id===context.priority?`<p class="guide-priority-label">${escape(l.priority)}</p>`:''}<p>${escape(path.text)}</p></article>`).join('')}</div>
+      ${window.StudyAcronyms?.render([guide.intro,context.goal,context.effect,...guide.paths.map(path=>path.title+' '+path.text)],guide.language)||''}
+      <div class="atlas-sources">${guide.sources.map(source=>`<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.title)}</a>`).join(' · ')}</div>
+    </section>`;
+  }
+
+  function mountGuide(container,guide,record,save) {
+    if(!guide.contexts.some(item=>item.id===record.context))record.context=guide.contexts[0].id;
+    container.innerHTML=renderGuide(guide,record);
+    container.querySelectorAll('[data-guide-context]').forEach(button=>button.onclick=()=>{
+      record.context=button.dataset.guideContext;save();mountGuide(container,guide,record,save);
+      container.querySelector(`[data-guide-context="${record.context}"]`).focus();
+    });
+  }
+  window.DecisionAtlas={evaluate,evaluateOrder,render,mount,shuffledIds,choiceOptions,renderGuide,mountGuide};
 })();

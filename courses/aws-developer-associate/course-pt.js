@@ -2065,6 +2065,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-01-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma equipe mantém um worker que consulta APIs AWS. Antes de modificar o código, separe a identidade usada pelo processo do comportamento de uma chamada que falha.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Provedor de credenciais do SDK",
+            "text": "Obtém credenciais da fonte configurada e pode renová-las; não concede permissões que a identidade não possui."
+          },
+          {
+            "id": "path-1",
+            "title": "Retry limitado com backoff e jitter",
+            "text": "Ajuda em falhas transitórias e throttling, com espera e limite; não corrige acesso negado ou payload inválido."
+          },
+          {
+            "id": "path-2",
+            "title": "Continuar pelo token de paginação",
+            "text": "Busca as páginas seguintes da operação; aumentar permissões não faz uma resposta paginada conter todos os resultados."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SDKs, APIs e código resiliente",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Identidade do worker",
+            "goal": "Retirar access keys do código de um worker EC2.",
+            "effect": "A prioridade é obter credenciais temporárias pela role da instância e pelo provedor do SDK. Trocar a política de retry não remove uma credencial fixa.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Picos de chamadas",
+            "goal": "O worker já usa a role corretamente, mas sofre throttling durante picos.",
+            "effect": "Agora o foco passa para tentativas limitadas com backoff e jitter. A identidade continua necessária; ela apenas deixou de ser a causa deste problema.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-01-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SDKs, APIs e código resiliente",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · SDKs, APIs e código resiliente",
+            "problem": "Um worker EC2 usa access keys no código. Ordene uma migração controlada para credenciais temporárias, validando o acesso antes de revogar as chaves antigas.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "O inventário orienta as permissões. O teste precisa usar a nova identidade; só depois é seguro retirar a credencial anterior. Não copie chaves de produção para testar."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identificar as chamadas AWS e os recursos que o worker realmente usa."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Configurar a IAM role da instância com as permissões necessárias e usar o provedor de credenciais do SDK."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Testar o worker sem depender das chaves gravadas e confirmar o acesso esperado."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Revogar as chaves antigas após a validação e remover cópias do código e da configuração."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "O inventário orienta as permissões. O teste precisa usar a nova identidade; só depois é seguro retirar a credencial anterior. Não copie chaves de produção para testar."
+            }
+          }
+        ]
       }
     },
     {
@@ -7873,6 +8052,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-02-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma integração precisa de uma identidade AWS e de permissão para usá-la. Esses controles se relacionam, mas resolvem etapas diferentes do acesso.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "IAM role com credenciais temporárias",
+            "text": "Fornece identidade assumível para workloads; evita distribuir chaves fixas, mas ainda exige policies adequadas."
+          },
+          {
+            "id": "path-1",
+            "title": "Trust policy da role",
+            "text": "Define quem pode assumir a role; as ações permitidas após assumir vêm das permissões da sessão."
+          },
+          {
+            "id": "path-2",
+            "title": "Identificar e corrigir o Deny aplicável",
+            "text": "Uma negação explícita aplicável prevalece sobre Allow; acrescentar outro Allow não elimina essa negação."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · IAM, STS e autenticação de aplicações",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_evaluation-logic.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Executar a aplicação",
+            "goal": "A Lambda precisa acessar recursos sem receber access keys no pacote.",
+            "effect": "Comece pela execution role e pelas permissões necessárias ao código. A confiança no serviço e a autorização das ações precisam estar corretas.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Assumir uma role",
+            "goal": "Uma conta parceira deve assumir uma role cujas permissões já foram definidas.",
+            "effect": "O ponto a comparar passa a ser a trust policy: quem pode assumir a role. Ela não substitui as permissões que a sessão usará depois.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-02-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · IAM, STS e autenticação de aplicações",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_evaluation-logic.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · IAM, STS e autenticação de aplicações",
+            "problem": "Uma Lambda deve ler somente a tabela Orders. Ordene a definição e validação de acesso mínimo, partindo de uma função sem acesso configurado.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Primeiro delimite ação e recurso. A role precisa existir e estar associada antes de testar a identidade da função. O teste negativo complementa a leitura permitida."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identificar a operação de leitura e o ARN da tabela Orders."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Definir e associar à função a execution role com confiança para Lambda e leitura no recurso identificado."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Executar uma leitura controlada na tabela Orders."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Verificar também que uma leitura fora do escopo continua negada."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Primeiro delimite ação e recurso. A role precisa existir e estar associada antes de testar a identidade da função. O teste negativo complementa a leitura permitida."
+            }
+          }
+        ]
       }
     },
     {
@@ -13255,6 +13613,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-03-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "O checkout precisa tanto de uma senha de banco quanto de proteção criptográfica. Compare o que será guardado e o que será usado para proteger esse dado.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "AWS Secrets Manager",
+            "text": "Armazena credenciais e oferece rotação configurável; a aplicação precisa recuperar a versão atual sem expor o segredo."
+          },
+          {
+            "id": "path-1",
+            "title": "AWS KMS e autorização de uso da chave",
+            "text": "Gerencia chaves e operações criptográficas; não é o cofre de senhas de banco da aplicação."
+          },
+          {
+            "id": "path-2",
+            "title": "Systems Manager Parameter Store",
+            "text": "Organiza configuração e SecureString; não equivale por si só a um workflow de rotação automática de credenciais do banco."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · KMS, secrets e proteção de dados",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Credencial da aplicação",
+            "goal": "Guardar a senha do banco e configurar sua rotação.",
+            "effect": "Secrets Manager gerencia o valor do segredo e o ciclo de rotação configurado. A aplicação precisa buscar a versão atual e evitar expor o valor.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Chave criptográfica",
+            "goal": "Controlar e auditar o uso da chave que protege os dados.",
+            "effect": "A decisão agora enfatiza KMS e as autorizações de uso da chave. KMS e Secrets Manager podem trabalhar juntos; a chave não substitui o armazenamento da senha.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-03-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · KMS, secrets e proteção de dados",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · KMS, secrets e proteção de dados",
+            "problem": "Uma aplicação vai substituir uma senha fixa do RDS por um secret. O código buscará a versão atual; ordene uma migração que valide a recuperação antes de habilitar a rotação.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Guardar a senha não prova que o cliente consegue recuperá-la. Valide acesso e conexão antes de introduzir a troca automática de credencial."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Identificar a credencial do banco e onde ela é usada pela aplicação."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Armazenar o secret e configurar recuperação autorizada pela aplicação, incluindo KMS quando necessário."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Testar a conexão recuperando o secret sem registrar seu valor."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Configurar e testar a rotação e confirmar que a aplicação continua obtendo a credencial atual."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Guardar a senha não prova que o cliente consegue recuperá-la. Valide acesso e conexão antes de introduzir a troca automática de credencial."
+            }
+          }
+        ]
       }
     },
     {
@@ -18021,7 +18558,7 @@ window.DVA_TRANSLATIONS.pt={
         "title": "Conectividade Lambda: do problema à composição",
         "introduction": [
           "Uma solução começa pela leitura do problema. As aulas deste módulo explicam por que rede e autorização são controles diferentes; aqui você pode aplicar o raciocínio, tentar uma composição e depois compará-la com uma explicação resolvida.",
-          "Escolha como praticar: montar uma solução, selecionar o motivo da escolha ou ordenar um plano de verificação. Troque o cenário para comparar contextos. Suas escolhas e tentativas ficam salvas, sem alterar a nota de simulado ou declarar domínio de habilidade."
+          "Combine componentes e confira o papel de cada um na solução. Troque o contexto para explorar por que outro requisito muda a composição, ou organize um plano de verificação. Suas escolhas ficam salvas sem alterar notas de simulados."
         ],
         "labels": {
           "scenario": "Qual situação vamos resolver?",
@@ -18367,7 +18904,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "secret-private",
@@ -18517,7 +19058,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "rds-private",
@@ -18634,7 +19179,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "public-ipv4",
@@ -18749,7 +19298,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "combined",
@@ -18962,7 +19515,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           },
           {
             "id": "unknown",
@@ -18995,7 +19552,7 @@ window.DVA_TRANSLATIONS.pt={
               "lambda",
               "internet"
             ],
-            "defaultMode": "reason",
+            "defaultMode": "compose",
             "reasoning": {
               "options": [
                 {
@@ -19058,7 +19615,11 @@ window.DVA_TRANSLATIONS.pt={
                 ]
               ],
               "explanation": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada."
-            }
+            },
+            "availableModes": [
+              "compose",
+              "order"
+            ]
           }
         ]
       },
@@ -19316,6 +19877,185 @@ window.DVA_TRANSLATIONS.pt={
               "ReportBatchItemFailures para SQS/Lambda. Atende ao requisito: Reporta itens falhos para evitar repetir sucessos do lote quando configurado; os consumidores ainda devem tolerar duplicação."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Lambda: execução, eventos e concorrência",
+            "problem": "Uma Lambda consome uma fila SQS Standard e repete itens bem-sucedidos quando outro item do lote falha. Ordene a correção e sua validação.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Primeiro obtenha um caso reproduzível. Handler e mapping precisam concordar sobre a resposta parcial; isso não elimina a necessidade de tolerar entregas duplicadas."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Reproduzir um lote de teste com itens válidos e um item que falha."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Habilitar ReportBatchItemFailures e ajustar o handler para retornar os identificadores com falha."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Repetir o teste e verificar que os sucessos não são reenviados pelo tratamento do lote."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Testar duplicatas e confirmar que os efeitos do processamento continuam idempotentes."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Primeiro obtenha um caso reproduzível. Handler e mapping precisam concordar sobre a resposta parcial; isso não elimina a necessidade de tolerar entregas duplicadas."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-04-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma API usa Lambda e chama um banco com capacidade limitada. Avalie separadamente proteger o banco e reduzir a espera de inicialização.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Reserved concurrency na Lambda",
+            "text": "Limita a concorrência da função e reserva sua parcela; não é o mecanismo para manter ambientes previamente inicializados."
+          },
+          {
+            "id": "path-1",
+            "title": "Provisioned concurrency na Lambda",
+            "text": "Mantém capacidade inicializada para reduzir inicialização no caminho atendido; implica custo e não elimina todo tipo de latência."
+          },
+          {
+            "id": "path-2",
+            "title": "Inicializar clientes reutilizáveis fora do handler",
+            "text": "Permite reaproveitar clientes e conexões em ambientes reutilizados; estado sensível de um usuário não deve vazar para outro."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Lambda: execução, eventos e concorrência",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Proteger a dependência",
+            "goal": "Conter o número de execuções simultâneas da função para não sobrecarregar o banco.",
+            "effect": "Reserved concurrency limita a concorrência da função. O limite deve respeitar a dependência e pode causar throttling quando a demanda ultrapassa a capacidade reservada.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Reduzir inicialização",
+            "goal": "A carga é previsível e a prioridade é manter ambientes preparados para atender chamadas.",
+            "effect": "Provisioned concurrency atende à preparação de ambientes e implica custo. Ela não deve ser confundida com a decisão de limitar a carga que chega ao banco.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-04-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Lambda: execução, eventos e concorrência",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · Lambda: execução, eventos e concorrência",
@@ -25259,6 +25999,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-05-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma REST API recebe clientes externos. Separe o contrato de autorização do contrato do payload entre cliente e integração.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Lambda authorizer",
+            "text": "Executa lógica personalizada de autorização na API compatível; uma API key não substitui autenticação de usuários."
+          },
+          {
+            "id": "path-1",
+            "title": "Mapping templates da REST API",
+            "text": "Transformam payloads da integração conforme suporte; variáveis de stage configuram valores, não reformatam diretamente a resposta."
+          },
+          {
+            "id": "path-2",
+            "title": "Cache de respostas da REST API",
+            "text": "Evita refazer integrações para respostas reutilizáveis; exige chave e validade corretas para não misturar dados de usuários."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · API Gateway: APIs, autorização e stages",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Autorizar chamadas",
+            "goal": "Validar tokens com regras próprias antes de liberar acesso à API.",
+            "effect": "Lambda authorizer permite implementar a lógica de autorização na API compatível. Transformar o corpo da requisição não comprova a identidade do cliente.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Adaptar o contrato",
+            "goal": "Os clientes já estão autorizados; a integração não proxy espera outro formato de JSON.",
+            "effect": "O foco passa para mapping templates da REST API. Eles adaptam o payload, enquanto o controle de autorização continua atendendo a outra responsabilidade.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-05-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · API Gateway: APIs, autorização e stages",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · API Gateway: APIs, autorização e stages",
+            "problem": "Uma REST API deve validar tokens com lógica própria usando Lambda authorizer. Ordene uma entrega com teste positivo e negativo antes da liberação.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "O contrato de autorização orienta a função. Testar casos negados evita tratar a simples presença de um token como autorização. API key e CORS não substituem esse controle."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Definir os claims e as regras de autorização exigidos pela API."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Implementar e associar o Lambda authorizer à API compatível."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Testar tokens permitidos, expirados e inválidos no stage de teste."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Liberar a configuração validada e acompanhar erros de autorização."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "O contrato de autorização orienta a função. Testar casos negados evita tratar a simples presença de um token como autorização. API key e CORS não substituem esse controle."
+            }
+          }
+        ]
       }
     },
     {
@@ -29887,6 +30806,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-06-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "O catálogo de pedidos deve partir dos padrões de acesso da aplicação. Primeiro descubra qual chave a leitura conhece; depois escolha o caminho de consulta.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "DynamoDB Query",
+            "text": "Busca pelo valor da partition key e condição opcional da sort key; não equivale a varrer toda a tabela com filtro."
+          },
+          {
+            "id": "path-1",
+            "title": "Global secondary index",
+            "text": "Oferece chave de partição alternativa e pode ser criado após a tabela; leituras do GSI não oferecem consistência forte."
+          },
+          {
+            "id": "path-2",
+            "title": "ConditionExpression na escrita",
+            "text": "Aplica uma condição atomicamente à gravação; evita o intervalo inseguro de ler e gravar sem controle concorrente."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · DynamoDB: acesso, índices e consistência",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Chave atual conhecida",
+            "goal": "Ler os pedidos de um cliente usando a partition key customerId já existente.",
+            "effect": "Query usa essa chave para delimitar a leitura. Um filtro aplicado depois da leitura não transforma Scan em uma busca eficiente pela chave.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Outra chave de consulta",
+            "goal": "A aplicação passa a buscar por um atributo que não é a chave do padrão atual.",
+            "effect": "Compare um Global Secondary Index com o novo padrão de acesso. O índice traz custo e características próprias; não se cria um índice apenas porque a consulta retornou poucos itens.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-06-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · DynamoDB: acesso, índices e consistência",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · DynamoDB: acesso, índices e consistência",
+            "problem": "Uma aplicação precisa consultar pedidos por customerId. Ordene a construção e verificação de uma Query paginada na tabela que usa essa partition key.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Query parte do padrão de chave. Uma primeira página bem-sucedida não garante todos os itens; valide o conjunto depois de percorrer as páginas necessárias."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Confirmar o padrão de acesso e o valor de customerId procurado."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Construir a Query com igualdade na partition key e condições de sort key quando cabíveis."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Ler o resultado e continuar com LastEvaluatedKey enquanto houver outra página."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Validar o conjunto completo e o consumo observado com dados de teste."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Query parte do padrão de chave. Uma primeira página bem-sucedida não garante todos os itens; valide o conjunto depois de percorrer as páginas necessárias."
+            }
+          }
+        ]
       }
     },
     {
@@ -33694,6 +34792,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-07-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Um portal permite enviar arquivos ao S3. Delegar acesso ao cliente e transferir um arquivo em partes são decisões diferentes, que podem coexistir.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "S3 presigned URL",
+            "text": "Delega acesso temporário a uma operação com as permissões do signatário; não exige tornar o bucket público."
+          },
+          {
+            "id": "path-1",
+            "title": "S3 multipart upload",
+            "text": "Divide um objeto grande em partes e permite repetir partes; não significa publicar um objeto incompleto como versão final."
+          },
+          {
+            "id": "path-2",
+            "title": "S3 Versioning",
+            "text": "Preserva versões de objetos e ajuda a recuperar sobrescritas; não substitui controle de acesso nem replica dados sozinho."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · S3: objetos, eventos e acesso seguro",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Delegar um acesso limitado",
+            "goal": "O cliente precisa executar uma operação autorizada por tempo limitado sem receber credenciais AWS.",
+            "effect": "Uma presigned URL delega a operação assinada dentro de sua validade e permissões. O cliente continua sujeito ao escopo que foi autorizado.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Transferir um arquivo grande",
+            "goal": "A prioridade passa a ser enviar partes e retomar somente as partes que falham.",
+            "effect": "Multipart upload organiza a transferência em partes até a conclusão. Ele não substitui a autorização: os pedidos de upload ainda precisam ser permitidos.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-07-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · S3: objetos, eventos e acesso seguro",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · S3: objetos, eventos e acesso seguro",
+            "problem": "Um cliente enviará um arquivo grande ao S3 por multipart upload. Ordene o fluxo bem-sucedido após as permissões já estarem configuradas.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "A conclusão depende do upload ID e da lista das partes. Partes enviadas isoladamente não são o objeto final; em um fluxo abandonado, planeje abortar ou limpar uploads incompletos."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Iniciar o multipart upload e guardar o upload ID."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Enviar as partes e guardar seus números e ETags."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Completar o upload informando as partes enviadas."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Verificar o objeto final e seu conteúdo esperado."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "A conclusão depende do upload ID e da lista das partes. Partes enviadas isoladamente não são o objeto final; em um fluxo abandonado, planeje abortar ou limpar uploads incompletos."
+            }
+          }
+        ]
       }
     },
     {
@@ -36162,6 +37439,185 @@ window.DVA_TRANSLATIONS.pt={
               "Implantação Multi-AZ adequada. Atende ao requisito: Prioriza disponibilidade. O standby de uma DB instance Multi-AZ não é uma read replica; DB clusters têm arquitetura distinta."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · RDS, conexões e cache de aplicações",
+            "problem": "Uma API sobre RDS quer introduzir cache-aside para leituras que toleram dados temporariamente desatualizados. Ordene o caminho de uma leitura com cache miss.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "A consulta ao banco deste fluxo depende do miss. O cache deve receber o dado recuperado; expiração e invalidação limitam desatualização e precisam respeitar o caso de uso."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Consultar o cache usando uma chave que represente corretamente a consulta."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Ao detectar cache miss, buscar o dado no banco."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Preencher o cache com o resultado e uma expiração adequada."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Responder usando o dado obtido e acompanhar latência e taxa de acertos."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "A consulta ao banco deste fluxo depende do miss. O cache deve receber o dado recuperado; expiração e invalidação limitam desatualização e precisam respeitar o caso de uso."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-08-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma API sobre RDS apresenta pressão no banco. Compare a origem da pressão antes de acrescentar infraestrutura.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Amazon RDS Proxy",
+            "text": "Gerencia e reutiliza conexões ao banco; não substitui read replicas para distribuir consultas nem corrige SQL lento sozinho."
+          },
+          {
+            "id": "path-1",
+            "title": "Read replica com endpoint de leitura",
+            "text": "Distribui consultas para réplicas e pode apresentar atraso; não mande gravações ao endpoint de uma réplica read-only."
+          },
+          {
+            "id": "path-2",
+            "title": "ElastiCache com expiração e invalidação",
+            "text": "Reduz leituras repetidas e latência; precisa manter consistência aceitável e não deve virar a única cópia de dados irrecuperáveis."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · RDS, conexões e cache de aplicações",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Muitas conexões",
+            "goal": "Picos de funções abrem e encerram muitas conexões ao banco.",
+            "effect": "RDS Proxy atua no gerenciamento e reaproveitamento das conexões. Isso não transforma uma consulta pesada em uma consulta barata nem elimina limites do banco.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Muitas leituras",
+            "goal": "A gestão das conexões está resolvida, mas consultas de leitura dominam a carga e toleram atraso de replicação.",
+            "effect": "Uma read replica pode receber leituras por seu endpoint. A aplicação precisa direcioná-las e aceitar as características de consistência; o proxy e a réplica tratam problemas diferentes.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-08-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · RDS, conexões e cache de aplicações",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · RDS, conexões e cache de aplicações",
@@ -39271,6 +40727,185 @@ window.DVA_TRANSLATIONS.pt={
               "SNS com uma fila por consumidor. Atende ao requisito: Cada sistema recebe uma cópia em sua fila e processa no próprio ritmo; uma fila única compartilha trabalho, não cópias para todos."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · SQS e SNS: filas, fan-out e falhas",
+            "problem": "Um consumidor de SQS deve confirmar uma mensagem somente após processá-la. Ordene o caminho de sucesso; falhas deixam a mensagem disponível para nova tentativa conforme configuração.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Apagar antes do sucesso pode perder trabalho. Visibility timeout não confirma processamento, e o consumidor deve tolerar repetição mesmo com esse fluxo."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Receber a mensagem e seu receipt handle."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Processar o efeito de negócio de forma idempotente durante a janela de visibilidade."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Confirmar o sucesso do efeito antes de apagar a mensagem."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Executar DeleteMessage usando o receipt handle recebido."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Apagar antes do sucesso pode perder trabalho. Visibility timeout não confirma processamento, e o consumidor deve tolerar repetição mesmo com esse fluxo."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-09-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Um consumidor de fila precisa equilibrar ordem, tempo de processamento e recuperação. Alterar um desses requisitos muda o controle que merece atenção.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "SQS FIFO e message group",
+            "text": "Preserva ordem por grupo e oferece deduplicação; não torna efeitos externos automaticamente livres de duplicação."
+          },
+          {
+            "id": "path-1",
+            "title": "Visibility timeout da SQS",
+            "text": "Oculta temporariamente a mensagem recebida; ela volta se não for excluída após processamento bem-sucedido."
+          },
+          {
+            "id": "path-2",
+            "title": "Dead-letter queue e redrive",
+            "text": "Separa mensagens problemáticas para investigação e recuperação; não corrige automaticamente o motivo da falha."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SQS e SNS: filas, fan-out e falhas",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Ordem por entidade",
+            "goal": "Preservar a sequência das mensagens de cada pedido.",
+            "effect": "SQS FIFO e message groups tratam a ordenação dentro do grupo. Defina grupos segundo a independência do trabalho; uma DLQ não cria essa ordem.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Tempo para processar",
+            "goal": "A mensagem volta a aparecer enquanto o consumidor ainda está trabalhando.",
+            "effect": "Investigue o visibility timeout e a duração do processamento. Ajustar essa janela não confirma sucesso nem elimina a necessidade de processamento idempotente.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-09-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · SQS e SNS: filas, fan-out e falhas",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · SQS e SNS: filas, fan-out e falhas",
@@ -42441,6 +44076,185 @@ window.DVA_TRANSLATIONS.pt={
               "Amazon Data Firehose. Atende ao requisito: Simplifica entrega gerenciada de streaming com buffering; não substitui todo processamento customizado de consumidores Data Streams."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · EventBridge, Step Functions e streaming",
+            "problem": "Um workflow Step Functions precisa repetir falhas transitórias e tratar falhas esgotadas. Ordene a preparação e o teste desse tratamento.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "As regras dependem da classificação dos erros. O segundo teste verifica uma condição diferente do primeiro: a recuperação quando repetir já não resolveu."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Classificar os erros transitórios e os que exigem tratamento separado."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Definir Retry limitado e Catch compatíveis com esses erros no estado."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Executar um teste que falha transitoriamente e observar as tentativas."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Executar um teste que esgota o Retry e verificar o caminho de Catch."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-2",
+                  "step-4"
+                ]
+              ],
+              "explanation": "As regras dependem da classificação dos erros. O segundo teste verifica uma condição diferente do primeiro: a recuperação quando repetir já não resolveu."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-10-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Eventos de pedidos conectam vários componentes. Distinguir roteamento de orquestração evita colocar estado de um processo em uma simples regra de entrega.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Regra EventBridge por conteúdo",
+            "text": "Filtra e encaminha eventos para destinos; não descreve sozinha todas as etapas e compensações de um processo."
+          },
+          {
+            "id": "path-1",
+            "title": "Step Functions com Retry e Catch",
+            "text": "Coordena estados, decisões e falhas; as tarefas chamadas ainda precisam de permissões e idempotência adequadas."
+          },
+          {
+            "id": "path-2",
+            "title": "Kinesis Data Streams",
+            "text": "Mantém um fluxo para consumidores e releitura durante retenção; a ordem é por shard, não global."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · EventBridge, Step Functions e streaming",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Distribuir eventos",
+            "goal": "Encaminhar eventos a destinos conforme o conteúdo de cada evento.",
+            "effect": "EventBridge compara o padrão da regra com o evento e encaminha aos destinos configurados. Isso não equivale a manter o estado de várias etapas de negócio.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Coordenar etapas",
+            "goal": "O pedido precisa esperar tarefas, repetir falhas transitórias e seguir um caminho de tratamento.",
+            "effect": "Step Functions torna explícita a coordenação dos estados, com Retry e Catch conforme o workflow. EventBridge ainda pode iniciar o fluxo; os serviços podem se complementar.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-10-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · EventBridge, Step Functions e streaming",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · EventBridge, Step Functions e streaming",
@@ -47168,6 +48982,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-11-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "A infraestrutura é descrita em CloudFormation. Separe revisar o impacto de uma mudança futura de investigar o que já foi alterado fora do template.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "CloudFormation change set",
+            "text": "Permite revisar alterações planejadas antes de executar; não é uma cópia de backup dos dados modificados."
+          },
+          {
+            "id": "path-1",
+            "title": "CloudFormation drift detection",
+            "text": "Compara estado compatível atual com o esperado pela stack; não substitui visualizar uma atualização futura."
+          },
+          {
+            "id": "path-2",
+            "title": "AWS SAM template e CLI",
+            "text": "Modela aplicações serverless e prepara testes/build/deploy; não é um serviço de hospedagem separado do CloudFormation e Lambda."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CloudFormation, SAM e CDK",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Antes de atualizar",
+            "goal": "Revisar recursos afetados e possíveis substituições antes de executar uma atualização.",
+            "effect": "Use um change set para inspecionar a proposta. A revisão ajuda a decidir se a atualização deve seguir; não funciona como backup dos dados.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Depois de uma alteração manual",
+            "goal": "Um recurso foi modificado no console e a equipe quer comparar o estado suportado com a stack.",
+            "effect": "Drift detection trata a divergência entre o estado compatível atual e o esperado. Essa comparação não é a prévia de uma atualização futura.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-11-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CloudFormation, SAM e CDK",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · CloudFormation, SAM e CDK",
+            "problem": "Uma atualização CloudFormation precisa ser revisada antes da execução. Ordene o fluxo a partir de um template já editado e validado.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "O change set descreve a proposta antes de aplicá-la. Ele não é backup; impacto em dados e recuperação precisam ser avaliados antes da execução."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Criar um change set para a atualização proposta."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Inspecionar recursos alterados, possíveis substituições e impacto nos dados."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Executar o change set aprovado."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Acompanhar eventos da stack e validar os recursos resultantes."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "O change set descreve a proposta antes de aplicá-la. Ele não é backup; impacto em dados e recuperação precisam ser avaliados antes da execução."
+            }
+          }
+        ]
       }
     },
     {
@@ -49692,6 +51685,185 @@ window.DVA_TRANSLATIONS.pt={
               "buildspec.yml do CodeBuild. Atende ao requisito: Descreve fases e comandos de build; appspec.yml descreve a implantação EC2/on-premises do CodeDeploy."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · CI/CD: CodeBuild e CodePipeline",
+            "problem": "Uma pipeline deve promover para produção o mesmo pacote que passou nos testes. Ordene esse fluxo com aprovação manual.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "A aprovação se refere a um resultado identificado. Recompilar após aprovar pode produzir outro pacote; CodePipeline coordena e as ações executam cada etapa."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Obter a revisão de código que será construída."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Compilar, testar e produzir um artefato versionado no build."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Aprovar a promoção desse artefato após revisar os resultados."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Implantar em produção o mesmo artefato aprovado, sem recompilá-lo."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "A aprovação se refere a um resultado identificado. Recompilar após aprovar pode produzir outro pacote; CodePipeline coordena e as ações executam cada etapa."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-12-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma entrega envolve trabalho de build e coordenação da promoção. Compare quem executa os comandos com quem organiza as etapas.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "AWS CodeBuild",
+            "text": "Compila, testa e produz artefatos por comandos; não é o agente que instala revisões em uma frota EC2."
+          },
+          {
+            "id": "path-1",
+            "title": "AWS CodePipeline",
+            "text": "Coordena etapas e promoções; os serviços ou ações de cada etapa executam o trabalho correspondente."
+          },
+          {
+            "id": "path-2",
+            "title": "Artefato versionado já testado",
+            "text": "Promove o mesmo resultado aprovado; recompilar independentemente em cada ambiente pode gerar um pacote diferente."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CI/CD: CodeBuild e CodePipeline",
+            "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Executar o build",
+            "goal": "Instalar dependências, compilar, testar e produzir o pacote a partir de um buildspec.",
+            "effect": "CodeBuild executa esse trabalho no ambiente de build. O pacote resultante deve ser identificado para que a entrega saiba exatamente o que foi aprovado.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Coordenar a entrega",
+            "goal": "Ligar source, build, aprovação e implantação em um fluxo de promoção.",
+            "effect": "CodePipeline coordena as ações. Ele não substitui os serviços que compilam ou implantam; promover o mesmo artefato evita mudar o conteúdo depois da aprovação.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-12-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CI/CD: CodeBuild e CodePipeline",
+            "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · CI/CD: CodeBuild e CodePipeline",
@@ -53622,6 +55794,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-13-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma equipe quer reduzir risco ao entregar uma nova versão. A estratégia depende do destino e do tipo de controle sobre o tráfego.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "AppSpec do CodeDeploy",
+            "text": "Descreve implantação, destinos e hooks conforme a plataforma; não é o arquivo de comandos de compilação CodeBuild."
+          },
+          {
+            "id": "path-1",
+            "title": "Blue/green com ambiente substituto",
+            "text": "Permite validar nova capacidade antes de trocar tráfego; exige planejar custo temporário e compatibilidade de dados."
+          },
+          {
+            "id": "path-2",
+            "title": "Alias Lambda com roteamento ponderado",
+            "text": "Move tráfego entre versões publicadas e facilita reversão; o alias não aponta para outro alias."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CodeDeploy e Elastic Beanstalk",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Ambiente substituto",
+            "goal": "Validar nova capacidade separadamente antes de redirecionar o tráfego.",
+            "effect": "Blue/green separa os ambientes e favorece uma troca controlada. Há capacidade temporária adicional e é preciso planejar compatibilidade de dados para um eventual retorno.",
+            "priority": "path-1"
+          },
+          {
+            "id": "changed",
+            "label": "Versões de uma Lambda",
+            "goal": "Distribuir uma fração das chamadas entre versões publicadas da função.",
+            "effect": "Um alias com roteamento ponderado atua entre versões publicadas. Ele não cria um segundo ambiente de aplicação completo; o retorno do tráfego também não desfaz mudanças nos dados.",
+            "priority": "path-2"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-13-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · CodeDeploy e Elastic Beanstalk",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · CodeDeploy e Elastic Beanstalk",
+            "problem": "Uma atualização blue/green precisa validar o ambiente novo antes da troca de tráfego. Ordene o caminho de sucesso.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Criar o ambiente não comprova saúde. A verificação precede a troca; monitorar depois dela detecta problemas sob tráfego real. Rollback de código não desfaz alterações destrutivas em dados."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Preparar o ambiente substituto com a nova revisão e dados compatíveis."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Validar a saúde e o comportamento no ambiente substituto."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Redirecionar o tráfego para a revisão validada."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Monitorar métricas após a troca e manter a possibilidade de rollback planejada."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Criar o ambiente não comprova saúde. A verificação precede a troca; monitorar depois dela detecta problemas sob tráfego real. Rollback de código não desfaz alterações destrutivas em dados."
+            }
+          }
+        ]
       }
     },
     {
@@ -55484,6 +57835,185 @@ window.DVA_TRANSLATIONS.pt={
               "Volumes Amazon EFS. Atende ao requisito: Oferecem arquivos compartilhados para tasks compatíveis; um bind mount local não fornece persistência compartilhada entre AZs."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Containers: ECR, ECS e Fargate",
+            "problem": "Uma task ECS precisa de uma nova imagem e de acesso PutItem ao DynamoDB. Ordene a revisão e implantação da task.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "A definição referencia uma imagem disponível. O service usa a revisão implantada; teste o código com a task role, pois a execution role atende ao trabalho do agente."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Produzir a imagem e publicá-la no ECR com uma referência identificável."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Registrar uma revisão da task definition com essa imagem, task role para a aplicação e execution role adequada ao agente."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Atualizar o service para usar a revisão registrada."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Verificar inicialização, logs e a operação PutItem com as permissões esperadas."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "A definição referencia uma imagem disponível. O service usa a revisão implantada; teste o código com a task role, pois a execution role atende ao trabalho do agente."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-14-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma task ECS precisa começar a executar e depois chamar serviços AWS. Compare a identidade do código com a identidade que prepara a execução.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Amazon ECR",
+            "text": "Armazena imagens versionadas para os executores; guardar uma imagem não inicia automaticamente um service ECS."
+          },
+          {
+            "id": "path-1",
+            "title": "IAM task role do ECS",
+            "text": "Autoriza o código da aplicação a chamar serviços; não é a execution role usada pelo agente para preparar a task."
+          },
+          {
+            "id": "path-2",
+            "title": "ECS task execution role",
+            "text": "Autoriza operações do agente, como obter imagem e enviar logs conforme configuração; não substitui a identidade da aplicação."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Containers: ECR, ECS e Fargate",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Permissões do código",
+            "goal": "A aplicação dentro do container precisa chamar PutItem no DynamoDB.",
+            "effect": "A task role fornece as permissões da aplicação. Conceder essa ação somente à execution role não a transforma na identidade usada pelo código do container.",
+            "priority": "path-1"
+          },
+          {
+            "id": "changed",
+            "label": "Preparação da task",
+            "goal": "O agente precisa obter a imagem privada e enviar logs conforme a configuração.",
+            "effect": "A task execution role atende às operações do agente. A imagem permanece no ECR; registry, inicialização e permissões da aplicação têm funções distintas.",
+            "priority": "path-2"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-14-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Containers: ECR, ECS e Fargate",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · Containers: ECR, ECS e Fargate",
@@ -59632,6 +62162,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-15-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "A equipe investiga uma API. A evidência útil depende de procurar detalhes de um evento ou observar uma tendência agregada.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "CloudWatch Logs e Logs Insights",
+            "text": "Permitem investigar eventos e consultar campos; são diferentes de uma série numérica agregada ou um trace distribuído."
+          },
+          {
+            "id": "path-1",
+            "title": "Métricas e alarmes CloudWatch",
+            "text": "Medem comportamento e avaliam condições; não mostram sozinhos todos os detalhes de cada chamada ao banco."
+          },
+          {
+            "id": "path-2",
+            "title": "Tracing distribuído e correlação",
+            "text": "Mostra o caminho e tempo de componentes de uma requisição; precisa propagar contexto e coletar telemetria."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Observabilidade: logs, métricas e tracing",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Uma requisição específica",
+            "goal": "Investigar os campos e mensagens registrados para um requestId.",
+            "effect": "Logs e Logs Insights permitem consultar os eventos detalhados. A qualidade da investigação depende dos campos registrados, sem incluir tokens e outros segredos.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Uma condição recorrente",
+            "goal": "Disparar um alarme quando uma taxa de erro agregada ultrapassa o limite definido.",
+            "effect": "Métricas e alarmes acompanham a série temporal. Um trace pode explicar o caminho de uma chamada, mas não substitui a série que alimenta esse alarme.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-15-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Observabilidade: logs, métricas e tracing",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Observabilidade: logs, métricas e tracing",
+            "problem": "Uma requisição fica lenta ao atravessar API, Lambda e banco. Ordene uma investigação orientada por tracing, sem alterar a arquitetura antes de obter evidências.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Primeiro localize o tempo gasto. A hipótese deve nascer da evidência, e uma mudança só mostra ganho ao ser comparada com a medição inicial."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Selecionar uma requisição lenta e seu contexto de correlação."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Localizar o trace e comparar a duração dos segmentos e dependências."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Formular uma hipótese sobre o trecho que concentra a latência e testar uma alteração controlada."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Repetir a medição e comparar com a evidência anterior."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Primeiro localize o tempo gasto. A hipótese deve nascer da evidência, e uma mudança só mostra ganho ao ser comparada com a medição inicial."
+            }
+          }
+        ]
       }
     },
     {
@@ -61907,6 +64616,205 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-16-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "Uma função está lenta ou falha ao acessar dependências. Use a evidência para escolher o tipo de intervenção antes de aumentar capacidade.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Investigar DNS, rotas, Security Groups e saída da VPC",
+            "text": "O sintoma é acesso a um destino público a partir de uma subnet privada. Confira DNS e o caminho de saída, incluindo rotas e NAT quando aplicável ao IPv4. Pool de banco não cria conectividade externa."
+          },
+          {
+            "id": "path-1",
+            "title": "Ajustar memória e medir duração/custo",
+            "text": "Na Lambda, memória influencia recursos de CPU disponíveis. Medir o resultado evita tratar aumento de memória como solução universal."
+          },
+          {
+            "id": "path-2",
+            "title": "FilterCriteria do event source mapping",
+            "text": "O filtro do mapping seleciona registros de fontes suportadas antes de invocar o handler. Um filtro de assinatura SNS atua na entrega de uma subscription, não nesse mapping. Verifique também como a origem trata os registros descartados."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+          },
+          {
+            "id": "source-1",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting.html"
+          },
+          {
+            "id": "source-2",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Acesso a um destino",
+            "goal": "A Lambda alcança o banco privado, mas não uma API pública.",
+            "effect": "O foco é DNS e o caminho de rede, incluindo rotas e saída quando aplicável. Mais memória não cria uma rota até o destino.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Trabalho de CPU",
+            "goal": "A conectividade funciona e medições indicam trabalho CPU-bound no handler.",
+            "effect": "Compare memória, duração e custo sob carga representativa. Memória influencia a CPU disponível, mas o melhor ajuste precisa ser medido, não presumido.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-16-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+          },
+          {
+            "id": "source-1",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting.html"
+          },
+          {
+            "id": "source-2",
+            "title": "AWS · Diagnóstico, desempenho e limites",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Diagnóstico, desempenho e limites",
+            "problem": "Uma Lambda CPU-bound tem duração alta. Ordene um experimento para comparar configurações de memória sem escolher apenas pela duração.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Memória influencia a CPU disponível, mas o efeito precisa ser medido. Sem uma referência e carga comparável, a redução de duração não demonstra o melhor custo-benefício."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Medir duração, erros e custo da configuração atual com carga representativa."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Alterar a memória em um ambiente controlado mantendo a carga comparável."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Executar a mesma carga e coletar as novas medições."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Comparar duração e custo para decidir se mantém ou reverte o ajuste."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Memória influencia a CPU disponível, mas o efeito precisa ser medido. Sem uma referência e carga comparável, a redução de duração não demonstra o melhor custo-benefício."
+            }
+          }
+        ]
       }
     },
     {
@@ -63010,6 +65918,185 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-17-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "O teste deve demonstrar uma propriedade concreta. Compare provar a regra de negócio com provar a integração real na conta AWS.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Teste unitário com dependências isoladas",
+            "text": "Verifica lógica em condições controladas; um mock não valida permissões reais da conta ou roteamento VPC."
+          },
+          {
+            "id": "path-1",
+            "title": "Teste de integração em ambiente isolado",
+            "text": "Valida contratos e permissões reais entre serviços; deve usar dados sintéticos e recursos controlados."
+          },
+          {
+            "id": "path-2",
+            "title": "Mock de API com respostas controladas",
+            "text": "Permite testar clientes sem backend real; não comprova que a integração real funciona na conta AWS."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Testes, configuração e ambientes",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Lógica isolada",
+            "goal": "Verificar cálculos do handler sem rede e com dependências substitutas.",
+            "effect": "O teste unitário isola a lógica e facilita casos de borda. Ele não demonstra que IAM, DNS ou o serviço remoto funcionam no ambiente implantado.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Integração real",
+            "goal": "Validar que o handler implantado acessa o DynamoDB com as permissões previstas.",
+            "effect": "O teste de integração precisa do ambiente controlado e de dados sintéticos. Ele complementa os testes unitários, em vez de torná-los dispensáveis.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-17-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Testes, configuração e ambientes",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Testes, configuração e ambientes",
+            "problem": "Um handler passa com mocks e agora precisa validar acesso real ao DynamoDB. Ordene um teste de integração com dados sintéticos.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "Mocks isolam lógica, mas não comprovam IAM nem integração real. O teste precisa da implantação controlada e deve limpar apenas o que ele próprio criou."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Definir a operação esperada e preparar um ambiente de teste isolado."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Implantar o handler e configurar suas permissões e dependências nesse ambiente."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Executar chamadas com dados sintéticos e conferir os efeitos reais no DynamoDB."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Registrar resultados e limpar somente os recursos e dados criados pelo teste."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "Mocks isolam lógica, mas não comprovam IAM nem integração real. O teste precisa da implantação controlada e deve limpar apenas o que ele próprio criou."
+            }
+          }
+        ]
       }
     },
     {
@@ -63694,6 +66781,185 @@ window.DVA_TRANSLATIONS.pt={
               "Dead-letter queue e redrive. Atende ao requisito: Separa mensagens problemáticas para investigação e recuperação; não corrige automaticamente o motivo da falha."
             ]
           },
+          {
+            "id": "module-plan",
+            "title": "Roteiro do módulo · Projeto integrado e revisão Developer",
+            "problem": "Um checkout receberá uma versão que altera dados persistidos. Ordene uma entrega que preserve a possibilidade de voltar ao código anterior.",
+            "assumptions": "",
+            "defaultMode": "order",
+            "availableModes": [
+              "order"
+            ],
+            "candidates": [],
+            "sources": [
+              "plan-source"
+            ],
+            "explanation": [
+              "A compatibilidade deve existir antes da entrega. Só redirecionar tráfego não recupera um schema incompatível; o teste anterior precisa comprovar o caminho de retorno."
+            ],
+            "ordering": {
+              "steps": [
+                {
+                  "id": "step-1",
+                  "text": "Definir um contrato de dados compatível com a versão anterior e a nova."
+                },
+                {
+                  "id": "step-2",
+                  "text": "Testar as duas versões com os dados no formato planejado."
+                },
+                {
+                  "id": "step-3",
+                  "text": "Liberar gradualmente a nova versão e acompanhar métricas de negócio e erros."
+                },
+                {
+                  "id": "step-4",
+                  "text": "Se os critérios de falha ocorrerem, retornar ao código anterior e verificar a leitura dos dados."
+                }
+              ],
+              "initialOrder": [
+                "step-4",
+                "step-2",
+                "step-1",
+                "step-3"
+              ],
+              "constraints": [
+                [
+                  "step-1",
+                  "step-2"
+                ],
+                [
+                  "step-2",
+                  "step-3"
+                ],
+                [
+                  "step-3",
+                  "step-4"
+                ]
+              ],
+              "explanation": "A compatibilidade deve existir antes da entrega. Só redirecionar tráfego não recupera um schema incompatível; o teste anterior precisa comprovar o caminho de retorno."
+            }
+          }
+        ]
+      },
+      "decisionGuide": {
+        "id": "developer-guide-18-v1",
+        "language": "pt",
+        "labels": {
+          "title": "Como decidir neste projeto",
+          "context": "Explore o requisito",
+          "goal": "Requisito em destaque",
+          "effect": "Por que a prioridade muda",
+          "paths": "Compare o papel de cada caminho",
+          "priority": "Prioridade neste contexto",
+          "note": "Os caminhos abaixo não são necessariamente excludentes. Compare qual deles atua diretamente no requisito em destaque e quais atendem a outras partes do projeto.",
+          "process": "Pratique o processo",
+          "processIntro": "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        },
+        "intro": "O checkout precisa tolerar repetições e novas versões. Compare proteger o efeito de uma solicitação com preservar a possibilidade de voltar ao código anterior.",
+        "paths": [
+          {
+            "id": "path-0",
+            "title": "Chave estável e escrita condicional",
+            "text": "Impede efeitos duplicados quando o mesmo pedido reaparece; um identificador novo por tentativa não reconhece repetições."
+          },
+          {
+            "id": "path-1",
+            "title": "Rollback com contrato de dados compatível",
+            "text": "Permite retornar ao código anterior sem perder leitura dos dados; reverter binário não desfaz schema destrutivo."
+          },
+          {
+            "id": "path-2",
+            "title": "Tracing distribuído e correlação",
+            "text": "Mostra o caminho e tempo de componentes de uma requisição; precisa propagar contexto e coletar telemetria."
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Projeto integrado e revisão Developer",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          }
+        ],
+        "contexts": [
+          {
+            "id": "initial",
+            "label": "Eventos repetidos",
+            "goal": "O mesmo pedido pode chegar novamente após timeout ou redelivery.",
+            "effect": "Uma chave estável e escrita condicional ajudam a impedir o efeito duplicado. Gerar um identificador novo em cada tentativa perde a ligação com a solicitação original.",
+            "priority": "path-0"
+          },
+          {
+            "id": "changed",
+            "label": "Voltar uma versão",
+            "goal": "A versão nova altera dados que ainda precisarão ser lidos pelo código anterior.",
+            "effect": "A decisão passa pelo contrato de dados compatível. Voltar o binário ou redirecionar tráfego não recupera automaticamente um schema destrutivo.",
+            "priority": "path-1"
+          }
+        ]
+      },
+      "decisionProcess": {
+        "id": "developer-process-18-v1",
+        "language": "pt",
+        "title": "Pratique o processo",
+        "introduction": [
+          "Agora organize as etapas de um processo deste módulo. Esta atividade trata da execução; a comparação acima trata da escolha do caminho."
+        ],
+        "pieces": [],
+        "sources": [
+          {
+            "id": "source-0",
+            "title": "AWS · Projeto integrado e revisão Developer",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          },
+          {
+            "id": "plan-source",
+            "title": "AWS · Roteiro do módulo",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+          }
+        ],
+        "scope": "module-decisions",
+        "verifiedAt": "2026-12-08",
+        "labels": {
+          "modes": {
+            "solution": "Escolher solução",
+            "order": "Ordenar etapas"
+          },
+          "modeGroup": "Como você quer praticar?",
+          "reasonPrompt": "Qual justificativa faz sentido neste cenário?",
+          "reasonCheck": "Conferir justificativa",
+          "reasonCorrect": "Justificativa adequada para este caso",
+          "reasonIncorrect": "Essa justificativa não atende ao caso",
+          "reasonMissing": "Escolha uma justificativa antes de conferir.",
+          "orderPrompt": "Organize o plano de verificação",
+          "orderInstructions": "Reorganize com Subir e Descer. Este roteiro tem dependências explícitas; não representa uma ordem universal para qualquer projeto.",
+          "up": "Subir",
+          "down": "Descer",
+          "orderCheck": "Conferir ordem",
+          "orderCorrect": "A sequência respeita as dependências deste roteiro.",
+          "orderIncorrect": "Revise as dependências indicadas antes de conferir novamente.",
+          "before": "precisa vir antes de",
+          "orderValid": "Primeiro delimite o problema. Confira os caminhos e as permissões antes de testar o conjunto; essas duas checagens podem ocorrer em qualquer ordem.",
+          "unknownOrderValid": "Primeiro obtenha os fatos, depois identifique as restrições. Só então compare caminhos e prepare uma validação controlada.",
+          "previousCase": "Atividade anterior",
+          "nextCase": "Próxima atividade",
+          "position": "Atividade {current} de {total}",
+          "yourChoice": "Sua escolha",
+          "correctChoice": "Resposta correta",
+          "correction": "Correção comentada",
+          "scenario": "Atividades deste módulo",
+          "solutionPrompt": "Qual solução atende diretamente ao requisito?",
+          "solutionCheck": "Ver correção",
+          "solutionCorrect": "Você acertou",
+          "solutionIncorrect": "Vamos revisar esta escolha",
+          "solutionMissing": "Escolha uma solução antes de conferir.",
+          "explanation": "Comparar as alternativas e ler a explicação"
+        },
+        "cases": [
           {
             "id": "module-plan",
             "title": "Roteiro do módulo · Projeto integrado e revisão Developer",
