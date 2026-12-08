@@ -103,7 +103,7 @@
     if (window[activeConfig.translationsGlobal]?.[language]) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script=document.createElement('script');
-      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-drag-cards':'20261105-selection-4'}`;
+      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-whole-card':'20261105-selection-4'}`;
       script.onload=()=>{window.applyEditorialFixes?.();window.applyMultipleResponseQuestions?.();window.applyAz104DidacticRevision?.();window.applyAz104CourseNarrative?.();window.applyAwsDidacticLayer?.();resolve();};
       script.onerror=()=>reject(new Error(`Unable to load language ${language}`));
       document.head.append(script);

@@ -2,8 +2,8 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dragBindings=new WeakMap();
 
-  // Pointer Events unify mouse, pen and long-press touch without blocking
-  // normal touch scrolling over the text of a card.
+  // Pointer Events handle mouse/pen. Non-blocking touch starts allow normal
+  // scrolling; only a held, activated card prevents subsequent touch moves.
   function bindOrderDrag(list,onDrop,announce=()=>{},holdMs=400) {
     const doc=list.ownerDocument,win=doc.defaultView;
     let gesture=null,timer=null,frame=null;
@@ -43,44 +43,60 @@
         g.preview.remove();g.row.classList.remove('atlas-drag-placeholder');list.classList.remove('is-reordering');doc.body.classList.remove('atlas-is-dragging');renumber();
         doc.documentElement.style.scrollBehavior=g.previousScrollBehavior;
       }
-      if(list.hasPointerCapture?.(g.pointerId))list.releasePointerCapture(g.pointerId);
+      if(g.pointerId!=null&&list.hasPointerCapture?.(g.pointerId))list.releasePointerCapture(g.pointerId);
       if(g.active&&commit&&JSON.stringify(ids())!==JSON.stringify(g.original))onDrop(ids(),g.row.dataset.atlasRow);
       else if(g.active)announce(commit?'unchanged':'cancel',g.row.dataset.atlasRow);
     };
     const down=event=>{
       if(gesture||event.isPrimary===false||event.button!==0)return;
-      const row=event.target.closest('[data-atlas-row]'),handle=event.target.closest('[data-atlas-drag]');
-      if(!row||!list.contains(row)||(!handle&&event.target.closest('button,a,input,select,textarea,summary')))return;
-      const touch=event.pointerType!=='mouse';
-      if(touch&&!handle)return;
+      if(event.pointerType==='touch')return;
+      const row=event.target.closest('[data-atlas-row]');
+      if(!row||!list.contains(row)||event.target.closest('button,a,input,select,textarea,summary'))return;
       event.preventDefault();
       gesture={row,pointerId:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,original:ids(),active:false};
       list.setPointerCapture(event.pointerId);
-      if(touch)timer=win.setTimeout(activate,holdMs);
     };
     const move=event=>{
       const g=gesture;if(!g||event.pointerId!==g.pointerId)return;
       g.x=event.clientX;g.y=event.clientY;
       if(!g.active){
         const distance=Math.hypot(g.x-g.startX,g.y-g.startY);
-        if(event.pointerType==='mouse'&&distance>=6)activate();
-        else if(event.pointerType!=='mouse'&&distance>10){finish(false);return;}
+        if(distance>=6)activate();
       }
       if(g.active){event.preventDefault();reorderAt(g.y);}
     };
     const up=event=>{if(event.pointerId===gesture?.pointerId)finish(true);};
     const cancel=event=>{if(event.pointerId===gesture?.pointerId)finish(false);};
+    const touchStart=event=>{
+      if(gesture){if(event.touches.length>1)finish(false);return;}
+      if(event.touches.length!==1)return;
+      const row=event.target.closest('[data-atlas-row]');
+      if(!row||!list.contains(row)||event.target.closest('button,a,input,select,textarea,summary'))return;
+      const point=event.touches[0];
+      gesture={row,pointerId:null,touchId:point.identifier,x:point.clientX,y:point.clientY,startX:point.clientX,startY:point.clientY,original:ids(),active:false};
+      timer=win.setTimeout(activate,holdMs);
+    };
+    const touchMove=event=>{
+      const g=gesture;if(g?.touchId==null)return;
+      if(event.touches.length!==1){finish(false);return;}
+      const point=[...event.touches].find(item=>item.identifier===g.touchId);if(!point)return;
+      g.x=point.clientX;g.y=point.clientY;
+      if(!g.active&&Math.hypot(g.x-g.startX,g.y-g.startY)>10){finish(false);return;}
+      if(g.active){if(event.cancelable===false){finish(false);return;}event.preventDefault();reorderAt(g.y);}
+    };
+    const touchEnd=event=>{if(gesture?.touchId!=null&&[...event.changedTouches].some(point=>point.identifier===gesture.touchId))finish(true);};
+    const touchCancel=()=>{if(gesture?.touchId!=null)finish(false);};
     const key=event=>{
       if(event.key==='Escape'&&gesture){event.preventDefault();finish(false);return;}
-      const handle=event.target.closest?.('[data-atlas-drag]');if(!handle||!list.contains(handle))return;
-      const row=handle.closest('[data-atlas-row]'),order=ids(),from=order.indexOf(row.dataset.atlasRow);
+      const row=event.target.closest?.('[data-atlas-row]');if(!row||!list.contains(row))return;
+      const order=ids(),from=order.indexOf(row.dataset.atlasRow);
       const to=event.key==='ArrowUp'?from-1:event.key==='ArrowDown'?from+1:event.key==='Home'?0:event.key==='End'?order.length-1:from;
       if(to===from||to<0||to>=order.length)return;
       event.preventDefault();order.splice(to,0,order.splice(from,1)[0]);onDrop(order,row.dataset.atlasRow);
     };
-    const menu=event=>{if(event.target.closest('[data-atlas-drag]'))event.preventDefault();};
+    const menu=event=>{if(event.target.closest('[data-atlas-row]'))event.preventDefault();};
     const blur=()=>finish(false);
-    const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancel,lostpointercapture:cancel,contextmenu:menu};
+    const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancel,lostpointercapture:cancel,touchstart:touchStart,touchmove:touchMove,touchend:touchEnd,touchcancel:touchCancel,contextmenu:menu};
     for(const [name,handler] of Object.entries(events))list.addEventListener(name,handler,{passive:false});
     doc.addEventListener('keydown',key);win.addEventListener('blur',blur);
     return ()=>{finish(false);for(const [name,handler] of Object.entries(events))list.removeEventListener(name,handler);doc.removeEventListener('keydown',key);win.removeEventListener('blur',blur);};
@@ -169,7 +185,7 @@
     const step=id=>task.steps.find(item=>item.id===id);
     const feedback=`<div class="atlas-feedback" role="status"><h4>${escape(result.valid?l.orderCorrect:l.orderIncorrect)}</h4>${result.violations.map(([before,after])=>`<p><strong>${escape(step(before).text)}</strong> ${escape(l.before)} <strong>${escape(step(after).text)}</strong></p>`).join('')}<p>${escape(task.explanation)}</p></div>`;
     const hintId=atlas.id+'-'+scenario.id+'-drag-hint';
-    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p id="${escape(hintId)}">${escape(l.dragInstructions)}</p><p class="muted">${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" tabindex="-1"><span class="atlas-order-number" aria-hidden="true">${i+1}</span><button type="button" class="atlas-drag-handle" data-atlas-drag aria-label="${escape(l.drag+': '+step(id).text)}" aria-describedby="${escape(hintId)}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="7" r="1.5"/><circle cx="10" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="10" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/></svg></button><p>${escape(step(id).text)}</p></li>`).join('')}</ol><p class="sr-only" role="status" aria-live="polite" data-atlas-drag-status></p><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
+    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p id="${escape(hintId)}">${escape(l.dragInstructions)}</p><p class="muted">${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" data-atlas-drag tabindex="0" aria-label="${escape(l.drag+': '+step(id).text)}" aria-describedby="${escape(hintId)}" aria-keyshortcuts="ArrowUp ArrowDown Home End"><span class="atlas-order-number" aria-hidden="true">${i+1}</span><p>${escape(step(id).text)}</p></li>`).join('')}</ol><p class="sr-only" role="status" aria-live="polite" data-atlas-drag-status></p><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
   }
 
   function render(atlas, record) {
@@ -257,7 +273,7 @@
       dragBindings.set(container,bindOrderDrag(list,(order,id)=>{
         if(!validOrder(scenario.ordering,order))return;
         current.order=order;current.orderReviewed=false;save();mount(container,atlas,record,save);
-        container.querySelector(`[data-atlas-row="${id}"] [data-atlas-drag]`).focus();
+        container.querySelector(`[data-atlas-row="${id}"]`).focus();
         container.querySelector('[data-atlas-drag-status]').textContent=atlas.labels.dragMoved.replace('{position}',order.indexOf(id)+1).replace('{total}',order.length);
       },announce));
     }
