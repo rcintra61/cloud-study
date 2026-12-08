@@ -169,7 +169,7 @@
     const step=id=>task.steps.find(item=>item.id===id);
     const feedback=`<div class="atlas-feedback" role="status"><h4>${escape(result.valid?l.orderCorrect:l.orderIncorrect)}</h4>${result.violations.map(([before,after])=>`<p><strong>${escape(step(before).text)}</strong> ${escape(l.before)} <strong>${escape(step(after).text)}</strong></p>`).join('')}<p>${escape(task.explanation)}</p></div>`;
     const hintId=atlas.id+'-'+scenario.id+'-drag-hint';
-    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p id="${escape(hintId)}">${escape(l.dragInstructions)}</p><p class="muted">${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" tabindex="-1"><button type="button" class="atlas-drag-handle" data-atlas-drag aria-label="${escape(l.drag+': '+step(id).text)}" aria-describedby="${escape(hintId)}"><span aria-hidden="true">⠿</span><span class="atlas-order-number" aria-hidden="true">${i+1}</span></button><p>${escape(step(id).text)}</p><div class="atlas-order-actions"><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="up" aria-label="${escape(l.up+': '+step(id).text)}" ${i===0?'disabled':''}>${escape(l.up)}</button><button type="button" class="btn btn-light" data-atlas-step="${escape(id)}" data-atlas-move="down" aria-label="${escape(l.down+': '+step(id).text)}" ${i===order.length-1?'disabled':''}>${escape(l.down)}</button></div></li>`).join('')}</ol><p class="sr-only" role="status" aria-live="polite" data-atlas-drag-status></p><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
+    return `<section class="atlas-options"><h4>${escape(l.orderPrompt)}</h4><p id="${escape(hintId)}">${escape(l.dragInstructions)}</p><p class="muted">${escape(l.orderInstructions)}</p><ol class="atlas-order" role="list">${order.map((id,i)=>`<li data-atlas-row="${escape(id)}" tabindex="-1"><span class="atlas-order-number" aria-hidden="true">${i+1}</span><button type="button" class="atlas-drag-handle" data-atlas-drag aria-label="${escape(l.drag+': '+step(id).text)}" aria-describedby="${escape(hintId)}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="7" r="1.5"/><circle cx="10" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="10" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/></svg><span>${escape(l.dragLabel)}</span></button><p>${escape(step(id).text)}</p></li>`).join('')}</ol><p class="sr-only" role="status" aria-live="polite" data-atlas-drag-status></p><button type="button" class="btn btn-primary" data-atlas-order-check>${escape(l.orderCheck)}</button><div>${saved.orderReviewed?feedback:''}</div></section>`;
   }
 
   function render(atlas, record) {
@@ -251,13 +251,6 @@
       save();mount(container,atlas,record,save);
       container.querySelector('[data-atlas-reason-feedback] .atlas-feedback')?.focus();
     };
-    container.querySelectorAll('[data-atlas-move]').forEach(button=>button.onclick=()=>{
-      const id=button.dataset.atlasStep,index=current.order.indexOf(id),next=index+(button.dataset.atlasMove==='up'?-1:1);
-      if(index<0||next<0||next>=current.order.length)return;
-      [current.order[index],current.order[next]]=[current.order[next],current.order[index]];
-      current.orderReviewed=false;save();mount(container,atlas,record,save);
-      container.querySelector(`[data-atlas-row="${id}"]`).focus();
-    });
     const list=container.querySelector('.atlas-order');
     if(list){
       const announce=kind=>{const target=container.querySelector('[data-atlas-drag-status]');if(target)target.textContent=atlas.labels[kind==='start'?'dragStarted':kind==='cancel'?'dragCancelled':'dragUnchanged'];};
