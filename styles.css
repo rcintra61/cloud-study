@@ -837,3 +837,6 @@ body.dark .cost-box { background: rgba(217,119,6,.08); color: #ffd09b; border-co
   .topbar { padding-top: env(safe-area-inset-top); }
   .view { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
+.theory-chapter { margin: 1.4rem 0 1rem; padding: 1.25rem; border-left: 3px solid var(--accent); background: var(--surface, transparent); border-radius: 0 .65rem .65rem 0; }
+.theory-chapter h3 { margin: 0 0 .8rem; font-size: 1.2rem; }
+.theory-chapter p { max-width: 78ch; margin: .75rem 0; line-height: 1.8; color: inherit; }

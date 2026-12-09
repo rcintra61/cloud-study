@@ -5,7 +5,8 @@
   window.applyAz104CourseNarrative?.();
   window.applyAwsDidacticLayer?.();
   const courseCatalog=window.COURSE_CATALOG||{};
-  let activeCourseId=location.hash.replace('#','');
+  const resolveCourseId=id=>id==='aws-dva-c03'?'aws-dva-c02':id;
+  let activeCourseId=resolveCourseId(location.hash.replace('#',''));
   if(!courseCatalog[activeCourseId])activeCourseId=null;
   let activeConfig=courseCatalog[activeCourseId||'aws-saa-c03'];
   let STORE_KEY=activeConfig.storeKey;
@@ -103,7 +104,7 @@
     if (window[activeConfig.translationsGlobal]?.[language]) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script=document.createElement('script');
-      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-whole-card':'20261105-selection-4'}`;
+      script.src=`${activeConfig.packPrefix}${language}.js?v=${activeConfig.id==='aws-dva-c02'?'20261208-dva-c03-theory':'20261105-selection-4'}`;
       script.onload=()=>{window.applyEditorialFixes?.();window.applyMultipleResponseQuestions?.();window.applyAz104DidacticRevision?.();window.applyAz104CourseNarrative?.();window.applyAwsDidacticLayer?.();resolve();};
       script.onerror=()=>reject(new Error(`Unable to load language ${language}`));
       document.head.append(script);
@@ -114,7 +115,7 @@
 
   function renderCourseCatalog(){activeCourseId=null;history.replaceState(null,'',location.pathname);appShell.hidden=true;courseCatalogView.hidden=false;document.title='Cloud Certification Study Platform';courseCatalogView.innerHTML=`<div class="catalog-inner"><div class="catalog-eyebrow">Cloud Certification Study Platform</div><h1>${t('chooseCertification')}</h1><p>${t('chooseCertificationText')}</p><div class="course-card-grid">${Object.values(courseCatalog).map(config=>{const localized=config.localized?.[state.language]||config.localized?.pt||config;return `<button class="course-choice" data-course-choice="${config.id}" style="--provider:${config.color}"><img class="course-logo" src="${escapeHtml(config.logo)}" alt="${escapeHtml(config.provider)}"/><span class="course-provider">${escapeHtml(config.provider)}</span><strong>${escapeHtml(config.code)}</strong><h2>${escapeHtml(localized.title||config.title)}</h2><p>${escapeHtml(localized.subtitle||config.subtitle)}</p><i>${t('openCourse')} →</i></button>`;}).join('')}</div></div>`;courseCatalogView.querySelectorAll('[data-course-choice]').forEach(button=>button.onclick=()=>selectCourse(button.dataset.courseChoice));}
 
-  async function selectCourse(id){if(!courseCatalog[id])return;activeCourseId=id;activeConfig=courseCatalog[id];STORE_KEY=activeConfig.storeKey;EXAM_DURATION_SECONDS=activeConfig.durationSeconds;EXAM_BLUEPRINT=activeConfig.blueprint;history.replaceState(null,'',`#${id}`);state=loadState();if(!activeConfig.availableLanguages.includes(state.language))state.language='pt';await loadLanguagePack(state.language);COURSE=courseForLanguage(state.language);courseCatalogView.hidden=true;appShell.hidden=false;currentView='dashboard';currentModuleId=null;syncCourseIdentity();applyStaticTranslations();applyTheme();renderNav();updateTopProgress();updateReviewBadge();renderDashboard();}
+  async function selectCourse(id){id=resolveCourseId(id);if(!courseCatalog[id])return;activeCourseId=id;activeConfig=courseCatalog[id];STORE_KEY=activeConfig.storeKey;EXAM_DURATION_SECONDS=activeConfig.durationSeconds;EXAM_BLUEPRINT=activeConfig.blueprint;history.replaceState(null,'',`#${activeConfig.route||id}`);state=loadState();if(!activeConfig.availableLanguages.includes(state.language))state.language='pt';await loadLanguagePack(state.language);COURSE=courseForLanguage(state.language);courseCatalogView.hidden=true;appShell.hidden=false;currentView='dashboard';currentModuleId=null;syncCourseIdentity();applyStaticTranslations();applyTheme();renderNav();updateTopProgress();updateReviewBadge();renderDashboard();}
 
   async function changeLanguage(language) {
     if (!['pt','en','es'].includes(language)||!activeConfig.availableLanguages.includes(language)) return;
@@ -262,7 +263,8 @@
         <button class="btn btn-light" data-check-lesson="${escapeHtml(String(checkKey))}">${t('checkAnswer')}</button>
         <div class="explanation" id="lesson-exp-${escapeHtml(String(checkKey))}"></div>
       </div>` : '';
-    return `${narrative}${glossary}${didacticMap}<div class="lesson-deep-detail">${lesson.didacticMap?'':`<p>${escapeHtml(lesson.text)}</p>`}${paragraphs}${sections}${example}${comparisons}${check}${tips}</div>`;
+    const source=lesson.source?.startsWith('https://docs.aws.amazon.com/')?`<p class="official-references"><a href="${escapeHtml(lesson.source)}" target="_blank" rel="noopener noreferrer">${t('officialReferences')}</a></p>`:'';
+    return `${narrative}${glossary}${didacticMap}<div class="lesson-deep-detail">${lesson.didacticMap?'':`<p>${escapeHtml(lesson.text)}</p>`}${paragraphs}${sections}${example}${comparisons}${check}${tips}${source}</div>`;
   }
 
   function checkLessonAnswer(m, key) {
@@ -797,7 +799,7 @@
     const body = el('moduleBody');
     if (currentTab === 'map' && !m.mindMap?.branches?.length) currentTab = 'study';
     if (currentTab === 'study') {
-      const orderedStudy = m.study
+      const orderedStudy = m.theorySections ? m.theorySections.flatMap(chapter=>chapter.indexes.map((index,i)=>({lesson:m.studyPresentation?.[index]||m.study[index],index,chapter,chapterStart:i===0}))) : m.study
         .map((lesson, index) => ({ lesson, index }))
         .sort((a, b) => ({foundation:0,mastery:1,operations:2,practice:3}[a.lesson.learningStage] ?? 1) - ({foundation:0,mastery:1,operations:2,practice:3}[b.lesson.learningStage] ?? 1));
       const studyStages = [...new Set(orderedStudy.map(({lesson}) => lesson.learningStageLabel).filter(Boolean))];
@@ -815,7 +817,7 @@
           <h2>${t('mainLesson')}</h2>
           <p>${t('mainLessonText')}</p>
           <div class="lesson-list">
-            ${orderedStudy.map(({lesson:s,index:i},displayIndex)=>`${displayIndex===0||orderedStudy[displayIndex-1].lesson.learningStage!==s.learningStage?`<div class="lesson-stage"><span>${escapeHtml(s.learningStageLabel||t('fullLesson'))}</span></div>`:''}<details class="lesson-card ${s.depth === 'deep' ? 'lesson-card-deep' : ''}" ${displayIndex===0?'open':''}>
+            ${orderedStudy.map(({lesson:s,index:i,chapter,chapterStart},displayIndex)=>`${chapterStart?`<section class="theory-chapter"><h3>${escapeHtml(chapter.title)}</h3>${chapter.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</section>`:!chapter&&(displayIndex===0||orderedStudy[displayIndex-1].lesson.learningStage!==s.learningStage)?`<div class="lesson-stage"><span>${escapeHtml(s.learningStageLabel||t('fullLesson'))}</span></div>`:''}<details class="lesson-card ${s.depth === 'deep' ? 'lesson-card-deep' : ''}" ${displayIndex===0?'open':''}>
               <summary>
                 <span class="lesson-number">${s.depth === 'deep' ? t('fullLesson') : t('topic', { number: String(displayIndex+1).padStart(2,'0') })}</span>
                 <strong>${escapeHtml(s.title)}</strong>

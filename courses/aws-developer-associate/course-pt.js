@@ -2,10 +2,10 @@
 window.DVA_TRANSLATIONS=window.DVA_TRANSLATIONS||{};
 window.DVA_TRANSLATIONS.pt={
   "id": "aws-dva-c02",
-  "title": "AWS Certified Developer – Associate (DVA-C02)",
-  "version": "DVA-C02 • revisão pedagógica • 18/11/2026",
+  "title": "AWS Certified Developer – Associate (DVA-C03)",
+  "version": "DVA-C03 · teoria integrada · 08/12/2026",
   "flashcardLabels": {
-    "coverage": "DVA-C02 · serviços e desenvolvimento",
+    "coverage": "DVA-C03 · serviços e desenvolvimento",
     "title": "Flashcards Developer",
     "intro": "Recorde a função do serviço e o mecanismo que resolve o problema. Use os tópicos para estudar em grupos pequenos."
   },
@@ -13,22 +13,22 @@ window.DVA_TRANSLATIONS.pt={
     {
       "id": "1",
       "title": "Desenvolvimento com serviços AWS",
-      "description": "DVA-C02 · 32%"
+      "description": "DVA-C03 · 30%"
     },
     {
       "id": "2",
       "title": "Segurança",
-      "description": "DVA-C02 · 26%"
+      "description": "DVA-C03 · 26%"
     },
     {
       "id": "3",
-      "title": "Implantação",
-      "description": "DVA-C02 · 24%"
+      "title": "Testes e implantação",
+      "description": "DVA-C03 · 22%"
     },
     {
       "id": "4",
       "title": "Diagnóstico e otimização",
-      "description": "DVA-C02 · 18%"
+      "description": "DVA-C03 · 22%"
     }
   ],
   "modules": [
@@ -39,7 +39,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "SDKs, APIs e código resiliente",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.1"
       ],
       "summary": "O SDK transforma operações do serviço em chamadas da linguagem, incluindo assinatura e serialização. Crie o cliente para o serviço e a Região corretos. Uma chamada sintaticamente válida ainda pode falhar por identidade, permissão ou estado do recurso; registre o identificador da requisição para investigar.",
@@ -162,6 +162,26 @@ window.DVA_TRANSLATIONS.pt={
               ]
             }
           ]
+        },
+        {
+          "id": "dva-c03-ai-development",
+          "depth": "deep",
+          "title": "IA no desenvolvimento: da especificação à revisão",
+          "text": "Uma ferramenta como Amazon Q Developer pode ajudar a explicar código, gerar uma implementação ou propor refatoração. Comece descrevendo entradas, saídas, restrições e comportamentos de falha. Pedir apenas uma função que funciona deixa decisões importantes implícitas. Uma especificação de criação de pedidos deve incluir autorização por cliente, validação de quantidade e efeito de uma repetição.",
+          "paragraphs": [
+            "O código sugerido é uma proposta. Revise APIs, dependências, permissões e tratamento de dados; execute testes independentes da implementação gerada. Se a ferramenta sugerir uma policy ampla para eliminar AccessDenied, compare a ação e o recurso realmente necessários. Não envie secrets ou dados de produção como contexto. A responsabilidade por segurança e comportamento continua com quem integra a mudança."
+          ],
+          "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+        },
+        {
+          "id": "dva-c03-ai-integration",
+          "depth": "deep",
+          "title": "Integrar IA como uma dependência da aplicação",
+          "text": "Amazon Bedrock permite chamar modelos gerenciados por APIs. A aplicação prepara a solicitação, autentica a chamada e interpreta a resposta, como em qualquer dependência externa. APIs como Converse oferecem uma interface de conversação para modelos compatíveis. Escolha o modelo pelo formato, capacidade, latência e custo necessários; não suponha que todas as opções aceitem os mesmos parâmetros.",
+          "paragraphs": [
+            "Em um resumo de pedidos, obtenha primeiro os registros autorizados e envie somente campos necessários. Defina limites de entrada, timeout e tratamento de erro. Texto produzido pelo modelo pode conter erro ou instruções maliciosas reproduzidas de uma fonte; valide o formato antes de usá-lo em código. Resumir informação não concede ao modelo autorização para alterar pedidos."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
         }
       ],
       "decisions": [
@@ -1705,6 +1725,18 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AWS Documentation",
           "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -1750,6 +1782,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "DTO",
           "definition": "Data Transfer Object — Objeto de transferência de dados entre camadas"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
         }
       ],
       "decisionExercises": {
@@ -2258,7 +2294,53 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Chamadas, credenciais e contratos",
+          "paragraphs": [
+            "Pense em uma aplicação que recebe pedidos. Para gravar um pedido, ela precisa transformar seus dados em uma requisição, provar quem está chamando e interpretar o resultado. O SDK organiza essa conversa com as APIs AWS; ele não decide quais campos são válidos nem quais pedidos o cliente pode consultar. Primeiro entenda esse contrato. Depois acompanhe credenciais, Região, serialização e resposta como partes da mesma chamada.",
+            "Um timeout significa que a aplicação não recebeu confirmação a tempo, não que a gravação certamente falhou. Se repetir a chamada puder cobrar duas vezes, um retry precisa vir acompanhado de idempotência: a mesma operação lógica deve produzir um único efeito. Backoff espaça novas tentativas e jitter distribui esses intervalos; nenhum dos dois impede uma cobrança duplicada. Separe falha recuperável, resultado incerto e entrada inválida antes de escolher o tratamento."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            8,
+            13,
+            15
+          ]
+        },
+        {
+          "title": "Falhas, retries e idempotência",
+          "paragraphs": [],
+          "indexes": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Desenvolvimento assistido e integração de IA",
+          "paragraphs": [],
+          "indexes": [
+            3,
+            7,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            17
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1",
+        "2.1"
+      ]
     },
     {
       "id": "02",
@@ -2267,7 +2349,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "IAM, STS e autenticação de aplicações",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "2.1"
       ],
       "summary": "Autenticação responde quem está fazendo a solicitação; autorização decide se essa identidade pode executar a ação no recurso, considerando o contexto. Senha, MFA e chaves ajudam a autenticar. Políticas definem permissões. Estar autenticado não significa estar autorizado.",
@@ -2788,6 +2870,26 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/STS/latest/APIReference/API_DecodeAuthorizationMessage.html"
+        },
+        {
+          "id": "dva-c03-ai-access",
+          "depth": "deep",
+          "title": "Acesso a modelos: identidade, recurso e operação",
+          "text": "Acesso a um serviço de IA tem controles distintos: disponibilidade e habilitação do modelo, requisitos do provedor quando aplicáveis e autorização IAM da operação. Uma role autorizada a ler S3 não recebe automaticamente permissão de inferência. Identifique o principal e a API, como InvokeModel ou Converse, e confira as permissões exigidas por esse caminho.",
+          "paragraphs": [
+            "Restrinja o acesso aos modelos e recursos aprovados, incluindo inference profiles quando usados. O usuário do aplicativo pode chamar apenas o backend; não precisa receber credenciais AWS para conversar com o modelo. Se houver negação, investigue a policy e as condições antes de ampliar acesso. Autorizar inferência também não concede acesso a todos os documentos de clientes."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+        },
+        {
+          "id": "dva-c03-ai-agents",
+          "depth": "deep",
+          "title": "Agentes: ferramentas com limites e aprovação",
+          "text": "Um agente combina respostas de modelo com ferramentas que podem ler ou alterar sistemas. A ferramenta é uma API ou função com permissões reais, não apenas texto. Separe a role usada pelo serviço da autorização de negócio aplicada por cada ferramenta. Um agente que consulta pedidos deve receber apenas os dados do cliente autenticado, com isolamento entre sessões.",
+          "paragraphs": [
+            "Para cancelar uma compra ou efetuar outro efeito sensível, valide argumentos no backend e exija aprovação humana quando a política determinar. Vincule a aprovação à ação e aos parâmetros concretos; texto anterior na conversa não é autorização ilimitada. Registre identificador e resultado sem persistir secrets. Se uma ferramenta falhar, repetir exige idempotência para não duplicar o efeito."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
         }
       ],
       "decisions": [
@@ -7364,6 +7466,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AccessDenied: localizar a permissão que realmente falta",
           "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_DecodeAuthorizationMessage.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -8259,7 +8369,271 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {
+        "15": {
+          "depth": "deep",
+          "title": "Autenticação, autorização e tipos de identidade",
+          "text": "IAM responde a duas perguntas diferentes: quem está fazendo a requisição e o que essa identidade pode fazer. Autenticação comprova a identidade; autorização avalia políticas contra ação, recurso e contexto.",
+          "paragraphs": [
+            "O root user pertence à conta e possui poderes que não devem ser usados no trabalho diário. Pessoas devem usar federação e credenciais temporárias sempre que possível. Workloads devem usar IAM roles associadas ao serviço de compute, evitando access keys gravadas em código, AMIs ou arquivos.",
+            "Um IAM user possui credenciais de longo prazo e pode representar pessoa ou caso legado. Um IAM role não possui credenciais permanentes: ele é assumido por um principal autorizado e o AWS STS emite uma sessão temporária com expiração."
+          ],
+          "sections": [
+            {
+              "title": "Escolha de identidade",
+              "bullets": [
+                "Pessoa da força de trabalho: IAM Identity Center ou federação com IdP.",
+                "Aplicação em EC2, Lambda, ECS ou EKS: role apropriada ao workload.",
+                "Acesso cross-account: role na conta de destino com trust policy.",
+                "Root: somente tarefas que realmente o exigem, protegido e monitorado."
+              ]
+            },
+            {
+              "title": "Credenciais temporárias",
+              "paragraphs": [
+                "Sessões reduzem a janela de exposição e podem carregar atributos, MFA e session policy. Rotação ocorre pelo mecanismo do serviço; a aplicação deve buscar credenciais no provider chain, não copiar tokens."
+              ],
+              "bullets": [
+                "Access key ID, secret access key e session token compõem as credenciais temporárias.",
+                "Expiração exige renovação.",
+                "Permissões continuam limitadas pelas políticas aplicáveis."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Aplicação EC2 acessa um bucket",
+            "context": "O código contém uma access key de um IAM user para gravar objetos no S3.",
+            "analysis": "A chave é duradoura, pode vazar em repositório ou imagem e exige rotação manual. A instância pode receber credenciais temporárias por instance profile.",
+            "decision": "Criar role com menor privilégio, associá-la à instância e remover/revogar a chave estática."
+          },
+          "comparisons": [
+            {
+              "title": "IAM user vs. role",
+              "text": "User pode possuir credenciais permanentes; role é assumida e produz sessão temporária."
+            },
+            {
+              "title": "Política de permissão contra política de confiança",
+              "text": "Permission policy define ações da role; trust policy define quem pode assumi-la."
+            }
+          ],
+          "examTips": [
+            "Para aplicações executadas na AWS, prefira IAM roles a access keys permanentes armazenadas no código ou na configuração.",
+            "MFA fortalece autenticação, mas não concede permissões ausentes.",
+            "Cross-account geralmente exige confiança no destino e permissão do principal de origem."
+          ]
+        },
+        "16": {
+          "depth": "deep",
+          "title": "Anatomia de políticas IAM e menor privilégio",
+          "text": "Uma policy JSON contém statements com Effect, Action, Resource e condições opcionais; identity policies não usam Principal porque já estão anexadas a uma identidade. Resource policies normalmente declaram quem é o Principal.",
+          "paragraphs": [
+            "Action descreve a operação da API, Resource usa ARN quando a ação permite escopo por recurso e Condition restringe o contexto. Nem toda ação suporta todos os resource ARNs ou condition keys; em produção, confirme a Service Authorization Reference.",
+            "Menor privilégio não significa criar políticas impossíveis de operar. Comece com o acesso necessário, observe uso, refine recursos e condições e remova permissões não utilizadas. Wildcards podem ser aceitáveis quando a API não suporta granularidade, mas devem ser justificados e compensados."
+          ],
+          "sections": [
+            {
+              "title": "Condições frequentes",
+              "bullets": [
+                "aws:PrincipalOrgID restringe principals à organização.",
+                "aws:SourceAccount e aws:SourceArn ajudam a restringir chamadas entre serviços e a mitigar confused deputy (uso indevido da autorização de um intermediário).",
+                "aws:MultiFactorAuthPresent condiciona operações sensíveis.",
+                "Tags podem apoiar ABAC quando governança impede alteração indevida das tags."
+              ]
+            },
+            {
+              "title": "ARN e escopo",
+              "paragraphs": [
+                "Diferencie bucket de objetos: permissões de listar usam ARN do bucket, enquanto operações de objeto usam o caminho de objetos. Uma policy pode exigir ambos conforme o fluxo."
+              ],
+              "bullets": [
+                "Evite Resource '*' quando a ação aceita ARN específico.",
+                "Separe leitura, escrita e administração.",
+                "Use condições para contexto que o ARN não expressa."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Upload permitido, listagem negada",
+            "context": "Uma aplicação tem s3:PutObject em arn:aws:s3:::dados/* e consegue enviar arquivos, mas não listar o bucket.",
+            "analysis": "ListBucket é uma ação no recurso bucket, não nos objetos. PutObject não implica listar.",
+            "decision": "Adicionar somente s3:ListBucket no ARN do bucket se a aplicação realmente precisar; não conceder s3:* por conveniência."
+          },
+          "comparisons": [
+            {
+              "title": "RBAC vs. ABAC",
+              "text": "RBAC associa permissões a funções; ABAC usa atributos/tags para escalar regras, dependendo de governança forte dos atributos."
+            },
+            {
+              "title": "Política gerenciada vs. inline",
+              "text": "Managed pode ser reutilizada e versionada; inline tem relação exclusiva com uma identidade e é removida com ela."
+            }
+          ],
+          "examTips": [
+            "Resource e Action precisam corresponder ao tipo de recurso suportado.",
+            "Uma condição restringe um Allow; ela não cria permissão sozinha.",
+            "Least privilege é decisão contínua baseada em necessidade e evidência."
+          ]
+        },
+        "19": {
+          "depth": "deep",
+          "title": "SAML, OIDC, OAuth 2.0 e AWS STS",
+          "text": "Federação confia numa identidade autenticada por outro sistema. SAML 2.0 é comum em SSO empresarial; OIDC adiciona identidade sobre OAuth 2.0 e usa tokens JSON; OAuth 2.0 delega autorização a APIs, não é sozinho um protocolo de autenticação.",
+          "paragraphs": [
+            "AWS STS emite credenciais temporárias. AssumeRole é usado por principals AWS; AssumeRoleWithSAML aceita assertion SAML; AssumeRoleWithWebIdentity aceita token de provedor compatível, embora serviços como Identity Center e Cognito abstraiam fluxos comuns.",
+            "Tokens de aplicação e credenciais AWS não são a mesma coisa. Um JWT pode autorizar uma API. Para chamar diretamente S3/DynamoDB com AWS Signature Version 4, o cliente precisa de credenciais AWS temporárias, por exemplo via Cognito identity pool."
+          ],
+          "sections": [
+            {
+              "title": "Elementos de confiança",
+              "bullets": [
+                "IdP autentica e emite assertion/token.",
+                "O serviço que recebe o token valida emissor, audience (destinatário), assinatura e validade temporal.",
+                "Claims/attributes são mapeados para grupos, roles ou autorização.",
+                "STS emite sessão limitada pela role e políticas aplicáveis."
+              ]
+            },
+            {
+              "title": "Cuidados com tokens",
+              "bullets": [
+                "Validar assinatura usando chaves do issuer.",
+                "Validar issuer, audience/client, expiração e uso do token.",
+                "Não usar ID token como access token por conveniência.",
+                "Evitar registrar tokens ou assertions em logs."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Portal corporativo acessa AWS",
+            "context": "A empresa já autentica funcionários num IdP SAML e quer evitar novos diretórios.",
+            "analysis": "Criar IAM users duplica ciclo de vida. Federação transforma a assertion confiável em sessão temporária com role/permission set adequado.",
+            "decision": "Integrar IdP ao IAM Identity Center, mapear grupos e controlar autorização por permission sets."
+          },
+          "comparisons": [
+            {
+              "title": "SAML vs. OIDC",
+              "text": "SAML usa assertions XML e é frequente em enterprise SSO; OIDC usa tokens JSON e é comum em aplicações modernas/web/mobile."
+            },
+            {
+              "title": "JWT vs. credencial STS",
+              "text": "JWT carrega claims para app/API; credencial STS assina chamadas às APIs AWS."
+            }
+          ],
+          "examTips": [
+            "OAuth delega acesso; OIDC fornece camada de identidade.",
+            "Credenciais STS expiram e incluem session token.",
+            "Não confunda autenticar usuário com autorizar chamadas diretas a serviços AWS."
+          ]
+        },
+        "20": {
+          "depth": "deep",
+          "title": "Amazon Cognito: user pools e identity pools",
+          "text": "Cognito atende identidade de clientes de aplicações web/mobile. User pool é diretório e authorization server que autentica usuários e emite tokens. Identity pool troca identidades confiáveis por credenciais AWS temporárias.",
+          "paragraphs": [
+            "User pool pode manter usuários próprios e federar provedores sociais, SAML ou OIDC. Seus ID/access tokens podem ser validados pela aplicação ou por authorizers compatíveis. Ele não precisa de identity pool se o cliente chama apenas uma API que usa os tokens.",
+            "Identity pool recebe token de user pool ou outro IdP e associa o usuário a IAM roles/atributos para chamar serviços AWS. Pode permitir guest access, mas a role não autenticada deve possuir escopo mínimo."
+          ],
+          "sections": [
+            {
+              "title": "Escolha pelo destino",
+              "bullets": [
+                "Cadastro, login e tokens JWT para uma API: user pool.",
+                "Acesso direto do cliente a S3 ou DynamoDB: identity pool para credenciais temporárias.",
+                "Ambos: user pool autentica, identity pool converte token em credenciais AWS.",
+                "Funcionários em contas AWS: Identity Center, não Cognito como padrão."
+              ]
+            },
+            {
+              "title": "Autorização",
+              "paragraphs": [
+                "Scopes e groups do user pool orientam acesso à API; IAM policies das roles do identity pool controlam APIs AWS. A separação evita conceder credenciais AWS quando um backend pode intermediar o acesso."
+              ],
+              "bullets": [
+                "Validar token e scopes no backend.",
+                "Mapear claims/atributos com governança.",
+                "Restringir prefixo S3 por identidade quando necessário."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Upload direto de fotos pelo aplicativo",
+            "context": "Usuários autenticados precisam enviar fotos ao próprio prefixo S3 sem passar os bytes pelo backend.",
+            "analysis": "User pool autentica, mas seus JWTs não assinam PutObject. Identity pool pode trocar o token por credenciais temporárias de uma role limitada ao prefixo do usuário.",
+            "decision": "Usar user pool + identity pool com policy/atributos que restrinjam cada identidade ao próprio caminho."
+          },
+          "comparisons": [
+            {
+              "title": "pool de usuários vs pool de identidade",
+              "text": "User pool emite tokens e mantém diretório; identity pool emite credenciais AWS temporárias."
+            },
+            {
+              "title": "Cognito vs. Identity Center",
+              "text": "Cognito é CIAM para clientes de apps; Identity Center é workforce e acesso multi-account/aplicações."
+            }
+          ],
+          "examTips": [
+            "JWT para API aponta para user pool.",
+            "Acesso direto a serviço AWS aponta para identity pool.",
+            "User e identity pools funcionam juntos ou separadamente."
+          ]
+        }
+      },
+      "theorySections": [
+        {
+          "title": "Identidades e credenciais temporárias",
+          "paragraphs": [
+            "No aplicativo de pedidos, fazer login comprova a identidade do cliente. Permitir que ele leia somente seus pedidos é outra decisão: autorização. IAM controla chamadas às APIs AWS; Cognito ajuda a autenticar clientes da aplicação; IAM Identity Center atende pessoas que trabalham nas contas da organização. Esses serviços participam de fluxos diferentes. Comece identificando o público e o destino da chamada, em vez de escolher um serviço apenas porque ele possui usuários.",
+            "A aplicação também possui identidade. Uma Lambda usa sua execution role para gravar no DynamoDB; a senha do cliente não concede essa permissão. Uma role recebe políticas de permissão e uma trust policy define quem pode assumi-la. Políticas managed podem ser reutilizadas; inline pertence a uma identidade específica. Para investigar uma negação, acompanhe principal, ação, recurso e condições. A existência de um login ou de uma role não comprova que aquela operação foi autorizada."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            15
+          ]
+        },
+        {
+          "title": "Políticas e avaliação de acesso",
+          "paragraphs": [],
+          "indexes": [
+            6,
+            7,
+            8,
+            9,
+            16,
+            17,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "title": "Login, federação e autorização da aplicação",
+          "paragraphs": [],
+          "indexes": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "examSkills": [
+        "2.1",
+        "2.3"
+      ]
     },
     {
       "id": "03",
@@ -8268,7 +8642,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "KMS, secrets e proteção de dados",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "2.2",
         "2.3"
       ],
@@ -8712,6 +9086,36 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+        },
+        {
+          "id": "dva-c03-ai-privacy",
+          "depth": "deep",
+          "title": "Privacidade em IA: controle o que sai da aplicação",
+          "text": "Antes de enviar dados a um modelo, classifique o conteúdo e remova identificadores desnecessários. PII significa informação pessoal identificável; PHI é informação de saúde protegida. Criptografar a conexão protege o transporte, mas o conteúdo ainda chega ao serviço. Uma regra que proíbe compartilhar CPF exige remover ou mascarar esse dado, não apenas habilitar TLS.",
+          "paragraphs": [
+            "VPC endpoints podem fornecer conectividade privada ao serviço compatível, mas não substituem IAM nem isolamento por cliente. Verifique a política de uso e retenção de dados do serviço e do recurso escolhido; não generalize condições do Bedrock para qualquer assistente de IA. Se o requisito proíbe uso em treinamento, essa garantia precisa ser conferida para o caminho efetivamente utilizado, junto com configurações de logs e acesso."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+        },
+        {
+          "id": "dva-c03-ai-guardrails",
+          "depth": "deep",
+          "title": "Guardrails: filtrar conteúdo sem confundir com autorização",
+          "text": "Amazon Bedrock Guardrails aplica controles configuráveis a entradas e respostas, como filtros de conteúdo, tópicos negados e tratamento de informação sensível. Prompt injection ocorre quando texto não confiável tenta mudar as instruções ou induzir uma ação indevida. Um documento recuperado pode conter essa tentativa mesmo quando o usuário está autenticado.",
+          "paragraphs": [
+            "Use filtros e validação de saída, mas mantenha regras de negócio no backend. Se o modelo responder que o usuário é administrador, essa frase não pode conceder a role. Um filtro reduz certos riscos de conteúdo; não garante ausência de ataques nem prova que uma resposta é verdadeira. Separe a decisão de aceitar texto da decisão de executar uma operação."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+        },
+        {
+          "id": "dva-c03-certificates",
+          "depth": "deep",
+          "title": "Certificado TLS e chave SSH têm papéis diferentes",
+          "text": "Um certificado TLS associa uma identidade a uma chave pública; o servidor comprova posse da chave privada durante a comunicação. ACM administra certificados compatíveis com integrações AWS; AWS Private CA emite certificados privados para cenários internos. A aplicação cliente precisa confiar na autoridade emissora. Um certificado privado não se torna confiável para navegadores públicos apenas por existir na AWS.",
+          "paragraphs": [
+            "Para desenvolvimento, um certificado autoassinado pode apoiar testes locais quando a confiança é configurada conscientemente; não desabilite validação para simular sucesso. Uma chave SSH autentica acesso administrativo e não substitui o certificado HTTPS. Gere pares próprios de laboratório, proteja a parte privada e nunca a adicione ao repositório. Em produção, mantenha validação de nome, cadeia e validade."
+          ],
+          "source": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
         }
       ],
       "decisions": [
@@ -12938,6 +13342,22 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "Criptografia, secrets e dados que não devem entrar no log",
           "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -13032,6 +13452,18 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "ALB",
           "definition": "Application Load Balancer — Balanceador de carga de aplicação"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
+        },
+        {
+          "term": "PII",
+          "definition": "Personally Identifiable Information — Informações que identificam uma pessoa"
+        },
+        {
+          "term": "SSH",
+          "definition": "Secure Shell — Acesso remoto seguro por terminal"
         }
       ],
       "decisionExercises": {
@@ -13834,7 +14266,64 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Criptografia e controle de chaves",
+          "paragraphs": [
+            "Uma senha de banco e uma chave criptográfica resolvem problemas diferentes. Secrets Manager guarda a credencial que a aplicação precisa recuperar; KMS controla chaves usadas em operações criptográficas. Criptografar o arquivo não impede que alguém autorizado à chave o leia. Por isso, proteção de dados combina criptografia, autorização e redução do que é coletado. TLS protege a comunicação, enquanto a criptografia em repouso protege os dados armazenados.",
+            "Para um arquivo grande, pense em duas camadas: a data key cifra o conteúdo e a KMS key protege essa data key. Isso explica envelope encryption sem imaginar o envio de todo o arquivo ao KMS. No acesso ao banco, siga outra sequência: obter a versão atual do secret, abrir conexão e renovar o cache quando necessário. Rotação muda a credencial; não corrige um cliente que mantém indefinidamente a senha antiga. As aulas abaixo conectam essas duas formas de proteção ao código consumidor."
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            12,
+            17,
+            18,
+            25,
+            28
+          ]
+        },
+        {
+          "title": "Credenciais, certificados e rotação",
+          "paragraphs": [],
+          "indexes": [
+            7,
+            8,
+            10,
+            11,
+            13,
+            20,
+            21,
+            23,
+            24
+          ]
+        },
+        {
+          "title": "Dados sensíveis e segurança de IA",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            5,
+            9,
+            14,
+            15,
+            16,
+            19,
+            22,
+            26,
+            27
+          ]
+        }
+      ],
+      "examSkills": [
+        "2.2",
+        "2.3"
+      ]
     },
     {
       "id": "04",
@@ -13843,7 +14332,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Lambda: execução, eventos e concorrência",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.2"
       ],
       "summary": "Lambda serve handlers stateless, curtos e orientados a eventos, APIs, automação e processamento paralelo. O runtime padrão tem limite de execução e quotas; carga longa, servidor persistente, protocolo especial ou controle de host pode favorecer ECS/Fargate, Batch ou EC2. Compare duração, frequência e custo.",
@@ -18471,6 +18960,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "RDS · Security Groups",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -20178,7 +20671,64 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Execução, eventos e confirmação",
+          "paragraphs": [
+            "Uma Lambda é código executado em um ambiente administrado pela AWS. Imagine que um pedido de imagem chega: algum serviço precisa invocar a função, o runtime chama o handler e o código produz um resultado ou erro. O ponto decisivo não é apenas o código: quem fez a invocação determina quem espera pela resposta e quem pode tentar novamente. Uma API síncrona, uma notificação assíncrona e uma fila lida por event source mapping possuem contratos distintos.",
+            "Agora aumente a chegada de pedidos. Mais execuções simultâneas exigem mais ambientes e podem abrir mais conexões no banco. Reserved concurrency limita e reserva concorrência; provisioned concurrency mantém ambientes inicializados para reduzir a latência de inicialização. Preparar ambientes não aumenta a capacidade do RDS. Da mesma forma, anexar uma role não cria uma rota de rede. Separe capacidade, inicialização, conectividade e permissão antes de ajustar memória, timeout ou VPC."
+          ],
+          "indexes": [
+            3,
+            4,
+            5,
+            14,
+            19,
+            20,
+            24,
+            25
+          ]
+        },
+        {
+          "title": "Capacidade, versões e inicialização",
+          "paragraphs": [],
+          "indexes": [
+            1,
+            2,
+            8,
+            9,
+            10,
+            16,
+            17,
+            21
+          ]
+        },
+        {
+          "title": "Rede, autorização e diagnóstico",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            6,
+            7,
+            11,
+            12,
+            13,
+            15,
+            18,
+            22,
+            23,
+            26
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.2",
+        "3.1",
+        "3.3",
+        "4.3"
+      ]
     },
     {
       "id": "05",
@@ -20187,7 +20737,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "API Gateway: APIs, autorização e stages",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.1",
         "3.2",
         "3.3",
@@ -25675,6 +26225,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "API Gateway: stages escolhem o destino; cache evita trabalho repetido",
           "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -26255,7 +26809,60 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Rotas e integração",
+          "paragraphs": [
+            "API Gateway recebe uma chamada HTTP e aplica o contrato da API antes de encaminhá-la à integração. Imagine POST /orders: o cliente apresenta um token, a API verifica o acesso e o backend valida e grava o pedido. Identificar a rota, autenticar, autorizar e validar o corpo são etapas diferentes. Uma API key pode identificar consumo para um usage plan, mas não deve substituir autenticação. Um token válido também não garante que o cliente possa consultar o pedido de outra pessoa.",
+            "Ao publicar uma mudança, diferencie a definição da API do stage que a expõe. Configuração de ambiente, autorização e formato da integração precisam ser compatíveis com o backend. Quando o cliente relata falha, siga a chamada: rejeição antes da integração, erro retornado pelo código ou timeout da dependência. A escolha entre HTTP API e REST API depende dos recursos necessários, não de supor que uma delas execute a regra de negócio automaticamente."
+          ],
+          "indexes": [
+            0,
+            1,
+            3,
+            7,
+            9,
+            16,
+            20
+          ]
+        },
+        {
+          "title": "Identidade, validação e proteção",
+          "paragraphs": [],
+          "indexes": [
+            4,
+            5,
+            6,
+            17,
+            18,
+            21
+          ]
+        },
+        {
+          "title": "Publicação, stages e diagnóstico",
+          "paragraphs": [],
+          "indexes": [
+            2,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            22,
+            23
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1",
+        "2.1",
+        "3.1"
+      ]
     },
     {
       "id": "06",
@@ -26264,7 +26871,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "DynamoDB: acesso, índices e consistência",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.3"
       ],
       "summary": "DynamoDB não tem joins nem query optimizer relacional. Liste access patterns, cardinalidade, volume, frequência e ordenação antes de criar a tabela. Uma single-table design pode agrupar entidades, mas não é obrigação; clareza e padrões previsíveis valem mais que condensar tudo.",
@@ -30491,6 +31098,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "DynamoDB: Streams, filtros e índices têm funções diferentes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb-filtering.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -31076,7 +31687,110 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {
+        "16": {
+          "depth": "deep",
+          "title": "On-demand, provisioned, consistência e controle de concorrência",
+          "text": "On-demand cobra por request e adapta-se a tráfego variável; provisioned define RCU/WCU e pode usar auto scaling para baseline previsível. Ambos continuam sujeitos a design de key, quotas e comportamento de ramp-up; on-demand não cura uma hot key.",
+          "paragraphs": [
+            "Eventually consistent read é padrão e custa menos capacidade. Strongly consistent read pode ser solicitada em tabela e LSI, mas não em GSI nem Streams. Uma resposta de write bem-sucedida é durável; consistência de leitura descreve quando todas as réplicas/indexes refletem a mudança.",
+            "Conditional writes implementam optimistic concurrency, uniqueness e idempotência: atualize apenas se version/estado ainda for esperado. Atomic counters atualizam sem read-modify-write inseguro. TransactWriteItems/TransactGetItems fornecem atomicidade ACID para conjunto limitado de itens com custo/restrições; não devem substituir uma modelagem simples quando uma operação atômica de item basta."
+          ],
+          "sections": [
+            {
+              "title": "Capacidade",
+              "bullets": [
+                "On-demand: novo/imprevisível/spiky.",
+                "Provisioned + auto scaling: previsível com economia e alvo de utilização.",
+                "Reserved capacity: compromisso para provisioned elegível.",
+                "Use retries com exponential backoff e jitter: aumente o intervalo entre tentativas e acrescente variação aleatória.",
+                "CloudWatch Contributor Insights que ajuda a encontrar chaves quentes."
+              ]
+            },
+            {
+              "title": "Concorrência",
+              "bullets": [
+                "ConditionExpression aplica uma condição à escrita de forma atômica.",
+                "attribute_not_exists para criação única.",
+                "Atributo de versão para bloqueio otimista.",
+                "Use uma chave de idempotência para reconhecer a repetição da mesma operação lógica.",
+                "Transaction quando múltiplos itens precisam commit conjunto."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Dois compradores adquirem o último ingresso",
+            "context": "Aplicação lê estoque=1 e dois workers fazem UpdateItem quase simultaneamente.",
+            "analysis": "Strong read não impede que o valor mude após a leitura. Read-then-write sem condição causa oversell.",
+            "decision": "Usar UpdateItem atômico com condição estoque > 0 e decremento; tratar ConditionalCheckFailedException como esgotado. Usar transação se pedido e estoque precisarem ser atômicos em itens separados."
+          },
+          "comparisons": [
+            {
+              "title": "Leitura forte vs escrita condicional",
+              "text": "Strong read entrega valor atual no instante da leitura; conditional write impede commit se o estado mudou."
+            },
+            {
+              "title": "On-demand vs. auto scaling",
+              "text": "On-demand abstrai unidades por request; auto scaling ajusta provisioned em torno de target e reage com latência."
+            }
+          ],
+          "examTips": [
+            "ConsistentRead não é aceito para GSI.",
+            "On-demand resolve imprevisibilidade de volume, não distribuição ruim de keys.",
+            "Concorrência/duplicidade costuma pedir conditional write ou transaction, não lock em aplicação."
+          ]
+        }
+      },
+      "theorySections": [
+        {
+          "title": "Modelo, chaves e caminhos de consulta",
+          "paragraphs": [
+            "No DynamoDB, comece pela pergunta que a aplicação fará: obter um pedido por ID ou listar pedidos de um cliente por data. A partition key seleciona um conjunto de itens; uma sort key pode organizá-los dentro desse conjunto. Query usa esse desenho, enquanto Scan percorre dados e só depois aplica filtros. Um índice cria outro caminho de consulta, mas custa armazenamento e trabalho de atualização. Acrescentar índices sem conhecer o acesso não substitui modelagem.",
+            "Depois separe leitura atual de escrita segura. Uma leitura forte pode devolver o estado atual, mas outro cliente pode alterá-lo logo em seguida. Para vender o último ingresso, a atualização precisa exigir atomicamente estoque positivo. Essa condição protege a escrita; aumentar RCU não resolve a disputa. De modo semelhante, on-demand absorve variação de volume, mas não transforma uma chave muito concentrada em uma distribuição equilibrada."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            15,
+            17,
+            22
+          ]
+        },
+        {
+          "title": "Consistência, capacidade e concorrência",
+          "paragraphs": [],
+          "indexes": [
+            6,
+            7,
+            8,
+            16,
+            19,
+            21
+          ]
+        },
+        {
+          "title": "Streams, retenção e serviços complementares",
+          "paragraphs": [],
+          "indexes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            20
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.3"
+      ]
     },
     {
       "id": "07",
@@ -31085,7 +31799,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "S3: objetos, eventos e acesso seguro",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.3",
         "2.2"
       ],
@@ -31345,6 +32059,16 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "id": "dva-c03-signed-delivery",
+          "depth": "deep",
+          "title": "Acesso temporário: S3 presigned URL e CloudFront signed URL",
+          "text": "Para um upload direto, uma S3 presigned URL autoriza uma operação específica com base nas permissões do emissor. Para um download privado distribuído por CloudFront, uma signed URL é verificada pela distribuição com a configuração de assinatura apropriada. Nos dois casos, o backend deve autorizar o usuário antes de emitir o link e limitar sua validade.",
+          "paragraphs": [
+            "OAC protege o caminho CloudFront até o S3 privado; não decide qual assinante pagou pelo download. Uma signed URL protege acesso do viewer; não bloqueia sozinha um bucket público acessível diretamente. Combine controles de leitor e origem quando o conteúdo for restrito. Como quem possui o link pode utilizá-lo durante sua validade, evite logs ou compartilhamento indevido dessas URLs."
+          ],
+          "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
         }
       ],
       "decisions": [
@@ -34474,6 +35198,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "S3: upload grande, eventos e acesso temporário seguro",
           "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -35076,7 +35808,110 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {
+        "15": {
+          "depth": "deep",
+          "title": "Autorizar S3 sem tornar dados públicos",
+          "text": "A decisão efetiva de acesso combina políticas de identidade, bucket/access point policies, controles do Organizations, VPC endpoint policies e bloqueios explícitos. Um allow aplicável é necessário e qualquer explicit deny aplicável vence.",
+          "paragraphs": [
+            "S3 Block Public Access é uma barreira preventiva em níveis de organização, conta, bucket e access point. Ele restringe políticas/ACLs públicas, mas não substitui uma política de menor privilégio. Object Ownership com Bucket owner enforced desativa ACLs e centraliza autorização por policies, simplificando ingestão cross-account.",
+            "Bucket policy é adequada para conceder acesso cross-account e impor condições como TLS, organização, VPC endpoint ou encryption headers. Access Points criam endpoints e policies por aplicação para reduzir uma bucket policy monolítica. S3 Access Grants pode centralizar acesso a dados em escala, mas a prova normalmente enfatiza bucket/access point policies e roles."
+          ],
+          "sections": [
+            {
+              "title": "Distribuição privada",
+              "bullets": [
+                "CloudFront com Origin Access Control para origem S3 privada.",
+                "Presigned URL para acesso temporário a uma operação/objeto.",
+                "IAM role para cargas de trabalho AWS, sem chaves de acesso estáticas.",
+                "VPC gateway endpoint para acesso privado ao S3 sem NAT.",
+                "Access Point para separar consumidores e políticas."
+              ]
+            },
+            {
+              "title": "Diagnóstico de AccessDenied",
+              "bullets": [
+                "Procure Deny explícito nas SCPs e nas políticas de identidade e de recursos aplicáveis.",
+                "Validar principal, action e ARN de bucket versus objeto.",
+                "Para SSE-KMS, confira a key policy e as permissões KMS do principal.",
+                "Checar endpoint policy e condição aws:SourceVpce.",
+                "Confira S3 Object Ownership e eventuais ACLs legadas."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Site global deve manter bucket privado",
+            "context": "Usuários da internet precisam baixar conteúdo estático com baixa latência; auditoria proíbe acesso público direto ao S3.",
+            "analysis": "Website endpoint do S3 exige conteúdo publicamente legível e não funciona como origem privada com OAC. Presigned URLs para cada asset seriam operacionais e pouco cacheáveis.",
+            "decision": "Usar CloudFront com OAC e bucket policy limitada à distribuição; manter Block Public Access ativo e usar domínio/certificado no CloudFront."
+          },
+          "comparisons": [
+            {
+              "title": "OAC vs. presigned URL",
+              "text": "OAC autoriza uma distribuição CloudFront a uma origem privada; presigned URL delega temporariamente uma chamada S3 ao cliente."
+            },
+            {
+              "title": "Bucket policy vs. ACL",
+              "text": "Policy é expressiva, auditável e recomendada; ACL é mecanismo legado que pode ser desativado por Bucket owner enforced."
+            }
+          ],
+          "examTips": [
+            "CloudFront + OAC é a resposta moderna para conteúdo S3 privado distribuído globalmente.",
+            "Gateway endpoint de S3 evita NAT, mas sua policy também pode negar.",
+            "Acesso ao objeto SSE-KMS exige permissão S3 e permissão KMS; uma não substitui a outra."
+          ]
+        }
+      },
+      "theorySections": [
+        {
+          "title": "Objetos, uploads e ciclo de vida",
+          "paragraphs": [
+            "S3 guarda objetos, não um disco da aplicação. Um bucket contém objetos identificados por keys; o prefixo fotos/ organiza nomes, mas não cria um diretório com a semântica de um filesystem. No aplicativo, o backend pode autorizar o upload e emitir uma presigned URL, enquanto o cliente envia os bytes diretamente ao S3. A URL delega uma operação limitada; ela não dispensa a autorização do usuário antes da emissão.",
+            "Siga agora o objeto: upload concluído, notificação emitida, consumidor processa e resultado é disponibilizado. Eventos podem se repetir; use identificação e processamento idempotente. CloudFront pode guardar cópias próximas dos leitores, reduzindo viagens à origem. OAC autoriza a distribuição a acessar uma origem privada; signed URLs autorizam o leitor a obter conteúdo restrito. Essas permissões resolvem lados diferentes da entrega e podem ser necessárias juntas."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            10,
+            13
+          ]
+        },
+        {
+          "title": "Autorização, criptografia e entrega",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            7,
+            8,
+            9,
+            11,
+            16,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Eventos, processamento e observabilidade",
+          "paragraphs": [],
+          "indexes": [
+            12,
+            14,
+            15,
+            17
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1",
+        "1.3",
+        "2.1",
+        "2.2"
+      ]
     },
     {
       "id": "08",
@@ -35085,7 +35920,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "RDS, conexões e cache de aplicações",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.3",
         "4.3"
       ],
@@ -37174,6 +38009,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AWS Documentation",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -37796,7 +38635,60 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Banco relacional e conexões",
+          "paragraphs": [
+            "RDS executa um banco relacional; a aplicação ainda administra consultas e uso das conexões. Se milhares de execuções Lambda abrem conexões ao mesmo tempo, o banco pode atingir seu limite antes de faltar CPU. RDS Proxy reutiliza e administra conexões para reduzir essa pressão. Ele não cria um índice para acelerar uma consulta ruim. Observe se o gargalo está em conectar, executar a consulta ou esperar por locks antes de escolher a solução.",
+            "Uma read replica recebe cópia dos dados e atende leituras encaminhadas pela aplicação, sujeitas ao comportamento de replicação. ElastiCache guarda resultados para evitar repetir consultas, mas exige política de atualização e tolerância a dados antigos. Multi-AZ trata disponibilidade, não deve ser confundido com distribuição automática das leituras. As comparações abaixo partem do sintoma e mostram o que cada componente efetivamente altera."
+          ],
+          "indexes": [
+            8,
+            17,
+            19,
+            24
+          ]
+        },
+        {
+          "title": "Leituras, disponibilidade e cache",
+          "paragraphs": [],
+          "indexes": [
+            3,
+            4,
+            5,
+            9,
+            11,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "title": "Diagnóstico e escolhas da aplicação",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.3",
+        "4.3"
+      ]
     },
     {
       "id": "09",
@@ -37805,7 +38697,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "SQS e SNS: filas, fan-out e falhas",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.1",
         "4.3"
       ],
@@ -40472,6 +41364,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "Mensageria: entrega, efeito único e falha parcial",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -41098,7 +41994,116 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {
+        "19": {
+          "depth": "deep",
+          "title": "Visibility timeout, retenção, atraso e long polling",
+          "text": "Receber mensagem não a remove: SQS a oculta pelo visibility timeout. Consumidor deve deletá-la após sucesso. Se timeout termina antes do processamento/delete, a mensagem reaparece e outro worker pode executá-la em paralelo.",
+          "paragraphs": [
+            "Visibility deve superar p99 do processamento com margem; ChangeMessageVisibility estende para jobs variáveis. Valor enorme posterga recuperação de worker morto. Retention define quanto mensagem não deletada permanece. Delay queue/message timer posterga a primeira visibilidade, enquanto visibility posterga redelivery após receive.",
+            "Long polling espera mensagens e reduz empty receives/custo; short polling consulta subconjunto e retorna imediatamente. WaitTimeSeconds é diferente do visibility timeout. Receive batch reduz chamadas, mas falha parcial deve informar itens falhos ou o batch pode reaparecer em integração Lambda."
+          ],
+          "sections": [
+            {
+              "title": "Tempos",
+              "bullets": [
+                "Delay: antes do primeiro receive.",
+                "Visibility: após cada receive.",
+                "Retention: vida total na fila.",
+                "Long polling: tempo durante o qual ReceiveMessage espera por mensagens antes de responder.",
+                "Monitore idade e quantidade das mensagens pendentes para avaliar atraso de processamento."
+              ]
+            },
+            {
+              "title": "Job longo",
+              "bullets": [
+                "Visibility inicial realista.",
+                "Heartbeat para extensão.",
+                "Checkpoint/idempotência.",
+                "Delete apenas após commit.",
+                "Abortar/permitir retry em falha."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Job dura 12 minutos e duplica",
+            "context": "Visibility é 30 segundos; dois workers processam o mesmo vídeo.",
+            "analysis": "SQS presume falha quando invisibilidade termina. Aumentar retention não afeta redelivery.",
+            "decision": "Definir visibility acima do processamento ou estender por heartbeat, tornar job idempotente/checkpointed e delete somente após output durável."
+          },
+          "comparisons": [
+            {
+              "title": "Visibilidade vs retenção",
+              "text": "Visibility controla quando mensagem recebida reaparece; retention controla quando expira da fila."
+            },
+            {
+              "title": "Long polling vs. delay",
+              "text": "Long polling espera por mensagens no receive; delay segura mensagem recém-enviada antes de ficar disponível."
+            }
+          ],
+          "examTips": [
+            "Duplicata durante processamento aponta para visibility curto.",
+            "Long polling reduz empty receives, não altera durabilidade.",
+            "Delete antes do efeito durável pode perder trabalho."
+          ]
+        }
+      },
+      "theorySections": [
+        {
+          "title": "Fila, confirmação e recuperação",
+          "paragraphs": [
+            "Uma fila desacopla o momento de receber um pedido do momento de executá-lo. O produtor envia; o consumidor recebe, realiza o efeito e confirma por exclusão. Receber não apaga a mensagem. Durante o visibility timeout ela fica temporariamente oculta; se o consumidor falhar ou demorar demais, pode reaparecer. Essa recuperação explica tanto a resiliência quanto a necessidade de idempotência. FIFO organiza mensagens por grupo, mas não transforma todo efeito externo em transação única.",
+            "Compare os tempos pelo ponto em que atuam: delay adia a primeira entrega, visibility controla a reapresentação após receive, retention limita a permanência e long polling faz a chamada esperar por mensagens. Agora considere dois consumidores independentes, faturamento e estoque. Uma fila compartilhada divide trabalho entre eles; SNS com uma fila por assinante entrega uma cópia a cada fluxo. A topologia depende de dividir tarefas ou distribuir o mesmo evento, não apenas do volume."
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            15,
+            18,
+            19,
+            20,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "title": "Tempos, consumo e escala",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            6,
+            9,
+            10,
+            21
+          ]
+        },
+        {
+          "title": "Publicação, fan-out e assinantes",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            22,
+            23,
+            27
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1",
+        "4.3"
+      ]
     },
     {
       "id": "10",
@@ -41107,7 +42112,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "EventBridge, Step Functions e streaming",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.1"
       ],
       "summary": "EventBridge recebe eventos e avalia rules; um evento pode casar zero, uma ou várias regras. O bus desacopla produtores do endereço dos consumidores, mas não coordena workflow nem oferece pull queue. Consumidores continuam idempotentes porque entrega e retry podem duplicar.",
@@ -43880,6 +44885,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "Lotes, retries e redrive: reduzir custo sem repetir efeitos",
           "url": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -44461,7 +45470,67 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Eventos e roteamento",
+          "paragraphs": [
+            "PedidoCriado é um fato; EnviarEmail é uma tarefa. EventBridge encaminha fatos por regras, SQS conserva tarefas até o consumo e Kinesis Data Streams mantém uma sequência de registros para consumidores que controlam sua posição. Step Functions coordena etapas e seus resultados. Esses contratos podem coexistir: um evento inicia um workflow que envia trabalho a uma fila. Escolha pela responsabilidade necessária, sem atribuir retenção de fila a qualquer mecanismo de eventos.",
+            "Se uma etapa de pagamento funciona e a reserva de estoque falha, repetir o processo inteiro pode cobrar novamente. Retry repete uma etapa; Catch encaminha o erro; compensação desfaz um efeito de negócio quando isso é possível. Em streams, checkpoint registra até onde o consumidor avançou, mas só deve avançar de forma compatível com o efeito persistido. A pergunta comum é quem guarda o progresso e quem decide o que repetir."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            23,
+            24,
+            25,
+            26,
+            29,
+            31
+          ]
+        },
+        {
+          "title": "Workflow e tratamento de falhas",
+          "paragraphs": [],
+          "indexes": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            27,
+            28,
+            30
+          ]
+        },
+        {
+          "title": "Streams, lotes e reprocessamento",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            6,
+            19,
+            20,
+            21,
+            22,
+            32
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1"
+      ]
     },
     {
       "id": "11",
@@ -44470,7 +45539,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "CloudFormation, SAM e CDK",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "3.1",
         "3.3",
         "3.4"
@@ -48767,6 +49836,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "IaC e teste local: migrar definição não é importar recurso",
           "url": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -49322,7 +50395,53 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Templates, stacks e abstrações",
+          "paragraphs": [
+            "Criar infraestrutura manualmente não registra de forma confiável como reproduzi-la. CloudFormation recebe uma declaração de recursos e administra seu ciclo em uma stack. SAM acrescenta uma forma concisa de declarar aplicações serverless; CDK usa código para produzir templates. Eles não são três serviços de hospedagem concorrentes: mudam como você descreve a infraestrutura e podem terminar no mesmo mecanismo de implantação.",
+            "Antes de atualizar produção, parâmetros escolhem valores do ambiente e um change set permite revisar mudanças planejadas. Uma atualização pode substituir um recurso, portanto preservar dados depende de políticas de retenção e desenho, não apenas de possuir um template. Se o deploy falhar, leia os eventos da stack para localizar o primeiro recurso que falhou; falhas posteriores podem ser consequência. Rollback recupera um estado de infraestrutura, mas não desfaz automaticamente efeitos externos da aplicação."
+          ],
+          "indexes": [
+            0,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            15
+          ]
+        },
+        {
+          "title": "Atualizações e preservação de recursos",
+          "paragraphs": [],
+          "indexes": [
+            3,
+            4,
+            5,
+            13
+          ]
+        },
+        {
+          "title": "Implantação e investigação",
+          "paragraphs": [],
+          "indexes": [
+            1,
+            2,
+            11,
+            14,
+            16
+          ]
+        }
+      ],
+      "examSkills": [
+        "3.1",
+        "3.3",
+        "4.1"
+      ]
     },
     {
       "id": "12",
@@ -49331,7 +50450,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "CI/CD: CodeBuild e CodePipeline",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "3.1",
         "3.4"
       ],
@@ -49499,6 +50618,16 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+        },
+        {
+          "id": "dva-c03-ai-delivery",
+          "depth": "deep",
+          "title": "IA no pipeline: sugestão, validação e promoção",
+          "text": "Uma ferramenta de IA pode explicar uma falha de build, sugerir alteração no template ou ajudar a analisar uma implantação. Trate sua saída como proposta de mudança versionada: diff revisável, testes e evidências. As credenciais de produção não devem ser entregues ao assistente apenas para acelerar diagnóstico.",
+          "paragraphs": [
+            "As etapas do pipeline continuam com permissões mínimas e condições explícitas de promoção. Uma recomendação pode apoiar uma aprovação, mas não substituir o controle exigido. Antes de provisionar ambientes ou alterar tráfego, valide o plano, o artefato e a estratégia de rollback. Depois do deploy, compare métricas de saúde; uma mensagem otimista da ferramenta não comprova sucesso."
+          ],
+          "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security.html"
         }
       ],
       "decisions": [
@@ -51544,6 +52673,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "CodePipeline: paralelismo e aprovação no lugar correto",
           "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -51590,6 +52727,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "CPU",
           "definition": "Central Processing Unit — Unidade central de processamento; processador"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
         }
       ],
       "decisionExercises": {
@@ -52098,7 +53239,53 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Fonte, build e artefato",
+          "paragraphs": [
+            "Um commit é código-fonte, não uma versão pronta para produção. CodeBuild executa comandos de build e testes; CodePipeline organiza as etapas e suas condições de passagem. O resultado é um artefato identificável, que pode seguir de teste para produção sem ser reconstruído com dependências diferentes. Essa identidade liga o que foi validado ao que será implantado e permite investigar qual mudança introduziu uma falha.",
+            "Separe dependências em cache de artefatos de release: cache acelera o próximo build, enquanto o artefato deve permitir reproduzir a versão aprovada. A role do build precisa de permissões próprias, diferentes da role da aplicação. Uma aprovação manual é um controle de promoção; não substitui testes. Assistência de IA pode analisar falhas e sugerir mudanças, mas a validação do pipeline deve continuar baseada em resultados verificáveis e permissões explícitas."
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "title": "Pipeline, permissões e promoção",
+          "paragraphs": [],
+          "indexes": [
+            8,
+            12,
+            16,
+            17
+          ]
+        },
+        {
+          "title": "Cache, falhas e assistência de IA",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examSkills": [
+        "3.1",
+        "3.3"
+      ]
     },
     {
       "id": "13",
@@ -52107,7 +53294,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "CodeDeploy e Elastic Beanstalk",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "3.4"
       ],
       "summary": "AppSpec descreve a implantação para a plataforma de destino. EC2/on-premises usa appspec.yml; ECS descreve task definition e detalhes de tráfego; Lambda identifica versões e validações. Um arquivo correto para uma plataforma não é necessariamente válido para outra. Confira também onde ele foi empacotado.",
@@ -55617,6 +56804,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "CodeDeploy: assinatura expirada pode ser relógio incorreto",
           "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ec2-instances.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -56162,7 +57353,51 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Plataforma e configuração do deploy",
+          "paragraphs": [
+            "Copiar código novo não garante que a aplicação esteja pronta para tráfego. CodeDeploy administra a implantação conforme a plataforma e a configuração; Elastic Beanstalk administra um ambiente de aplicação com recursos subjacentes. Primeiro identifique onde o código roda. Depois escolha como a versão nova receberá tráfego, qual sinal comprova saúde e como voltar à versão anterior se esse sinal piorar.",
+            "Rolling substitui partes gradualmente; blue/green mantém ambientes ou conjuntos separados; canary direciona inicialmente uma fração do tráfego. Não são nomes para decorar sem contexto: cada estratégia equilibra capacidade adicional, velocidade de detecção e impacto de uma falha. Um alarme útil mede comportamento do usuário, como erros e latência, além de confirmar que processos iniciaram. Uma migração destrutiva de banco pode impedir rollback mesmo quando o código anterior continua disponível."
+          ],
+          "indexes": [
+            0,
+            1,
+            5,
+            12,
+            13,
+            16
+          ]
+        },
+        {
+          "title": "Tráfego, saúde e rollback",
+          "paragraphs": [],
+          "indexes": [
+            2,
+            3,
+            6,
+            8,
+            11
+          ]
+        },
+        {
+          "title": "Versões, dados e diagnóstico",
+          "paragraphs": [],
+          "indexes": [
+            4,
+            7,
+            9,
+            10,
+            14,
+            15
+          ]
+        }
+      ],
+      "examSkills": [
+        "3.3"
+      ]
     },
     {
       "id": "14",
@@ -56171,7 +57406,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Containers: ECR, ECS e Fargate",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "3.1",
         "3.4"
       ],
@@ -56457,6 +57692,16 @@ window.DVA_TRANSLATIONS.pt={
             "Fargate reduz a operação dos hosts, mas não remove decisões de rede, identidade e persistência. O filesystem local de um container não é um banco durável compartilhado. Para arquivos compartilhados compatíveis, avalie EFS e seus mounts, permissões e conectividade. Para diagnosticar uma task que não inicia, examine eventos do serviço, imagem, recursos e logs antes de aumentar o número desejado de tasks."
           ],
           "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+        },
+        {
+          "id": "dva-c03-eks-release",
+          "depth": "deep",
+          "title": "EKS: do manifest ao rollout de uma aplicação",
+          "text": "EKS fornece Kubernetes gerenciado. Uma imagem continua sendo armazenada em um registry como ECR, mas seu deploy usa objetos Kubernetes. Um Pod executa containers; um Deployment descreve réplicas e atualização; um Service oferece acesso estável ao conjunto selecionado. O manifest declara o estado desejado, e os controladores trabalham para alcançá-lo.",
+          "paragraphs": [
+            "Em um rollout, a readiness probe determina se o Pod deve receber tráfego; a liveness probe ajuda a detectar quando o container precisa ser reiniciado. Falha de dependência não deve causar reinícios indiscriminados. Use versões de imagem identificáveis e confira eventos e logs antes de repetir o deploy. Fargate é uma opção de compute para configurações suportadas, não um substituto do manifest ou da autorização da aplicação."
+          ],
+          "source": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-concepts.html"
         }
       ],
       "decisions": [
@@ -57670,6 +58915,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AWS Documentation",
           "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-concepts.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -58276,7 +59529,54 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Pacote, registry e definição de execução",
+          "paragraphs": [
+            "Uma imagem é o pacote; um container é sua execução. ECR armazena imagens, ECS coordena tasks e services, e Fargate fornece capacidade sem administrar instâncias do cluster. Uma task definition descreve como executar o pacote: imagem, recursos, rede, logs e roles. Não confunda guardar a imagem com disponibilizar uma API. O service mantém a quantidade desejada de tasks e participa da substituição das versões.",
+            "A task execution role permite operações de inicialização, como obter imagens e enviar logs conforme a configuração; a task role concede ao código acesso às APIs AWS. Imagem incorreta, falta de credencial e porta de health check errada produzem sintomas diferentes. Em EKS, a mesma separação entre pacote e execução aparece com manifests e controladores Kubernetes. Entenda os papéis e o fluxo de atualização antes de decorar campos isolados."
+          ],
+          "indexes": [
+            0,
+            7,
+            17
+          ]
+        },
+        {
+          "title": "Identidade, rede e operação",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            15
+          ]
+        },
+        {
+          "title": "Orquestração, serviços e rollout",
+          "paragraphs": [],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            18
+          ]
+        }
+      ],
+      "examSkills": [
+        "3.1",
+        "3.3"
+      ]
     },
     {
       "id": "15",
@@ -58285,7 +59585,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Observabilidade: logs, métricas e tracing",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "4.1",
         "4.2"
       ],
@@ -58576,6 +59876,26 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html"
+        },
+        {
+          "id": "dva-c03-ai-logs",
+          "depth": "deep",
+          "title": "Observabilidade de IA sem expor prompts e respostas",
+          "text": "Uma chamada de IA pode ser monitorada por duração, erros, uso e identificador, sem copiar todo o conteúdo. Invocation logging do Bedrock pode registrar entradas e saídas em destinos como CloudWatch Logs e S3 quando habilitado. Portanto, um campo removido da resposta final ainda pode ter sido persistido no log da solicitação.",
+          "paragraphs": [
+            "Defina quais dados registrar, quem pode consultar e por quanto tempo reter. Redija ou remova informação sensível antes do registro em cada camada; habilitar um guardrail não sanitiza automaticamente todos os logs da aplicação. Para investigar um erro, use correlação e exemplos sintéticos ou minimizados. Permissão de diagnóstico não deve conceder leitura indiscriminada de conversas de clientes."
+          ],
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+        },
+        {
+          "id": "dva-c03-health",
+          "depth": "deep",
+          "title": "Saúde: processo vivo não significa pronto para tráfego",
+          "text": "Uma porta aberta confirma apenas parte da saúde. Uma aplicação pode estar viva, mas ainda carregando configuração ou incapaz de atender pedidos. Defina verificações alinhadas à plataforma: ECS usa health checks configurados na task definition; Kubernetes distingue startup, readiness e liveness. O load balancer também possui sua própria verificação do alvo.",
+          "paragraphs": [
+            "Mantenha o check rápido e representativo. Uma dependência compartilhada fora do ar pode justificar retirar tráfego, mas reiniciar todas as instâncias repetidamente pode agravar o incidente. Observe falhas consecutivas, período de inicialização e evidências do aplicativo. Logs explicam o erro, métricas revelam alcance e tracing localiza o trecho lento; health check decide condição operacional, não substitui investigação."
+          ],
+          "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html"
         }
       ],
       "decisions": [
@@ -61960,6 +63280,18 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "Observabilidade: instalar coleta e encontrar a dependência lenta",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -62050,6 +63382,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "SDK",
           "definition": "Software Development Kit — Kit de desenvolvimento de software"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
+        },
+        {
+          "term": "ECS",
+          "definition": "Elastic Container Service — Serviço de containers"
         }
       ],
       "decisionExercises": {
@@ -62558,7 +63898,56 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Sinais e instrumentação",
+          "paragraphs": [
+            "Uma métrica mostra que a latência aumentou; um log registra o que ocorreu; um trace relaciona as etapas da requisição. Nenhum sinal substitui todos os outros. Imagine uma API lenta: a métrica delimita o período, o request ID encontra os logs e o trace mostra se a espera ocorreu na Lambda, no banco ou em outra API. Essa ligação é mais útil do que coletar muito texto sem contexto.",
+            "Escolha logs estruturados com campos estáveis e métricas ligadas ao efeito percebido pelo usuário. Um erro de autenticação não deve expor o token no log; uma chamada de IA não precisa registrar o prompt inteiro para medir duração e falhas. Alarmes exigem limiar, janela e ação definidos. Health checks verificam condições de atendimento, enquanto tracing ajuda a explicar o caminho. Instrumente uma pergunta de diagnóstico, não apenas a disponibilidade de uma ferramenta."
+          ],
+          "indexes": [
+            1,
+            8,
+            9,
+            10,
+            12,
+            14,
+            16
+          ]
+        },
+        {
+          "title": "Consulta, alarmes e saúde",
+          "paragraphs": [],
+          "indexes": [
+            2,
+            3,
+            5,
+            7,
+            13,
+            19
+          ]
+        },
+        {
+          "title": "Acesso e proteção dos registros",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            4,
+            6,
+            11,
+            15,
+            17,
+            18
+          ]
+        }
+      ],
+      "examSkills": [
+        "2.3",
+        "4.1",
+        "4.2"
+      ]
     },
     {
       "id": "16",
@@ -62567,7 +63956,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Diagnóstico, desempenho e limites",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "4.1",
         "4.3"
       ],
@@ -62972,6 +64361,16 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+        },
+        {
+          "id": "dva-c03-ai-diagnosis",
+          "depth": "deep",
+          "title": "Diagnóstico e otimização assistidos por IA",
+          "text": "Forneça ao assistente um sintoma delimitado, intervalo de tempo e evidências sem dados sensíveis. Peça hipóteses verificáveis, como conexão esgotada ou leitura repetida sem cache, em vez de uma correção ampla. Confirme a sugestão nos logs, traces e configurações oficiais. Sem evidência suficiente, a resposta correta é manter a hipótese em aberto.",
+          "paragraphs": [
+            "Para otimizar, estabeleça uma medida inicial e altere um fator por vez. Compare latência, erros e custo sob carga semelhante. Mais memória pode reduzir duração; mais concorrência pode pressionar dependências; cache pode aceitar dados antigos. Valide a troca que a IA sugeriu e mantenha possibilidade de reversão. Não execute comandos gerados sobre produção sem revisão da ação e do alvo."
+          ],
+          "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security.html"
         }
       ],
       "decisions": [
@@ -64366,6 +65765,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "Desempenho: CPU, inicialização, paralelismo ou distribuição?",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -64500,6 +65907,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "DNS",
           "definition": "Domain Name System — Sistema de nomes de domínio"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
         }
       ],
       "decisionExercises": {
@@ -65046,7 +66457,55 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Distinguir erros e localizar dependências",
+          "paragraphs": [
+            "Timeout, throttling e AccessDenied não são sinônimos de falha da Lambda. Timeout indica espera além do limite; throttling indica controle de capacidade; AccessDenied aponta autorização. Comece pelo erro concreto e pelo momento em que ele aparece. Compare uma execução boa com uma ruim, limite a investigação a uma dependência por vez e evite aumentar permissões para corrigir um problema de rede.",
+            "Depois de localizar a causa, altere uma variável e compare evidências sob carga semelhante. Mais memória pode reduzir duração, mas mais concorrência pode saturar o banco. Cache pode reduzir leituras, mas exige tolerância a dados antigos. Um assistente de IA pode sugerir hipóteses; sua utilidade depende de logs seguros, contexto correto e testes que confirmem a hipótese. Não transforme uma sugestão plausível em mudança de produção sem validação."
+          ],
+          "indexes": [
+            7,
+            12,
+            14,
+            17
+          ]
+        },
+        {
+          "title": "Capacidade, inicialização e cache",
+          "paragraphs": [],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            11,
+            15,
+            16
+          ]
+        },
+        {
+          "title": "Medir, testar hipóteses e otimizar",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            8,
+            9,
+            10,
+            13,
+            18,
+            19
+          ]
+        }
+      ],
+      "examSkills": [
+        "4.1",
+        "4.3"
+      ]
     },
     {
       "id": "17",
@@ -65055,7 +66514,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Testes, configuração e ambientes",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "1.1",
         "3.1",
         "3.2",
@@ -65193,6 +66652,16 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags.html"
+        },
+        {
+          "id": "dva-c03-ai-tests",
+          "depth": "deep",
+          "title": "Testes sugeridos por IA precisam de um resultado independente",
+          "text": "IA pode sugerir eventos Lambda, casos de limite e testes de regressão. O risco é gerar testes que apenas confirmam a implementação, inclusive seus erros. Especifique antes o comportamento: pedido repetido não duplica cobrança; token de outro cliente não lê o recurso; falha parcial repete somente o trabalho necessário.",
+          "paragraphs": [
+            "Revise fixtures, assertions e mocks. Execute testes determinísticos no pipeline e compare resultados com a regra de negócio. Cobertura alta não significa que autorização e concorrência foram testadas. Um mock não substitui a verificação da integração real; use ambientes isolados e dados sintéticos. A IA reduz trabalho de escrever casos, mas não define sozinha o critério de aprovação."
+          ],
+          "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
         }
       ],
       "decisions": [
@@ -65786,6 +67255,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AppConfig: rollout da configuração e variantes por usuário",
           "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -65834,6 +67311,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "KMS",
           "definition": "Key Management Service — Serviço de gerenciamento de chaves"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
         }
       ],
       "decisionExercises": {
@@ -66342,7 +67823,51 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Camadas de teste e dependências",
+          "paragraphs": [
+            "Um teste útil descreve uma promessa da aplicação e verifica seu resultado. Teste unitário isola uma função; teste de integração verifica a conversa entre componentes; teste de contrato confirma formatos e expectativas. Um mock pode simular uma API externa indisponível, mas não prova a configuração real de IAM ou rede. Use cada camada para responder uma pergunta distinta, em vez de esperar que um único teste local valide toda a aplicação AWS.",
+            "Ambientes separados precisam de configuração separada, não de versões improvisadas do código. Use parâmetros e secrets apropriados a cada ambiente, artefatos identificáveis e eventos de teste que representem sucesso, erro e duplicidade. IA pode sugerir casos que faltam, mas também pode copiar o mesmo erro do código para a expectativa do teste. Defina o resultado esperado a partir da regra de negócio e revise casos de limite antes de confiar em cobertura numérica."
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            15
+          ]
+        },
+        {
+          "title": "Ambientes, parâmetros e configuração",
+          "paragraphs": [],
+          "indexes": [
+            5,
+            6,
+            7,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "title": "Automação, regressão e assistência IA",
+          "paragraphs": [],
+          "indexes": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "examSkills": [
+        "3.1",
+        "3.2"
+      ]
     },
     {
       "id": "18",
@@ -66351,7 +67876,7 @@ window.DVA_TRANSLATIONS.pt={
       "title": "Projeto integrado e revisão Developer",
       "level": "CORE",
       "tags": [
-        "DVA-C02",
+        "DVA-C03",
         "4.1",
         "4.2",
         "4.3"
@@ -66731,6 +68256,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "title": "AWS Documentation",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html"
+        },
+        {
+          "title": "AWS DVA-C03 exam guide",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
       ],
       "skills": [
@@ -67278,9 +68807,438 @@ window.DVA_TRANSLATIONS.pt={
             }
           }
         ]
-      }
+      },
+      "studyPresentation": {},
+      "theorySections": [
+        {
+          "title": "Percurso do pedido",
+          "paragraphs": [
+            "Reúna o curso em uma aplicação: o cliente autentica, a API autoriza, o código grava estado e um evento inicia trabalho assíncrono. A implantação entrega uma versão e a observabilidade permite acompanhá-la. Para cada ligação, identifique o contrato, a identidade e o responsável por retries. Se esses três pontos estiverem claros, você consegue explicar o desenho sem depender de memorizar uma lista de serviços.",
+            "Na revisão DVA-C03, acrescente IA como uma dependência com permissões, dados e resultados que precisam de controle. Ela pode apoiar desenvolvimento e diagnóstico, mas não deve receber dados de outro cliente nem executar uma ação sensível apenas porque gerou uma resposta convincente. Os módulos mantêm números estáveis: novas habilidades se conectam ao fluxo existente. O objetivo é reconhecer o requisito que muda a decisão e prever a consequência dessa escolha."
+          ],
+          "indexes": [
+            0,
+            1,
+            13,
+            14
+          ]
+        },
+        {
+          "title": "Falha, segurança e recuperação",
+          "paragraphs": [],
+          "indexes": [
+            3,
+            12
+          ]
+        },
+        {
+          "title": "Revisão de decisões e evidências",
+          "paragraphs": [],
+          "indexes": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "examSkills": [
+        "1.1",
+        "2.3",
+        "3.3",
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
     }
   ],
+  "examCode": "DVA-C03",
+  "theoryLabels": {
+    "next": "Aprofundamento e aplicações",
+    "foundation": "Conceitos e funcionamento",
+    "legacy": "Cadernos preservados: edição DVA-C02; a teoria DVA-C03 está nas aulas web."
+  },
+  "skillCoverage": [
+    {
+      "skill": "1.1.1",
+      "module": "09",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "1.1.2",
+      "module": "04",
+      "lessonIndex": 3
+    },
+    {
+      "skill": "1.1.3",
+      "module": "01",
+      "lessonIndex": 15
+    },
+    {
+      "skill": "1.1.4",
+      "module": "05",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "1.1.5",
+      "module": "01",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "1.1.6",
+      "module": "10",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "1.1.7",
+      "module": "01",
+      "lessonIndex": 15
+    },
+    {
+      "skill": "1.1.8",
+      "module": "10",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "1.1.9",
+      "module": "01",
+      "lessonIndex": 16
+    },
+    {
+      "skill": "1.1.10",
+      "module": "01",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "1.2.1",
+      "module": "04",
+      "lessonIndex": 24
+    },
+    {
+      "skill": "1.2.2",
+      "module": "04",
+      "lessonIndex": 21
+    },
+    {
+      "skill": "1.2.3",
+      "module": "04",
+      "lessonIndex": 14
+    },
+    {
+      "skill": "1.2.4",
+      "module": "04",
+      "lessonIndex": 5
+    },
+    {
+      "skill": "1.3.1",
+      "module": "07",
+      "lessonIndex": 10
+    },
+    {
+      "skill": "1.3.2",
+      "module": "08",
+      "lessonIndex": 8
+    },
+    {
+      "skill": "1.3.3",
+      "module": "08",
+      "lessonIndex": 9
+    },
+    {
+      "skill": "1.3.4",
+      "module": "06",
+      "lessonIndex": 15
+    },
+    {
+      "skill": "2.1.1",
+      "module": "02",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "2.1.2",
+      "module": "02",
+      "lessonIndex": 16
+    },
+    {
+      "skill": "2.1.3",
+      "module": "01",
+      "lessonIndex": 1
+    },
+    {
+      "skill": "2.1.4",
+      "module": "07",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "2.1.5",
+      "module": "01",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "2.1.6",
+      "module": "02",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "2.1.7",
+      "module": "02",
+      "lessonIndex": 4
+    },
+    {
+      "skill": "2.2.1",
+      "module": "03",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "2.2.2",
+      "module": "03",
+      "lessonIndex": 28
+    },
+    {
+      "skill": "2.2.3",
+      "module": "03",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "2.2.4",
+      "module": "03",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "2.2.5",
+      "module": "03",
+      "lessonIndex": 28
+    },
+    {
+      "skill": "2.2.6",
+      "module": "03",
+      "lessonIndex": 26
+    },
+    {
+      "skill": "2.2.7",
+      "module": "03",
+      "lessonIndex": 20
+    },
+    {
+      "skill": "2.3.1",
+      "module": "02",
+      "lessonIndex": 27
+    },
+    {
+      "skill": "2.3.2",
+      "module": "03",
+      "lessonIndex": 26
+    },
+    {
+      "skill": "2.3.3",
+      "module": "03",
+      "lessonIndex": 27
+    },
+    {
+      "skill": "2.3.4",
+      "module": "02",
+      "lessonIndex": 28
+    },
+    {
+      "skill": "2.3.5",
+      "module": "15",
+      "lessonIndex": 18
+    },
+    {
+      "skill": "3.1.1",
+      "module": "04",
+      "lessonIndex": 21
+    },
+    {
+      "skill": "3.1.2",
+      "module": "14",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "3.1.3",
+      "module": "12",
+      "lessonIndex": 9
+    },
+    {
+      "skill": "3.1.4",
+      "module": "17",
+      "lessonIndex": 6
+    },
+    {
+      "skill": "3.1.5",
+      "module": "05",
+      "lessonIndex": 10
+    },
+    {
+      "skill": "3.2.1",
+      "module": "17",
+      "lessonIndex": 0
+    },
+    {
+      "skill": "3.2.2",
+      "module": "17",
+      "lessonIndex": 4
+    },
+    {
+      "skill": "3.2.3",
+      "module": "17",
+      "lessonIndex": 2
+    },
+    {
+      "skill": "3.2.4",
+      "module": "17",
+      "lessonIndex": 5
+    },
+    {
+      "skill": "3.2.5",
+      "module": "17",
+      "lessonIndex": 15
+    },
+    {
+      "skill": "3.3.1",
+      "module": "04",
+      "lessonIndex": 21
+    },
+    {
+      "skill": "3.3.2",
+      "module": "14",
+      "lessonIndex": 18
+    },
+    {
+      "skill": "3.3.3",
+      "module": "11",
+      "lessonIndex": 12
+    },
+    {
+      "skill": "3.3.4",
+      "module": "13",
+      "lessonIndex": 16
+    },
+    {
+      "skill": "3.3.5",
+      "module": "12",
+      "lessonIndex": 16
+    },
+    {
+      "skill": "3.3.6",
+      "module": "13",
+      "lessonIndex": 3
+    },
+    {
+      "skill": "3.3.7",
+      "module": "13",
+      "lessonIndex": 8
+    },
+    {
+      "skill": "3.3.8",
+      "module": "12",
+      "lessonIndex": 9
+    },
+    {
+      "skill": "3.3.9",
+      "module": "12",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "4.1.1",
+      "module": "16",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "4.1.2",
+      "module": "15",
+      "lessonIndex": 4
+    },
+    {
+      "skill": "4.1.3",
+      "module": "15",
+      "lessonIndex": 5
+    },
+    {
+      "skill": "4.1.4",
+      "module": "11",
+      "lessonIndex": 4
+    },
+    {
+      "skill": "4.1.5",
+      "module": "16",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "4.2.1",
+      "module": "15",
+      "lessonIndex": 9
+    },
+    {
+      "skill": "4.2.2",
+      "module": "15",
+      "lessonIndex": 10
+    },
+    {
+      "skill": "4.2.3",
+      "module": "15",
+      "lessonIndex": 2
+    },
+    {
+      "skill": "4.2.4",
+      "module": "15",
+      "lessonIndex": 8
+    },
+    {
+      "skill": "4.2.5",
+      "module": "15",
+      "lessonIndex": 19
+    },
+    {
+      "skill": "4.3.1",
+      "module": "04",
+      "lessonIndex": 16
+    },
+    {
+      "skill": "4.3.2",
+      "module": "16",
+      "lessonIndex": 11
+    },
+    {
+      "skill": "4.3.3",
+      "module": "09",
+      "lessonIndex": 27
+    },
+    {
+      "skill": "4.3.4",
+      "module": "08",
+      "lessonIndex": 9
+    },
+    {
+      "skill": "4.3.5",
+      "module": "16",
+      "lessonIndex": 17
+    },
+    {
+      "skill": "4.3.6",
+      "module": "16",
+      "lessonIndex": 19
+    }
+  ],
+  "examGuide": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+  "curriculum": {
+    "code": "DVA-C03",
+    "verified": "2026-12-08",
+    "effective": "2026-12-01",
+    "weights": [
+      30,
+      26,
+      22,
+      22
+    ],
+    "questionBank": "preserved-legacy-reviewed-bank",
+    "pdfEdition": "DVA-C02 edition 6"
+  },
   "notebooks": [
     {
       "id": "pt-01-v6",

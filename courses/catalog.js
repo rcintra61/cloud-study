@@ -1,6 +1,6 @@
 window.COURSE_CATALOG = {
   'aws-dva-c02': {
-    id:'aws-dva-c02', provider:'AWS', code:'DVA-C02', color:'#ff9900', logo:'assets/course-logos/aws.png',
+    id:'aws-dva-c02', route:'aws-dva-c03', provider:'AWS', code:'DVA-C03', color:'#ff9900', logo:'assets/course-logos/aws.png',
     title:'AWS Certified Developer – Associate', subtitle:'Desenvolva, proteja, implante e diagnostique aplicações AWS.',
     localized:{
       pt:{title:'AWS Certified Developer – Associate',subtitle:'Desenvolva, proteja, implante e diagnostique aplicações AWS.'},
@@ -10,10 +10,10 @@ window.COURSE_CATALOG = {
     translationsGlobal:'DVA_TRANSLATIONS',packPrefix:'courses/aws-developer-associate/course-',availableLanguages:['pt','en','es'],storeKey:'dva-c02-developer-lab-v1',
     durationSeconds:130*60,questionCount:65,sequentialStudy:true,
     blueprint:[
-      {id:'development',nameKey:'dvaDevelopment',weight:32,weightLabel:'32',count:21},
+      {id:'development',nameKey:'dvaDevelopment',weight:30,weightLabel:'30',count:20},
       {id:'security',nameKey:'dvaSecurity',weight:26,weightLabel:'26',count:17},
-      {id:'deployment',nameKey:'dvaDeployment',weight:24,weightLabel:'24',count:15},
-      {id:'troubleshooting',nameKey:'dvaTroubleshooting',weight:18,weightLabel:'18',count:12}
+      {id:'deployment',nameKey:'dvaDeployment',weight:22,weightLabel:'22',count:14},
+      {id:'troubleshooting',nameKey:'dvaTroubleshooting',weight:22,weightLabel:'22',count:14}
     ]
   },
   'aws-saa-c03': {
