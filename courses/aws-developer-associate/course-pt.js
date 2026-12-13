@@ -3,7 +3,7 @@ window.DVA_TRANSLATIONS=window.DVA_TRANSLATIONS||{};
 window.DVA_TRANSLATIONS.pt={
   "id": "aws-dva-c02",
   "title": "AWS Certified Developer – Associate (DVA-C03)",
-  "version": "DVA-C03 · teoria integrada · 08/12/2026",
+  "version": "DVA-C03 · teoria revisada · 13/12/2026",
   "flashcardLabels": {
     "coverage": "DVA-C03 · serviços e desenvolvimento",
     "title": "Flashcards Developer",
@@ -2890,6 +2890,48 @@ window.DVA_TRANSLATIONS.pt={
             "Para cancelar uma compra ou efetuar outro efeito sensível, valide argumentos no backend e exija aprovação humana quando a política determinar. Vincule a aprovação à ação e aos parâmetros concretos; texto anterior na conversa não é autorização ilimitada. Registre identificador e resultado sem persistir secrets. Se uma ferramenta falhar, repetir exige idempotência para não duplicar o efeito."
           ],
           "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+        },
+        {
+          "id": "dva-c03-gap-passrole",
+          "depth": "deep",
+          "theoryGroup": 1,
+          "title": "PassRole: quem atribui a role e quem a utiliza",
+          "text": "Imagine que o pipeline cria uma Lambda que grava pedidos no DynamoDB. Há três perguntas diferentes: o pipeline pode criar a função? Pode escolher aquela execution role? E a Lambda, ao executá-la, pode gravar na tabela? A permissão de criação pertence ao pipeline, iam:PassRole controla a atribuição da role ao serviço e a policy da execution role autoriza a gravação. Uma não substitui as outras.",
+          "paragraphs": [
+            "PassRole não entrega credenciais ao desenvolvedor nem significa que ele assumiu a role. A trust policy precisa permitir que o serviço apropriado a assuma; depois, suas permission policies limitam o trabalho realizado. Se o pipeline pode criar funções, mas recebe uma negação ao indicar RoleArn, confira PassRole no principal que efetivamente faz essa chamada e a confiança da role. Ampliar permissões DynamoDB na função não corrige a atribuição negada.",
+            "Restrinja PassRole aos ARNs de roles aprovadas; quando apropriado, use iam:PassedToService para restringir o serviço de destino. Permitir qualquer role pode deixar um operador criar um recurso que execute com privilégios superiores aos seus. A passagem exige role e serviço na mesma conta; acesso entre contas precisa de um desenho de confiança próprio, não de PassRole amplo.",
+            "Para fixar, acompanhe os sujeitos: o implantador atribui, o serviço assume e o código executa com as permissões recebidas. sts:AssumeRole é a operação de assumir uma role; iam:PassRole é a autorização verificada ao passá-la em uma operação de configuração. Procure no CloudTrail o evento da operação que recebeu a role, não uma chamada de API PassRole independente."
+          ],
+          "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+            }
+          ]
+        },
+        {
+          "id": "dva-c03-gap-cognito-triggers",
+          "depth": "deep",
+          "theoryGroup": 2,
+          "title": "Cognito triggers: em que etapa a Lambda participa",
+          "text": "Um user pool pode chamar Lambda em etapas do cadastro e da autenticação. Isso permite uma validação ou personalização sem escrever todo o servidor de identidade. Pre sign-up atua antes da criação da conta; pre authentication participa antes de autenticar; post confirmation executa após confirmação; pre token generation personaliza claims conforme o tipo de evento e a configuração suportada. Escolha pela etapa necessária, não por haver Lambda no nome.",
+          "paragraphs": [
+            "Exemplo: o tenant de uma aplicação vem de um diretório controlado, não de um campo livre enviado pelo cliente. Um trigger adequado pode consultar essa fonte e acrescentar uma claim permitida ao token. O backend ainda valida assinatura, issuer, audience, validade e autorização do recurso. Uma claim gerada com informação não confiável não se torna segura por estar num JWT assinado.",
+            "Cognito envia um evento com origem, contexto e estruturas de request/response. A função precisa respeitar esse contrato e ter permissão para consultar dependências; a invocação também precisa ser permitida à origem correta. Muitos triggers participam de um fluxo síncrono: latência e falha podem afetar login ou cadastro. Não transporte uma política genérica de retries assíncronos de Lambda para esse caso.",
+            "Para um e-mail de boas-vindas ou outra ação desacoplável, evite manter o caminho de login esperando trabalho demorado. Para modificar um token, use a etapa que realmente o produz. Triggers complementam o user pool; não convertem seu JWT em credenciais AWS, papel do identity pool quando esse acesso direto é necessário."
+          ],
+          "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -7472,6 +7514,18 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -8608,7 +8662,8 @@ window.DVA_TRANSLATIONS.pt={
             25,
             26,
             27,
-            28
+            28,
+            29
           ]
         },
         {
@@ -8626,7 +8681,8 @@ window.DVA_TRANSLATIONS.pt={
             21,
             22,
             23,
-            24
+            24,
+            30
           ]
         }
       ],
@@ -20672,7 +20728,16 @@ window.DVA_TRANSLATIONS.pt={
           }
         ]
       },
-      "studyPresentation": {},
+      "studyPresentation": {
+        "7": {
+          "title": "Streams e ordenação",
+          "text": "Kinesis Data Streams e DynamoDB Streams são lidos por event source mappings da Lambda, mas não são uma fila SQS. O mapping lê registros em lotes e invoca o handler. Um registro que falha pode atrasar o progresso do shard; IteratorAge ajuda a observar esse atraso. A ordenação depende da origem e da chave, não de uma ordem global entre todos os registros.",
+          "paragraphs": [
+            "Respostas parciais de lote, divisão de lotes com erro, idade máxima e limites de retry ajudam a isolar registros problemáticos conforme a origem e a configuração. Mais paralelismo pode reduzir atraso, mas não elimina idempotência nem autoriza ignorar a ordem exigida pelo negócio. Distingua receber um registro, concluir seu efeito e permitir que o mapping avance."
+          ],
+          "source": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+        }
+      },
       "theorySections": [
         {
           "title": "Execução, eventos e confirmação",
@@ -31689,6 +31754,56 @@ window.DVA_TRANSLATIONS.pt={
         ]
       },
       "studyPresentation": {
+        "15": {
+          "depth": "deep",
+          "title": "Modelagem DynamoDB por access patterns e distribuição de partições",
+          "text": "DynamoDB guarda itens identificados por uma partition key, sozinha ou combinada com sort key. A partition key influencia a distribuição e a sort key organiza itens que compartilham esse valor. Para histórico de pedidos, PK=customerId e SK=orderDate#orderId permitem consultar um cliente e um intervalo. Isso não é um índice relacional criado automaticamente para qualquer campo.",
+          "paragraphs": [
+            "Query exige igualdade na partition key e pode restringir a sort key; Scan percorre itens e aplica filtros depois da leitura. FilterExpression não devolve capacidade já consumida. BatchGetItem busca várias chaves, mas pode devolver UnprocessedKeys que exigem nova tentativa com backoff. PartiQL muda a sintaxe de acesso, não remove os limites e efeitos dessas operações.",
+            "Alta cardinalidade e tráfego distribuído reduzem concentração. Uma data única para todos os sensores pode criar uma hot key; usar deviceId distribui dispositivos. Write sharding com sufixos pode espalhar uma chave quente, mas exige reunir resultados quando a consulta precisa do conjunto. Adaptive capacity não torna uma única chave ilimitada. Para conteúdo grande, S3 pode guardar o objeto e DynamoDB sua referência."
+          ],
+          "sections": [
+            {
+              "title": "Padrões de acesso",
+              "bullets": [
+                "PK=customerId, SK=orderDate#orderId: histórico por cliente.",
+                "PK=deviceId, SK=timestamp: eventos por dispositivo.",
+                "Sparse index: somente itens com os atributos de chave entram no índice.",
+                "Single-table design combina entidades quando seus acessos justificam."
+              ]
+            },
+            {
+              "title": "Operações",
+              "bullets": [
+                "GetItem: uma chave completa.",
+                "BatchGetItem: várias chaves, com tratamento de UnprocessedKeys.",
+                "Query: partition key exata e condição opcional na sort key.",
+                "Scan: percorre dados antes de aplicar filtro."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Sensores concentrados numa data",
+            "context": "Todos os eventos usam a data do dia como partition key e há throttling.",
+            "analysis": "A capacidade total disponível não elimina a concentração de uma chave.",
+            "decision": "Avaliar uma chave distribuída como deviceId e consultar por timestamp, preservando o acesso necessário."
+          },
+          "comparisons": [
+            {
+              "title": "Query versus Scan",
+              "text": "Query usa a chave; Scan examina o conjunto. Filtro posterior não economiza a leitura feita."
+            },
+            {
+              "title": "DynamoDB versus RDS",
+              "text": "DynamoDB usa acessos por chave e índice; RDS atende relações e consultas SQL com joins."
+            }
+          ],
+          "examTips": [
+            "Baixa cardinalidade pode concentrar tráfego.",
+            "FilterExpression não reduz a capacidade já consumida.",
+            "PartiQL não transforma um Scan em Query eficiente."
+          ]
+        },
         "16": {
           "depth": "deep",
           "title": "On-demand, provisioned, consistência e controle de concorrência",
@@ -32069,6 +32184,37 @@ window.DVA_TRANSLATIONS.pt={
             "OAC protege o caminho CloudFront até o S3 privado; não decide qual assinante pagou pelo download. Uma signed URL protege acesso do viewer; não bloqueia sozinha um bucket público acessível diretamente. Combine controles de leitor e origem quando o conteúdo for restrito. Como quem possui o link pode utilizá-lo durante sua validade, evite logs ou compartilhamento indevido dessas URLs."
           ],
           "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+        },
+        {
+          "id": "dva-c03-gap-s3-lifecycle",
+          "depth": "deep",
+          "theoryGroup": 0,
+          "title": "S3 Lifecycle: transição, expiração e versões antigas",
+          "text": "Uma aplicação guarda documentos que são muito consultados no início e raramente acessados depois. Versioning ajuda a recuperar sobrescritas; Lifecycle decide como tratar esses objetos ao envelhecer. Uma regra escolhe objetos por filtros, como prefixo ou tags, e define ações. Transition muda a classe de armazenamento; Expiration trata exclusão. Trocar a classe não apaga o objeto e replicação não substitui essa política de ciclo de vida.",
+          "paragraphs": [
+            "Escolha a classe pelo acesso e pela recuperação exigidos. S3 Standard serve acesso frequente; Standard-IA troca menor custo de armazenamento por condições de cobrança de recuperação e permanência. Glacier Instant Retrieval atende arquivo com recuperação imediata; Glacier Flexible Retrieval e Deep Archive exigem restauração com espera. Intelligent-Tiering pode ajustar tiers de acesso, mas não substitui uma regra que determine quando eliminar dados. Custos de transição, recuperação e permanência mínima importam; consulte-os antes de migrar objetos pequenos ou de curta duração.",
+            "Num bucket com versioning habilitado, expirar uma versão atual comum cria um delete marker e torna a anterior não atual. Isso oculta o objeto na leitura sem versionId, mas não apaga automaticamente todas as versões cobradas. NoncurrentVersionTransition e NoncurrentVersionExpiration controlam versões não atuais; a idade dessas ações é contada a partir de quando a versão se tornou não atual, não simplesmente da criação original. Regras de delete markers expirados tratam outro caso.",
+            "Exemplo: mantenha contratos atuais recuperáveis conforme o negócio e defina separadamente retenção de suas versões substituídas. Já miniaturas recriáveis podem ter expiração própria. AbortIncompleteMultipartUpload limpa partes abandonadas, não objetos completos. As ações são assíncronas: elegibilidade não é garantia de exclusão no segundo exato. Teste filtros e retenção antes de ativar regras sobre dados reais; uma regra também pode alcançar objetos antigos já elegíveis."
+          ],
+          "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -35204,6 +35350,22 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -35300,6 +35462,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "EC2",
           "definition": "Elastic Compute Cloud — Computação elástica na nuvem"
+        },
+        {
+          "term": "IA",
+          "definition": "Infrequent Access — Acesso infrequente"
         }
       ],
       "decisionExercises": {
@@ -35878,7 +36044,8 @@ window.DVA_TRANSLATIONS.pt={
             4,
             6,
             10,
-            13
+            13,
+            20
           ]
         },
         {
@@ -41996,6 +42163,56 @@ window.DVA_TRANSLATIONS.pt={
         ]
       },
       "studyPresentation": {
+        "18": {
+          "depth": "deep",
+          "title": "Standard versus FIFO e a semântica at-least-once",
+          "text": "SQS Standard oferece entrega at-least-once e ordenação best-effort. FIFO mantém ordem dentro de cada MessageGroupId e oferece deduplicação de envio nas condições do serviço. Nenhuma dessas opções dispensa idempotência no consumidor: se o efeito foi persistido e a exclusão da mensagem falhou, ele pode ser executado novamente.",
+          "paragraphs": [
+            "Mensagens de um mesmo grupo FIFO seguem sua sequência; grupos diferentes permitem trabalho concorrente. Um único grupo para toda a aplicação pode limitar paralelismo. Deduplicação de envio evita certas entradas repetidas, não protege sozinha efeitos como cobrar uma compra. Para uma conta que exige ordem, não divida eventos arbitrariamente entre grupos apenas para acelerar.",
+            "SQS distribui tarefas entre consumidores; SNS ou EventBridge podem alimentar filas separadas quando cada sistema precisa de sua cópia. Para replay por consumidor durante retenção, considere um stream como Kinesis. Payloads grandes podem ficar no S3 com referência na mensagem, desde que permissões, retenção e limpeza do objeto acompanhem o processamento."
+          ],
+          "sections": [
+            {
+              "title": "Escolha pelo contrato",
+              "bullets": [
+                "Trabalho sem ordem estrita: Standard.",
+                "Sequência por entidade: FIFO com grupo coerente.",
+                "Cópias para vários sistemas: SNS/EventBridge e filas separadas.",
+                "Replay independente: avaliar Kinesis."
+              ]
+            },
+            {
+              "title": "Consumidor confiável",
+              "bullets": [
+                "Reconhecer repetição por chave de idempotência.",
+                "Persistir o efeito antes de excluir a mensagem.",
+                "Ajustar ou estender visibility timeout para o trabalho.",
+                "Enviar falhas persistentes à DLQ conforme a política."
+              ]
+            }
+          ],
+          "example": {
+            "title": "Atualizações por conta bancária",
+            "context": "Contas diferentes são independentes; eventos da mesma conta exigem ordem.",
+            "analysis": "Um grupo global limita concorrência; grupos incoerentes quebram a ordem exigida.",
+            "decision": "Usar MessageGroupId por conta e tornar os efeitos idempotentes."
+          },
+          "comparisons": [
+            {
+              "title": "Standard versus FIFO",
+              "text": "Standard oferece ordenação best-effort; FIFO ordena por grupo e deduplica envios nas condições do serviço."
+            },
+            {
+              "title": "SQS versus Kinesis",
+              "text": "SQS confirma trabalho por exclusão; Kinesis retém registros para leitura e replay."
+            }
+          ],
+          "examTips": [
+            "FIFO não elimina idempotência.",
+            "Ordenação é por MessageGroupId.",
+            "Fan-out exige um caminho de entrega para cada consumidor independente."
+          ]
+        },
         "19": {
           "depth": "deep",
           "title": "Visibility timeout, retenção, atraso e long polling",
@@ -42670,6 +42887,60 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html"
+        },
+        {
+          "id": "dva-c03-gap-kinesis-capacity",
+          "depth": "deep",
+          "theoryGroup": 2,
+          "title": "Kinesis: partition keys, shards e capacidade",
+          "text": "Imagine eventos de localização de milhares de veículos. A partition key influencia o shard que recebe cada registro. Um shard é uma unidade de capacidade e sequência do stream, não um worker da aplicação. Usar vehicleId distribui veículos e mantém um agrupamento útil; usar uma constante concentra todo o tráfego. Mesmo com capacidade total disponível, uma chave muito quente pode causar throttling.",
+          "paragraphs": [
+            "Provisioned permite planejar capacidade por shards; on-demand administra capacidade conforme o modo e o comportamento suportados. As opções on-demand e suas condições evoluem, por isso não trate o serviço como um número fixo de shards ou uma promessa de absorver qualquer pico instantaneamente. Escolha primeiro entre administrar capacidade e delegá-la; depois confirme limites e características atuais. On-demand também não corrige uma distribuição ruim de partition keys.",
+            "No produtor, PutRecords envia lotes, mas a resposta pode misturar registros aceitos e falhos. Repetir o lote inteiro pode duplicar dados; repetir depois um registro falho também pode alterar a ordem percebida em relação aos já aceitos. Kinesis Producer Library (KPL) ajuda a produzir com eficiência, inclusive agregando registros; não é a biblioteca de checkpoint do consumidor. Ordenação por shard não significa uma ordem global de todos os veículos.",
+            "Se apenas um veículo concentra a carga, aumentar shards pode não dividir aquela única partition key. Distribuir uma chave lógica por sufixos pode ajudar, mas perde o agrupamento simples e exige recomposição quando o negócio precisa de ordem. Para diagnosticar, diferencie escrita rejeitada, chave concentrada e consumidor atrasado: cada sintoma pede uma verificação diferente."
+          ],
+          "source": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/building-producers.html"
+            }
+          ]
+        },
+        {
+          "id": "dva-c03-gap-kinesis-consumers",
+          "depth": "deep",
+          "theoryGroup": 2,
+          "title": "Kinesis: consumidores, checkpoint e replay",
+          "text": "Dois consumidores podem ler o mesmo stream para finalidades independentes: um calcula indicadores e outro alimenta auditoria. Ler não exclui o registro, como acontece ao confirmar trabalho numa fila SQS. O stream conserva dados durante sua retenção; cada aplicação acompanha seu progresso e pode reler o que ainda estiver disponível. Retenção limita o replay: um checkpoint antigo não recupera registros já expirados.",
+          "paragraphs": [
+            "Na leitura compartilhada, consumidores disputam a capacidade de leitura dos shards. Enhanced fan-out oferece capacidade dedicada por consumidor registrado, útil quando leitores independentes precisam evitar essa disputa. Não é uma correção para código lento: se o processamento de cada registro demora demais, capacidade de leitura adicional pode apenas aumentar a fila interna. Observe atraso e tempo do consumidor antes de escolher.",
+            "Kinesis Client Library (KCL) coordena workers, leases de shards e checkpoints; a aplicação continua responsável pelo efeito de negócio. Grave o checkpoint de forma coerente com o trabalho concluído. Confirmar antes de persistir pode pular um efeito após falha; persistir e falhar antes do checkpoint pode repetir esse efeito na retomada. Por isso, checkpoint e idempotência são complementares, não garantia automática de exactly-once.",
+            "Exemplo: para creditar pontos de uma viagem, persista um identificador de evento junto ao resultado para reconhecer repetição. Se o worker cair, ele pode retomar do último checkpoint sem creditar duas vezes. Em uma integração Lambda, o event source mapping administra a leitura; não é necessário embutir KCL no handler. Firehose é outra escolha quando a prioridade é entrega gerenciada a destinos, e não controle de leitura e replay por aplicação."
+          ],
+          "source": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-sdk.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -44887,6 +45158,30 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/building-producers.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-sdk.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -44962,6 +45257,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "CPU",
           "definition": "Central Processing Unit — Unidade central de processamento; processador"
+        },
+        {
+          "term": "KPL",
+          "definition": "Kinesis Producer Library — Biblioteca de produtores do Kinesis"
+        },
+        {
+          "term": "KCL",
+          "definition": "Kinesis Client Library — Biblioteca para consumidores do Kinesis"
         }
       ],
       "decisionExercises": {
@@ -45524,7 +45827,9 @@ window.DVA_TRANSLATIONS.pt={
             20,
             21,
             22,
-            32
+            32,
+            33,
+            34
           ]
         }
       ],
@@ -45766,6 +46071,60 @@ window.DVA_TRANSLATIONS.pt={
             }
           ],
           "source": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "id": "dva-c03-gap-cdk-flow",
+          "depth": "deep",
+          "theoryGroup": 0,
+          "title": "CDK: constructs, synth, diff e bootstrap",
+          "text": "Uma aplicação CDK organiza constructs em stacks. L1 representa recursos próximos ao esquema CloudFormation; L2 oferece uma abstração com comportamentos e métodos convenientes; L3 compõe padrões com vários recursos. Um construct mais alto não elimina recursos nem permissões: ele gera uma configuração que você precisa compreender. Comece pelo que a aplicação deve ter, depois confira o template produzido.",
+          "paragraphs": [
+            "cdk synth transforma o programa em uma cloud assembly, que inclui templates e referências a assets. cdk diff compara a definição com a stack implantada para revisar diferenças; cdk deploy realiza a implantação. Uma síntese bem-sucedida não prova que a conta permite criar cada recurso ou que o sistema funcionará. A revisão deve observar substituição, exposição de rede e permissões, não apenas se a saída é YAML válido.",
+            "Bootstrap prepara uma combinação de conta e Região com recursos de suporte, normalmente na stack CDKToolkit: armazenamento de assets, repositório de imagens e roles conforme a configuração. Não é o deploy da aplicação. Exemplo: o mesmo código sintetiza localmente, mas falha ao publicar um asset numa nova Região. Confira bootstrap e permissões desse ambiente antes de alterar a regra de negócio.",
+            "SAM e CDK podem terminar em CloudFormation, mas expressam a aplicação de formas diferentes. No CDK, alterar uma construção pode produzir mudanças não óbvias; use diff, testes e aprovação antes de produção. Os comandos de deploy e bootstrap criam ou alteram recursos com custos e permissões: compreender sua função não exige executá-los numa conta real para estudar."
+          ],
+          "source": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-synth.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-diff.html"
+            }
+          ]
+        },
+        {
+          "id": "dva-c03-gap-sam-sync",
+          "depth": "deep",
+          "theoryGroup": 0,
+          "title": "SAM: acelerar desenvolvimento sem confundir permissões",
+          "text": "sam build prepara código e dependências; sam local invoke executa localmente; sam sync sincroniza alterações com recursos na AWS para encurtar o ciclo de desenvolvimento. Portanto, sync não é uma simulação local. Conforme a mudança e o recurso, pode usar APIs diretamente ou atualizar por CloudFormation. sam deploy ou um pipeline controlado continua sendo o caminho recomendado para produção.",
+          "paragraphs": [
+            "Exemplo: uma equipe muda somente o handler e quer conferir uma integração numa stack de desenvolvimento. sam sync pode acelerar esse ciclo, mas usa credenciais reais e modifica recursos. Para uma mudança estrutural, confira o mecanismo de atualização e o efeito no ambiente. Não substitua aprovação e validação da release por um processo de sincronização contínua apenas porque ele é mais rápido.",
+            "Policy templates resolvem outra parte do trabalho: geram permissões com base em parâmetros do template. No laboratório, SQSSendMessagePolicy com QueueName autoriza envio à fila indicada. SQSPollerPolicy é voltada ao consumo; não significa que o produtor deva recebê-la. Essas definições não são nomes intercambiáveis com managed policies IAM, nem dispensam conferir quais ações e recursos serão autorizados.",
+            "Separe novamente os sujeitos: o implantador precisa poder criar ou atualizar a stack e atribuir roles; a execution role da função precisa das ações de runtime. Se o deploy falha por PassRole, adicionar SQS à função não resolve. Se o deploy funciona e o código recebe AccessDenied ao enviar, investigue a autorização de runtime e a fila correta."
+          ],
+          "source": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html"
+            },
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -49838,6 +50197,30 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-synth.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-diff.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html"
+        },
+        {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -49887,6 +50270,10 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "SNS",
           "definition": "Simple Notification Service — Serviço de notificações"
+        },
+        {
+          "term": "YAML",
+          "definition": "YAML Ain’t Markup Language — Formato legível de representação de dados e configurações"
         }
       ],
       "decisionExercises": {
@@ -50412,7 +50799,9 @@ window.DVA_TRANSLATIONS.pt={
             9,
             10,
             12,
-            15
+            15,
+            17,
+            18
           ]
         },
         {
@@ -59896,6 +60285,25 @@ window.DVA_TRANSLATIONS.pt={
             "Mantenha o check rápido e representativo. Uma dependência compartilhada fora do ar pode justificar retirar tráfego, mas reiniciar todas as instâncias repetidamente pode agravar o incidente. Observe falhas consecutivas, período de inicialização e evidências do aplicativo. Logs explicam o erro, métricas revelam alcance e tracing localiza o trecho lento; health check decide condição operacional, não substitui investigação."
           ],
           "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html"
+        },
+        {
+          "id": "dva-c03-gap-otel",
+          "depth": "deep",
+          "theoryGroup": 0,
+          "title": "OpenTelemetry: do span ao diagnóstico",
+          "text": "Uma requisição passa por API, Lambda e banco. Um trace reúne esse percurso; cada span representa uma operação com duração, estado e relação com as demais. O SDK ou a instrumentação automática gera telemetria; o contexto propagado liga as operações; um collector pode receber, processar e exportar os dados. O destino, como X-Ray, permite consultar o resultado. Habilitar uma tela de monitoramento não instrumenta automaticamente qualquer código.",
+          "paragraphs": [
+            "OpenTelemetry (OTel) padroniza instrumentação e transporte de telemetria. AWS Distro for OpenTelemetry (ADOT) fornece componentes apoiados pela AWS para esse ecossistema. Instrumentar com OTel não significa abandonar X-Ray como destino. A documentação orienta adoção de OTel e migração da instrumentação antiga dos SDKs/daemon X-Ray; não confunda essa orientação com o encerramento do serviço X-Ray.",
+            "Exemplo: a API mostra uma espera de dois segundos, mas o banco aparece como operação sem pai. Confira se o trace context foi propagado até a chamada e se a biblioteca está instrumentada. Se não houver traces, investigue sampling, configuração do exporter, destino e conectividade e permissões do componente que envia. Instrumentação automática cobre bibliotecas suportadas; operações de negócio podem precisar de spans próprios.",
+            "Sampling seleciona o que será registrado para equilibrar custo e visibilidade; ausência de um trace não prova ausência de requisição. Um log com correlation ID ajuda a localizar um caso que não foi amostrado. Não coloque tokens, prompts completos ou dados pessoais em atributos apenas para facilitar busca. O objetivo é relacionar o trecho lento à evidência de erro, usando métricas para medir alcance e logs para explicar detalhes."
+          ],
+          "source": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -63290,6 +63698,10 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -63899,7 +64311,58 @@ window.DVA_TRANSLATIONS.pt={
           }
         ]
       },
-      "studyPresentation": {},
+      "studyPresentation": {
+        "14": {
+          "depth": "deep",
+          "title": "Tracing, correlação e acesso com Systems Manager",
+          "text": "Tracing acompanha uma requisição nos serviços instrumentados e separa sua latência em operações relacionadas. Em X-Ray aparecem segmentos e subsegments; em OpenTelemetry, spans. Trace ID e correlation ID ajudam a relacionar esse caminho a logs. Sampling limita o que é registrado; um service map mostra dependências observadas, não um inventário completo de recursos.",
+          "paragraphs": [
+            "CloudWatch Application Signals e instrumentação OpenTelemetry podem complementar essa visão. Se a API tem pouca CPU e alta latência, o trace pode revelar espera no banco ou numa API externa. O log explica a exceção local e a métrica mostra frequência e alcance. Nenhum desses sinais, isoladamente, explica toda a falha.",
+            "Para acessar uma máquina sem abrir SSH/RDP de entrada, Systems Manager Session Manager depende de SSM Agent, permissões adequadas e conectividade de saída aos endpoints necessários. Run Command executa comandos em máquinas gerenciadas; Patch Manager aplica políticas de patches; Automation orquestra runbooks e Inventory coleta inventário. São funções diferentes, todas com necessidade de escopo e auditoria."
+          ],
+          "sections": [
+            {
+              "title": "Acesso administrativo",
+              "bullets": [
+                "SSM Agent e permissões da máquina gerenciada.",
+                "Permissões do operador e conectividade de saída.",
+                "Escopo, aprovação e auditoria adequados à ação."
+              ]
+            },
+            {
+              "title": "Diagnóstico",
+              "bullets": [
+                "Métrica: frequência e alcance.",
+                "Trace: trecho lento e dependências.",
+                "Log: contexto e erro local.",
+                "CloudTrail: identidade e chamada de API."
+              ]
+            }
+          ],
+          "example": {
+            "title": "API lenta com CPU saudável",
+            "context": "A média parece normal, mas algumas requisições demoram muito.",
+            "analysis": "Percentis e traces podem revelar espera numa dependência que a média esconde.",
+            "decision": "Correlacionar a requisição com logs, medir a dependência e validar uma correção específica."
+          },
+          "comparisons": [
+            {
+              "title": "Session Manager versus bastion",
+              "text": "Session Manager usa agente, IAM e conectividade; bastion exige administrar o host e seu acesso."
+            },
+            {
+              "title": "Trace versus log",
+              "text": "Trace relaciona operações e duração; log explica contexto de eventos."
+            }
+          ],
+          "examTips": [
+            "Agente instalado sem permissões ou conectividade não basta.",
+            "Service map mostra somente o caminho observado.",
+            "Sampling pode deixar requisições sem trace."
+          ],
+          "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html"
+        }
+      },
       "theorySections": [
         {
           "title": "Sinais e instrumentação",
@@ -63914,7 +64377,8 @@ window.DVA_TRANSLATIONS.pt={
             10,
             12,
             14,
-            16
+            16,
+            20
           ]
         },
         {
@@ -66458,7 +66922,58 @@ window.DVA_TRANSLATIONS.pt={
           }
         ]
       },
-      "studyPresentation": {},
+      "studyPresentation": {
+        "14": {
+          "depth": "deep",
+          "title": "Tracing, correlação e acesso com Systems Manager",
+          "text": "Tracing acompanha uma requisição nos serviços instrumentados e separa sua latência em operações relacionadas. Em X-Ray aparecem segmentos e subsegments; em OpenTelemetry, spans. Trace ID e correlation ID ajudam a relacionar esse caminho a logs. Sampling limita o que é registrado; um service map mostra dependências observadas, não um inventário completo de recursos.",
+          "paragraphs": [
+            "CloudWatch Application Signals e instrumentação OpenTelemetry podem complementar essa visão. Se a API tem pouca CPU e alta latência, o trace pode revelar espera no banco ou numa API externa. O log explica a exceção local e a métrica mostra frequência e alcance. Nenhum desses sinais, isoladamente, explica toda a falha.",
+            "Para acessar uma máquina sem abrir SSH/RDP de entrada, Systems Manager Session Manager depende de SSM Agent, permissões adequadas e conectividade de saída aos endpoints necessários. Run Command executa comandos em máquinas gerenciadas; Patch Manager aplica políticas de patches; Automation orquestra runbooks e Inventory coleta inventário. São funções diferentes, todas com necessidade de escopo e auditoria."
+          ],
+          "sections": [
+            {
+              "title": "Acesso administrativo",
+              "bullets": [
+                "SSM Agent e permissões da máquina gerenciada.",
+                "Permissões do operador e conectividade de saída.",
+                "Escopo, aprovação e auditoria adequados à ação."
+              ]
+            },
+            {
+              "title": "Diagnóstico",
+              "bullets": [
+                "Métrica: frequência e alcance.",
+                "Trace: trecho lento e dependências.",
+                "Log: contexto e erro local.",
+                "CloudTrail: identidade e chamada de API."
+              ]
+            }
+          ],
+          "example": {
+            "title": "API lenta com CPU saudável",
+            "context": "A média parece normal, mas algumas requisições demoram muito.",
+            "analysis": "Percentis e traces podem revelar espera numa dependência que a média esconde.",
+            "decision": "Correlacionar a requisição com logs, medir a dependência e validar uma correção específica."
+          },
+          "comparisons": [
+            {
+              "title": "Session Manager versus bastion",
+              "text": "Session Manager usa agente, IAM e conectividade; bastion exige administrar o host e seu acesso."
+            },
+            {
+              "title": "Trace versus log",
+              "text": "Trace relaciona operações e duração; log explica contexto de eventos."
+            }
+          ],
+          "examTips": [
+            "Agente instalado sem permissões ou conectividade não basta.",
+            "Service map mostra somente o caminho observado.",
+            "Sampling pode deixar requisições sem trace."
+          ],
+          "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html"
+        }
+      },
       "theorySections": [
         {
           "title": "Distinguir erros e localizar dependências",
@@ -66662,6 +67177,25 @@ window.DVA_TRANSLATIONS.pt={
             "Revise fixtures, assertions e mocks. Execute testes determinísticos no pipeline e compare resultados com a regra de negócio. Cobertura alta não significa que autorização e concorrência foram testadas. Um mock não substitui a verificação da integração real; use ambientes isolados e dados sintéticos. A IA reduz trabalho de escrever casos, mas não define sozinha o critério de aprovação."
           ],
           "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+        },
+        {
+          "id": "dva-c03-gap-cdk-tests",
+          "depth": "deep",
+          "theoryGroup": 0,
+          "title": "Testar IaC: assertions, snapshots e limites",
+          "text": "Um teste de infraestrutura verifica o que a definição produz. Para uma fila criptografada, uma assertion pode conferir se o template sintetizado contém o recurso e a propriedade esperada. Isso é diferente de enviar uma mensagem à fila na AWS. O primeiro teste analisa definição; o segundo verifica uma integração implantada. Ambos são úteis, mas respondem perguntas distintas.",
+          "paragraphs": [
+            "O módulo assertions do CDK permite testar partes do template sem depender de toda sua representação. Exemplo: exigir criptografia e uma política de retenção protege requisitos mesmo quando IDs lógicos ou outros detalhes mudam. Um snapshot compara uma saída maior com uma referência salva, ajudando a perceber diferenças. Atualizar a referência sem revisar a mudança apenas ensina o teste a aceitar o problema.",
+            "Use assertions para requisitos importantes e snapshots quando a comparação ampla trouxer valor. Uma atualização do CDK pode mudar a saída sem mudar o comportamento desejado, razão para não confiar exclusivamente no snapshot. Mesmo que tudo passe, execução exige role, conta, Região, conectividade e dados corretos. Depois do deploy em ambiente de teste, verifique o comportamento que a definição sozinha não comprova.",
+            "Para fixar: synth produz, assertion verifica uma condição, snapshot compara uma referência e teste de integração observa o sistema funcionando. Não troque uma validação de segurança por um teste que apenas confirma que o template pode ser gerado."
+          ],
+          "source": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html",
+          "references": [
+            {
+              "title": "AWS Documentation",
+              "url": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+            }
+          ]
         }
       ],
       "decisions": [
@@ -67261,6 +67795,10 @@ window.DVA_TRANSLATIONS.pt={
           "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
         },
         {
+          "title": "AWS Documentation",
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
           "title": "AWS DVA-C03 exam guide",
           "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
         }
@@ -67315,6 +67853,14 @@ window.DVA_TRANSLATIONS.pt={
         {
           "term": "IA",
           "definition": "Infrequent Access — Acesso infrequente"
+        },
+        {
+          "term": "IaC",
+          "definition": "Infrastructure as Code — Infraestrutura como código"
+        },
+        {
+          "term": "CDK",
+          "definition": "Cloud Development Kit — Kit para definir infraestrutura em código"
         }
       ],
       "decisionExercises": {
@@ -67838,7 +68384,8 @@ window.DVA_TRANSLATIONS.pt={
             2,
             3,
             4,
-            15
+            15,
+            16
           ]
         },
         {
@@ -68892,7 +69439,7 @@ window.DVA_TRANSLATIONS.pt={
     {
       "skill": "1.1.6",
       "module": "10",
-      "lessonIndex": 19
+      "lessonIndex": 34
     },
     {
       "skill": "1.1.7",
@@ -68937,7 +69484,7 @@ window.DVA_TRANSLATIONS.pt={
     {
       "skill": "1.3.1",
       "module": "07",
-      "lessonIndex": 10
+      "lessonIndex": 20
     },
     {
       "skill": "1.3.2",
@@ -68982,7 +69529,7 @@ window.DVA_TRANSLATIONS.pt={
     {
       "skill": "2.1.6",
       "module": "02",
-      "lessonIndex": 17
+      "lessonIndex": 29
     },
     {
       "skill": "2.1.7",
@@ -69077,7 +69624,7 @@ window.DVA_TRANSLATIONS.pt={
     {
       "skill": "3.2.1",
       "module": "17",
-      "lessonIndex": 0
+      "lessonIndex": 16
     },
     {
       "skill": "3.2.2",
@@ -69187,7 +69734,7 @@ window.DVA_TRANSLATIONS.pt={
     {
       "skill": "4.2.4",
       "module": "15",
-      "lessonIndex": 8
+      "lessonIndex": 20
     },
     {
       "skill": "4.2.5",
@@ -69228,7 +69775,7 @@ window.DVA_TRANSLATIONS.pt={
   "examGuide": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
   "curriculum": {
     "code": "DVA-C03",
-    "verified": "2026-12-08",
+    "verified": "2026-12-13",
     "effective": "2026-12-01",
     "weights": [
       30,
